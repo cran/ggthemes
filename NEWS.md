@@ -1,3 +1,81 @@
+# ggthemes 6.0.0
+
+- `circlefill_shape_pal()` and `scale_shape_circlefill()`, soft-deprecated
+  since ggthemes 5.0.0, now always warn on use (`lifecycle::deprecate_warn()`)
+  instead of only when called directly by the user
+- BREAKING CHANGE: Bump minimum supported R version to 4.1.0, and use the
+  base pipe (`|>`) instead of the magrittr pipe (`%>%`) in `data-raw/` and
+  examples, to match the current Tidyverse Style Guide (lintr's
+  `pipe_consistency_linter` is now a default linter requiring `|>`, which was
+  failing CI)
+- chore: Modernize GitHub Actions workflows: bump `actions/checkout`,
+  `actions/upload-artifact`, and the pkgdown deploy action to their current
+  pinned versions; add explicit `permissions:` blocks; migrate
+  `test-coverage.yaml` from `covr::codecov()` to `covr::package_coverage()` +
+  the official `codecov/codecov-action`
+- Fix stale `branch/master` Codecov badge in README (now points at `main`)
+- Add `"ao"` (Average Absolute Orientation) and `"was"` (Weighted Average
+  Absolute Slope) methods to `bank_slopes()`, following Heer and Agrawala
+  (2006). Also declare `stats` as an explicit `Imports` dependency, since
+  `bank_slopes()` calls `stats::median()`/`stats::uniroot()`/
+  `stats::weighted.mean()`, and fix the `bank_slopes()` example so each
+  method's ratio is actually applied via `coord_fixed()` instead of just
+  computed and discarded
+- Add `bank_plot()`, a wrapper around `bank_slopes()` that extracts `x`/`y`
+  directly from an already-built `ggplot` (respecting stats, position
+  adjustments, groups, and facets) and returns the plot with
+  `coord_fixed()` applied, so banking a plot no longer requires manually
+  reconstructing its plotted vectors
+- Bugfix: `bank_slopes(method = "ao")` now returns `NaN` (matching the other
+  methods) instead of erroring when there is no vertical variation (e.g. a
+  flat line) or too few points to compute a slope
+- Bugfix: `bank_plot()` now rejects a non-positive `layer` with the intended
+  `cli_abort()` message instead of falling through to a raw subsetting error
+- Bugfix: Fix `excel_new_pal()` example so it actually generates output (#199)
+- Bugfix: `extended_range_breaks_()` now respects the `n` argument instead of
+  silently ignoring it (#139)
+- Add `black` argument to `colorblind_pal()`, `scale_colour_colourblind()`,
+  `scale_color_colorblind()`, `scale_fill_colorblind()`, and
+  `scale_fill_colourblind()`; set `black = FALSE` to drop black from the
+  colorblind-safe palette (#178)
+- Add `ink`, `paper`, and `accent` arguments to `theme_foundation()`,
+  matching ggplot2's own `theme_gray(ink=, paper=, accent=)`. Branded themes
+  (e.g. `theme_economist()`, `theme_excel()`) intentionally replicate a fixed
+  published style and do not expose these (#183)
+- Bugfix: `theme_economist()`/`theme_economist_white()` and `theme_excel()` now
+  respect the `base_family` and `base_size` arguments (#135)
+- Bugfix: `theme_excel_new()` now scales `axis.text`, `strip.text`,
+  `legend.text`, and `plot.title` with `base_size`, and no longer blanks out
+  axis titles by default (#176)
+- Bugfix: `geom_rangeframe()` no longer silently drops the entire range line
+  for an aesthetic when the data contains missing values; `na.rm` now behaves
+  as documented (#177)
+- Clarify in `geom_rangeframe()` docs (and add an example) that
+  `sides = "trbl"` already draws correctly-positioned frames on panels with
+  a secondary axis, since `ggplot2::sec_axis()` only relabels the existing
+  scale rather than introducing a separate data range (#179)
+- Add `midpoint` argument to `scale_colour_gradient2_tableau()`,
+  `scale_fill_gradient2_tableau()`, and `scale_color_gradient2_tableau()` to
+  control which data value maps to the middle color of the diverging
+  palette (#136)
+- `cleveland_shape_pal(overlap = FALSE)` and `tableau_shape_pal()` now warn
+  with an actionable message when their Unicode-derived pch codes are
+  likely to fail to render (non-UTF-8 locale), instead of only surfacing a
+  cryptic low-level "conversion failure ... in 'mbcsToSbcs'" error at draw
+  time (#164)
+- chore: Replace base `stop()`/`warning()` with `cli::cli_abort()`/
+  `cli::cli_warn()` throughout, matching current tidyverse convention (used
+  by ggplot2/dplyr). Error/warning text is largely the same information,
+  reformatted for clarity; a few tests were updated to match. Add `cli` and
+  `rlang` to Imports.
+- chore: Use `rlang::check_installed()` instead of a manual
+  `requireNamespace()` + `stop()` check for the `quantreg` dependency in
+  `stat_fivenumber()`'s weighted case, which prompts an interactive install
+  instead of just erroring. The genuinely optional `pander`-availability
+  checks in `theme_pander()`/`palette_pander()` are left as
+  `requireNamespace()`, since `check_installed()` is for hard requirements.
+- Bugfix: Fix 301 error in link (#196)
+
 # ggthemes 5.2.0
 
 - Renamed `scale_colour_colorblind()` to `scale_colour_colourblind()` (#180).

@@ -102,8 +102,6 @@ extended_range_breaks_ <- function(
     return(seq(from = dmin, to = dmax, length.out = n))
   }
 
-  n <- length(Q)
-
   best <- list()
   best$score <- -2
 
@@ -200,7 +198,7 @@ zero_range <- function(x, tol = 1000 * .Machine$double.eps) {
     return(TRUE)
   }
   if (length(x) != 2) {
-    stop("x must be length 1 or 2")
+    cli::cli_abort("{.arg x} must be length 1 or 2, not {length(x)}.")
   }
   if (any(is.na(x))) {
     return(NA)
@@ -237,7 +235,7 @@ precision <- function(x) {
 #'
 #' @references Josh O'Brien,
 #'   \url{https://stackoverflow.com/questions/23169938/select-accuracy-to-display-additional-axis-breaks/23171858#23171858}.
-#' @author Josh O'Brien, Baptise Auguie, Jeffrey B. Arnold
+#' @author Josh O'Brien, Baptiste Auguie, Jeffrey B. Arnold
 #' @return A character vector.
 #' \code{smart_digits_format()} returns a function with a single argument
 #' \code{x}, a numeric vector, that returns a character vector.
