@@ -6,9 +6,19 @@
 \usage{
 stata_linetype_pal()
 }
+\value{
+A palette function. It takes the number of linetypes \code{n} and returns a character vector of \code{n}
+  linetype specifications, and can be used as the \code{palette} argument of
+  \code{\link[ggplot2]{discrete_scale}()}.
+}
 \description{
 Linetype palette based on the linepattern scheme in Stata.
 This palette supports up to 15 values.
+}
+\examples{
+stata_linetype_pal()(6)
+
+show_linetypes(stata_linetype_pal()(6))
 }
 \seealso{
 \code{\link{scale_linetype_stata}()}

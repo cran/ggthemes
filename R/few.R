@@ -20,6 +20,8 @@
 #'
 #' \href{https://www.perceptualedge.com/articles/visual_business_intelligence/rules_for_using_color.pdf}{"Practical Rules for Using Color in Charts"}.
 #'
+#' @return A palette function. It takes the number of colours \code{n} and returns a character vector of \code{n}
+#'   hex colours, and can be used as the \code{palette} argument of \code{\link[ggplot2]{discrete_scale}()}.
 #' @export
 #' @param palette One of \Sexpr[results=rd]{names(ggthemes:::rd_optlist(ggthemes::ggthemes_data$few$colors))}
 #' @family colour few
@@ -43,7 +45,7 @@ few_pal <- function(palette = "Medium") {
     if (n == 1L) {
       values[[1L]]
     } else {
-      unname(values[2L:(n + 1L)])
+      unname(values[seq_len(n) + 1L])
     }
   }
   attr(f, "max_n") <- length(values) - 1L
@@ -58,7 +60,9 @@ few_pal <- function(palette = "Medium") {
 #' @inheritParams few_pal
 #' @family colour few
 #' @rdname scale_few
+#' @return A ggplot2 scale object.
 #' @export
+#' @example inst/examples/ex-scale_few.R
 scale_colour_few <- function(palette = "Medium", ...) {
   discrete_scale("colour", palette = few_pal(palette), ...)
 }
@@ -87,6 +91,7 @@ scale_fill_few <- function(palette = "Light", ...) {
 #'
 #' @inheritParams ggplot2::theme_bw
 #' @family themes few
+#' @return A ggplot2 theme object (class \code{theme}).
 #' @export
 #' @example inst/examples/ex-theme_few.R
 theme_few <- function(base_size = 12, base_family = "") {
@@ -116,16 +121,15 @@ theme_few <- function(base_size = 12, base_family = "") {
 #'   \emph{Show Me the Numbers: Designing Tables and Graphs to Enlighten},
 #'   Analytics Press, p. 208.
 #'
+#' @return A palette function. It takes the number of shapes \code{n} and returns an integer vector of \code{n}
+#'   shape (\code{pch}) codes, and can be used as the \code{palette} argument of
+#'   \code{\link[ggplot2]{discrete_scale}()}.
 #' @export
+#' @example inst/examples/ex-few_shape_pal.R
 few_shape_pal <- function() {
-  shapes <- ggthemes::ggthemes_data[["few"]][["shapes"]]
-  max_n <- nrow(shapes)
-  f <- function(n) {
-    check_pal_n(n, max_n)
-    shapes[["pch"]][seq_len(n)]
-  }
-  attr(f, "max_n") <- max_n
-  f
+  # Already font-independent before 6.1.0 -- all five shapes have a base pch --
+  # so this palette gains no `unicode` argument.
+  new_shape_pal(ggthemes::ggthemes_data[["few"]][["shapes"]])
 }
 
 #' Scales for shapes from "Show Me the Numbers"
@@ -140,7 +144,9 @@ few_shape_pal <- function() {
 #'   Analytics Press, p. 208.
 #' @seealso \code{\link{scale_shape_few}()} for the shape palette that this
 #'   scale uses.
+#' @return A ggplot2 scale object.
 #' @export
+#' @example inst/examples/ex-scale_shape_few.R
 scale_shape_few <- function(...) {
   discrete_scale("shape", palette = few_shape_pal(), ...)
 }

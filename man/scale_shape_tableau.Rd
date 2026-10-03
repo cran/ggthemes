@@ -4,7 +4,7 @@
 \alias{scale_shape_tableau}
 \title{Tableau shape scales}
 \usage{
-scale_shape_tableau(palette = "default", ...)
+scale_shape_tableau(palette = "default", ..., unicode = FALSE)
 }
 \arguments{
 \item{palette}{Palette name.}
@@ -68,22 +68,28 @@ notation.
     \item{\code{call}}{The \code{call} used to construct the scale for reporting messages.}
     \item{\code{super}}{The super class to use for the constructed scale}
   }}
+
+\item{unicode}{If \code{TRUE}, return pch codes derived from Unicode
+glyphs, as this palette did before ggthemes 6.1.0. Glyph shapes are drawn
+by the device font, so they render as blank boxes in a font without
+coverage; the default returns base pch codes, which every font can draw.}
+}
+\value{
+A ggplot2 scale object.
 }
 \description{
 See \code{\link{tableau_shape_pal}()} for details.
 }
 \examples{
-\dontrun{
 library("ggplot2")
 
 p <- ggplot(mtcars) +
-     geom_point(aes(x = wt, y = mpg, shape = factor(gear))) +
-     facet_wrap(~am)
+  geom_point(aes(x = wt, y = mpg, shape = factor(gear))) +
+  facet_wrap(~am)
 p + scale_shape_tableau()
 }
-}
 \seealso{
-Other shape tableau:
+Other shapes tableau:
 \code{\link[=tableau_shape_pal]{tableau_shape_pal()}}
 }
-\concept{shape tableau}
+\concept{shapes tableau}

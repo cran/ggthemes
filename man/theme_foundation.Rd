@@ -19,6 +19,9 @@ theme_foundation(
 
 \item{ink, paper, accent}{colour for foreground, background, and accented elements respectively.}
 }
+\value{
+A ggplot2 theme object (class \code{theme}).
+}
 \description{
 This theme is designed to be a foundation from which to build new
 themes, and not meant to be used directly. \code{theme_foundation()}
@@ -39,6 +42,26 @@ Unlike \code{theme_foundation()}, the other themes in this package (e.g.
 \code{\link{theme_hc}()}) intentionally replicate a fixed, published
 visual style, so they do not expose \code{ink}/\code{paper}/\code{accent}
 arguments.
+}
+\examples{
+library("ggplot2")
+
+ggplot(mtcars, aes(x = wt, y = mpg)) +
+  geom_point() +
+  theme_foundation()
+
+# Extend the foundation to build a new theme
+theme_minimal_box <- function(...) {
+  theme_foundation(...) +
+    theme(
+      panel.grid = element_blank(),
+      axis.ticks = element_line()
+    )
+}
+
+ggplot(mtcars, aes(x = wt, y = mpg)) +
+  geom_point() +
+  theme_minimal_box()
 }
 \seealso{
 Other themes:

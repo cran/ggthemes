@@ -13,6 +13,9 @@ theme_tufte(base_size = 11, base_family = "serif", ticks = TRUE)
 
 \item{ticks}{\code{logical} Show axis ticks?}
 }
+\value{
+A ggplot2 theme object (class \code{theme}).
+}
 \description{
 Theme based on Chapter 6 'Data-Ink Maximization and Graphical
 Design' of Edward Tufte *The Visual Display of Quantitative
@@ -45,4 +48,11 @@ p + geom_rug() + theme_tufte(ticks = FALSE)
 Tufte, Edward R. (2001) The Visual Display of
 Quantitative Information, Chapter 6.
 }
+\seealso{
+Other tufte:
+\code{\link[=extended_range_breaks_]{extended_range_breaks_()}},
+\code{\link[=geom_rangeframe]{geom_rangeframe()}},
+\code{\link[=geom_tufteboxplot]{geom_tufteboxplot()}}
+}
 \concept{themes tufte}
+\concept{tufte}

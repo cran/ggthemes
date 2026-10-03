@@ -13,7 +13,14 @@ tremmel_shape_pal(overlap = FALSE, alt = FALSE)
 \item{alt}{If \code{TRUE}, then when \code{n == 3},
 use a solid circle, plus sign and
 empty triangle. Otherwise use a solid circle, empty circle, and empty
-triangle.}
+triangle. Defaults to \code{FALSE}, the triple Tremmel's Experiment 1
+actually measured; the \code{TRUE} triple is argued on feature-dimension
+grounds that Tremmel flags as not directly supported by the experiments.}
+}
+\value{
+A palette function. It takes the number of shapes \code{n} and returns an integer vector of \code{n}
+  shape (\code{pch}) codes, and can be used as the \code{palette} argument of
+  \code{\link[ggplot2]{discrete_scale}()}.
 }
 \description{
 Based on experiments Tremmel (1995) suggests the following shape palettes:
@@ -31,6 +38,14 @@ terminators), triangle (line orientation).
 This palette supports up to three values.
 If more than three groups of data, then separate the groups into
 different plots.
+}
+\examples{
+tremmel_shape_pal()(3)
+
+# Alternative triple: solid circle, plus sign and empty triangle
+tremmel_shape_pal(alt = TRUE)(3)
+
+show_shapes(tremmel_shape_pal()(3))
 }
 \references{
 Tremmel, Lothar, (1995) "The Visual Separability of Plotting Symbols in Scatterplots"

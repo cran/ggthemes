@@ -135,6 +135,9 @@ lists which parameters it can accept.
 \link[ggplot2:draw_key]{key glyphs}, to change the display of the layer in the legend.
 }}
 }
+\value{
+A ggplot2 layer.
+}
 \description{
 Edward Tufte's revisions of the box plot as described in
 \emph{The Visual Display of Quantitative Information}.
@@ -159,6 +162,7 @@ This functions provides several box plot variants:
 \item y [required]
 \item colour
 \item size
+\item linewidth
 \item linetype
 \item shape
 \item fill
@@ -174,8 +178,10 @@ p <- ggplot(mtcars, aes(factor(cyl), mpg))
 p + geom_tufteboxplot()
 # with a line for the interquartile range and points for whiskers
 p + geom_tufteboxplot(median.type = "line", whisker.type = "point", hoffset = 0)
-# with a wide line for the interquartile range and lines for whiskers
-p + geom_tufteboxplot(median.type = "line", hoffset = 0, width = 3)
+# with a wide line for the interquartile range and lines for whiskers.
+# `width` scales the median line but is also the box width, so use
+# position = "identity" to stop position_dodge() warning about overlaps.
+p + geom_tufteboxplot(median.type = "line", hoffset = 0, width = 3, position = "identity")
 # with an offset line for the interquartile range and lines for whiskers
 p + geom_tufteboxplot(median.type = "line")
 # combined with theme_tufte
@@ -195,5 +201,11 @@ box plots. The American Statistician 32, 12-16.
 
 Other geom tufte:
 \code{\link[=geom_rangeframe]{geom_rangeframe()}}
+
+Other tufte:
+\code{\link[=extended_range_breaks_]{extended_range_breaks_()}},
+\code{\link[=geom_rangeframe]{geom_rangeframe()}},
+\code{\link[=theme_tufte]{theme_tufte()}}
 }
 \concept{geom tufte}
+\concept{tufte}

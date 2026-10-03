@@ -73,6 +73,9 @@ notation.
     \item{\code{super}}{The super class to use for the constructed scale}
   }}
 }
+\value{
+A ggplot2 scale object.
+}
 \description{
 See \code{\link{solarized_pal}()} for details.
 }
@@ -85,8 +88,7 @@ p <- ggplot(mtcars) +
 p + theme_solarized() + scale_colour_solarized()
 }
 \seealso{
-Other solarized colour:
+Other colour solarized:
 \code{\link[=solarized_pal]{solarized_pal()}}
 }
-\concept{colour scales}
-\concept{solarized colour}
+\concept{colour solarized}

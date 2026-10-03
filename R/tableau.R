@@ -1,3 +1,23 @@
+# Palette names that ggthemes used before they were corrected to match the
+# names Tableau itself uses. Mapping is deprecated-name -> canonical name.
+tableau_deprecated_palettes <- c(
+  "Red-Blue-Brown" = "Blue-Red-Brown",
+  "Classic Area-Brown" = "Classic Area Brown"
+)
+
+# Resolve a possibly-deprecated palette name to its canonical name, warning when
+# a deprecated name is used.
+tableau_resolve_palette <- function(palette) {
+  if (length(palette) == 1L && palette %in% names(tableau_deprecated_palettes)) {
+    canonical <- unname(tableau_deprecated_palettes[[palette]])
+    cli::cli_warn(
+      "Tableau palette {.val {palette}} is deprecated; use {.val {canonical}} instead."
+    )
+    return(canonical)
+  }
+  palette
+}
+
 # nolint start
 #' Tableau Color Palettes (discrete)
 #'
@@ -13,6 +33,8 @@
 #' \item{\code{"ordered-sequential"}}{\Sexpr[results=rd]{ggthemes:::rd_optlist(names(ggthemes::ggthemes_data$tableau[["color-palettes"]][["ordered-sequential"]]))}}
 #' }
 #'
+#' @return A palette function. It takes the number of colours \code{n} and returns a character vector of \code{n}
+#'   hex colours, and can be used as the \code{palette} argument of \code{\link[ggplot2]{discrete_scale}()}.
 #' @export
 #' @param palette Palette name. See Details for available palettes.
 #' @param type Type of palette. One of \code{"regular"}, \code{"ordered-diverging"}, or \code{"ordered-sequential"}.
@@ -44,6 +66,7 @@ tableau_color_pal <- function(
   direction = 1
 ) {
   type <- match.arg(type)
+  palette <- tableau_resolve_palette(palette)
   palettes <- ggthemes::ggthemes_data[["tableau"]][["color-palettes"]][[type]]
   if (!palette %in% names(palettes)) {
     cli::cli_abort("{.arg palette} must be one of {.val {names(palettes)}}, not {.val {palette}}.")
@@ -67,16 +90,17 @@ tableau_color_pal <- function(
 #' Categorical (qualitative) color scales used in Tableau.
 #' Use the function \funclink{scale_colour_gradient_tableau} for the sequential
 #' and \funclink{scale_colour_gradient2_tableau} for the diverging continuous
-#' color scales from Tableu.
+#' color scales from Tableau.
 #'
 #' @param palette Palette name. See \funclink{tableau_color_pal}
 #'   for available palettes.
-#' @param type Palette type. One of \code{"regular"}, \code{"sequential"},
-#'   or \code{"diverging"}. See \funclink{tableau_color_pal}.
+#' @param type Palette type. One of \code{"regular"}, \code{"ordered-sequential"},
+#'   or \code{"ordered-diverging"}. See \funclink{tableau_color_pal}.
 #' @inheritParams tableau_color_pal
 #' @param ... Other arguments passed on to \code{\link[ggplot2]{discrete_scale}()}.
 #' @family colour tableau
 #' @rdname scale_color_tableau
+#' @return A ggplot2 scale object.
 #' @export
 #' @seealso \code{\link{tableau_color_pal}()} for references.
 #' @example inst/examples/ex-scale_color_tableau.R
@@ -99,40 +123,56 @@ scale_color_tableau <- scale_colour_tableau
 #' Shape palettes used by
 #' \href{https://www.tableau.com/}{Tableau}.
 #'
-#' Not all shape palettes in Tableau are supported. Additionally, these
-#' palettes are not exact, and use the best unicode character for the shape
-#' palette.
+#' Not all shape palettes in Tableau are supported, and these palettes are not
+#' exact.
 #'
-#' Since these palettes use unicode characters, their look may depend on the
-#' font being used, and not all characters may be available.
-#'
-#' Shape palettes in Tableau are used to expose images for use a markers in
+#' Shape palettes in Tableau are used to expose images for use as markers in
 #' charts, and thus are sometimes groupings of closely related symbols.
 #'
+#' @note
+#'
+#' Supported values by palette: \code{"default"} eight (ten with
+#' \code{unicode = TRUE}), \code{"filled"} six (ten), \code{"proportions"}
+#' two (five). Shapes with no base pch equivalent -- the sideways triangles,
+#' the solid star, and the partially filled circles -- are dropped rather than
+#' approximated by a different shape.
+#'
+#' \code{"proportions"} encodes \emph{fill fraction}, which base pch cannot
+#' express at all, so only its empty and full circles survive; they remain
+#' meaningful as a two-value scale. To encode a proportion, map \code{alpha}
+#' or \code{fill} instead, or use \code{unicode = TRUE} with a font covering
+#' Geometric Shapes, such as DejaVu Sans.
+#'
+#' @return A palette function. It takes the number of shapes \code{n} and returns an integer vector of \code{n}
+#'   shape (\code{pch}) codes, and can be used as the \code{palette} argument of
+#'   \code{\link[ggplot2]{discrete_scale}()}.
 #' @export
 #' @param palette Palette name.
-#' @family shape tableau
+#' @inheritParams cleveland_shape_pal
+#' @family shapes tableau
 #' @example inst/examples/ex-tableau_shape_pal.R
-tableau_shape_pal <- function(palette = c("default", "filled", "proportions")) {
-  palette <- match.arg(palette)
+tableau_shape_pal <- function(palette = c("default", "filled", "proportions"), unicode = FALSE) {
+  palette <- rlang::arg_match(palette)
   shapes <- ggthemes::ggthemes_data$tableau[["shape-palettes"]][[palette]]
-  warn_unicode_pch(shapes[["pch"]])
-  f <- manual_pal(shapes[["pch"]])
-  attr(f, "max_n") <- nrow(shapes)
-  f
+  new_shape_pal(shapes, unicode = unicode)
 }
 
 #' Tableau shape scales
 #'
 #' See \code{\link{tableau_shape_pal}()} for details.
 #'
+#' @return A ggplot2 scale object.
 #' @export
 #' @inheritParams tableau_shape_pal
 #' @inheritParams ggplot2::scale_x_discrete
-#' @family shape tableau
+#' @family shapes tableau
 #' @example inst/examples/ex-scale_shape_tableau.R
-scale_shape_tableau <- function(palette = "default", ...) {
-  discrete_scale("shape", palette = tableau_shape_pal(palette), ...)
+scale_shape_tableau <- function(palette = "default", ..., unicode = FALSE) {
+  discrete_scale(
+    "shape",
+    palette = tableau_shape_pal(palette, unicode = unicode),
+    ...
+  )
 }
 
 # nolint start
@@ -152,11 +192,15 @@ scale_shape_tableau <- function(palette = "default", ...) {
 #' @param ... Arguments passed to \code{tableau_gradient_pal}.
 #' @family colour tableau
 #'
+#' @return A palette function. It takes a numeric vector \code{x} of values between 0 and 1 and returns a character
+#'   vector of hex colours interpolated along the palette, for use as the \code{palette} argument of
+#'   \code{\link[ggplot2]{continuous_scale}()}.
 #' @export
 #' @example inst/examples/ex-tableau_seq_gradient_pal.R
 # nolint end
 tableau_gradient_pal <- function(palette = "Blue", type = "ordered-sequential") {
   type <- match.arg(type, c("ordered-sequential", "ordered-diverging"))
+  palette <- tableau_resolve_palette(palette)
   pal <- ggthemes::ggthemes_data[[c(
     "tableau",
     "color-palettes",
@@ -185,6 +229,7 @@ tableau_div_gradient_pal <- function(palette = "Orange-Blue Diverging", ...) {
 #' and \funclink{scale_colour_gradient2_tableau} for diverging color
 #' scales.
 #'
+#' @return A ggplot2 scale object.
 #' @export
 #' @inheritParams tableau_seq_gradient_pal
 #' @inheritParams ggplot2::scale_colour_hue
@@ -239,6 +284,7 @@ scale_fill_continuous_tableau <- scale_fill_gradient_tableau
 #' @param guide Type of legend. Use \code{'colourbar'} for continuous
 #'   colour bar, or \code{'legend'} for discrete colour legend.
 #' @family colour tableau
+#' @return A ggplot2 scale object.
 #' @export
 #' @rdname scale_colour_gradient2_tableau
 #' @example inst/examples/ex-scale_colour_gradient2_tableau.R

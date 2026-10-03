@@ -39,7 +39,7 @@ canva_pal <- function(palette = "Fresh and bright") {
       "i" = "See {.code names(canva_palettes)} for valid names."
     ))
   }
-  manual_pal(unname(ggthemes::canva_palettes[[palette]]))
+  manual_pal_checked(unname(ggthemes::canva_palettes[[palette]]))
 }
 
 #' Discrete color scale using canva.com color palettes
@@ -49,7 +49,9 @@ canva_pal <- function(palette = "Fresh and bright") {
 #'
 #' @param ... Arguments passed to \code{\link[ggplot2]{discrete_scale}()}.
 #' @inheritParams canva_pal
+#' @return A ggplot2 scale object.
 #' @export
+#' @example inst/examples/ex-scale_colour_canva.R
 scale_colour_canva <- function(..., palette = "Fresh and bright") {
   discrete_scale("colour", palette = canva_pal(palette), ...)
 }

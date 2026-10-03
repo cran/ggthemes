@@ -13,8 +13,8 @@ scale_color_hc(palette = "default", ...)
 scale_fill_hc(palette = "default", ...)
 }
 \arguments{
-\item{palette}{\code{character} The name of the Highcharts theme to use. One of
-\code{"default"}, or \code{"darkunica"}.}
+\item{palette}{\code{character} The name of the Highcharts palette to use.
+One of \Sexpr[results=rd]{ggthemes:::rd_optlist(names(ggthemes::ggthemes_data$hc))}.}
 
 \item{...}{
   Arguments passed on to \code{\link[ggplot2:discrete_scale]{discrete_scale}}
@@ -74,10 +74,20 @@ notation.
     \item{\code{super}}{The super class to use for the constructed scale}
   }}
 }
+\value{
+A ggplot2 scale object.
+}
 \description{
 Colour and fill scales which use the palettes in
 \code{\link{hc_pal}()} and are meant for use with
 \code{\link{theme_hc}()}.
+}
+\examples{
+library("ggplot2")
+
+ggplot(mtcars, aes(x = wt, y = mpg, colour = factor(gear))) +
+  geom_point(size = 3) +
+  scale_colour_hc(palette = "darkunica")
 }
 \seealso{
 Other colour hc:

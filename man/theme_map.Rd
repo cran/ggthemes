@@ -11,25 +11,22 @@ theme_map(base_size = 9, base_family = "")
 
 \item{base_family}{base font family}
 }
+\value{
+A ggplot2 theme object (class \code{theme}).
+}
 \description{
 A clean theme that is good for displaying maps from
 \code{\link[ggplot2]{geom_map}()}.
 }
 \examples{
-library("maps")
 library("ggplot2")
 
-us <- fortify(map_data("state"), region = "region")
-gg <- ggplot() +
-  geom_map(
-    data = us,
-    map = us,
-    aes(x = long, y = lat, map_id = region, group = group),
-    fill = "white",
-    color = "black",
-    size = 0.25
-  ) +
-  coord_map("albers", lat0 = 39, lat1 = 45) +
-  theme_map()
-gg
+if (requireNamespace("maps", quietly = TRUE) && requireNamespace("mapproj", quietly = TRUE)) {
+  us <- map_data("state")
+  gg <- ggplot(us, aes(x = long, y = lat, group = group)) +
+    geom_polygon(fill = "white", color = "black", linewidth = 0.25) +
+    coord_map("albers", lat0 = 39, lat1 = 45) +
+    theme_map()
+  gg
+}
 }

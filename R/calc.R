@@ -3,6 +3,7 @@
 #' Theme similar to the default settings of LibreOffice Calc charts.
 #'
 #' @inheritParams ggplot2::theme_grey
+#' @return A ggplot2 theme object (class \code{theme}).
 #' @export
 #' @family themes calc
 #' @example inst/examples/ex-theme_calc.R
@@ -34,12 +35,14 @@ theme_calc <- function(base_size = 10, base_family = "sans") {
 #' This palette has 12 values.
 #'
 #' @family colour calc
+#' @return A palette function. It takes the number of colours \code{n} and returns a character vector of \code{n}
+#'   hex colours, and can be used as the \code{palette} argument of \code{\link[ggplot2]{discrete_scale}()}.
 #' @export
 #' @example inst/examples/ex-calc_pal.R
 calc_pal <- function() {
   values <- unname(ggthemes::ggthemes_data$calc$colors[["value"]])
   max_n <- length(values)
-  f <- manual_pal(values)
+  f <- manual_pal_checked(values)
   attr(f, "max_n") <- max_n
   f
 }
@@ -51,8 +54,10 @@ calc_pal <- function() {
 #' @inheritParams ggplot2::scale_colour_hue
 #' @family colour calc
 #' @rdname scale_calc
+#' @return A ggplot2 scale object.
 #' @export
 #' @seealso See \code{\link{theme_calc}()} for examples.
+#' @example inst/examples/ex-scale_calc.R
 scale_fill_calc <- function(...) {
   discrete_scale("fill", palette = calc_pal(), ...)
 }
@@ -71,14 +76,27 @@ scale_color_calc <- scale_colour_calc
 #'
 #' Shape palette based on the shapes used in LibreOffice Calc.
 #'
+#' @inheritParams cleveland_shape_pal
+#'
+#' @note
+#'
+#' This palette supports seven values by default and thirteen with
+#' \code{unicode = TRUE}. Six of Calc's thirteen symbols -- the solid down,
+#' left and right triangles, the bowtie, the hourglass and the four-pointed
+#' star -- have no base pch equivalent and are dropped rather than
+#' approximated by a different shape. Restoring them with \code{unicode = TRUE}
+#' needs a font covering Geometric Shapes, Dingbats and Miscellaneous
+#' Mathematical Symbols-B; Noto Sans Symbols 2 is effectively the only free
+#' font with the last of these.
+#'
+#' @return A palette function. It takes the number of shapes \code{n} and returns an integer vector of \code{n}
+#'   shape (\code{pch}) codes, and can be used as the \code{palette} argument of
+#'   \code{\link[ggplot2]{discrete_scale}()}.
 #' @export
 #' @family shapes calc
 #' @example inst/examples/ex-calc_shape_pal.R
-calc_shape_pal <- function() {
-  values <- ggthemes::ggthemes_data$calc$shapes[["pch"]]
-  f <- manual_pal(unname(values))
-  attr(f, "max_n") <- length(values)
-  f
+calc_shape_pal <- function(unicode = FALSE) {
+  new_shape_pal(ggthemes::ggthemes_data$calc$shapes, unicode = unicode)
 }
 
 #' Calc shape scale
@@ -86,11 +104,14 @@ calc_shape_pal <- function() {
 #' See \code{\link{calc_shape_pal}()} for details.
 #'
 #' @inheritParams ggplot2::scale_x_discrete
+#' @inheritParams calc_shape_pal
 #' @family shapes calc
+#' @return A ggplot2 scale object.
 #' @export
 #' @seealso \code{\link{theme_calc}()} for examples.
-scale_shape_calc <- function(...) {
-  discrete_scale("shape", palette = calc_shape_pal(), ...)
+#' @example inst/examples/ex-scale_shape_calc.R
+scale_shape_calc <- function(..., unicode = FALSE) {
+  discrete_scale("shape", palette = calc_shape_pal(unicode = unicode), ...)
 }
 
 # PT_TO_MM <- 0.352778

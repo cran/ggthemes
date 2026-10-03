@@ -18,7 +18,17 @@ scale_fill_canva(..., palette = "Fresh and bright")
 \item{palette}{Palette name. See the names of \code{\link{canva_palettes}()}
 for valid names.}
 }
+\value{
+A ggplot2 scale object.
+}
 \description{
 Color scale for canva.com color palettes described in
 \code{\link{canva_palettes}()}.
+}
+\examples{
+library("ggplot2")
+
+ggplot(mtcars, aes(x = wt, y = mpg, colour = factor(gear))) +
+  geom_point(size = 3) +
+  scale_colour_canva()
 }

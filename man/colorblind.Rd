@@ -87,6 +87,11 @@ notation.
     \item{\code{super}}{The super class to use for the constructed scale}
   }}
 }
+\value{
+\code{colorblind_pal()} and \code{colourblind_pal()} return a palette function that takes the number of
+  colours \code{n} and returns a character vector of \code{n} hex colours. The \code{scale_*()} functions
+  return a ggplot2 scale object.
+}
 \description{
 An eight-color colorblind safe qualitative discrete palette.
 
@@ -116,4 +121,4 @@ Chang, W. "\href{http://www.cookbook-r.com/Graphs/Colors_(ggplot2)/#a-colorblind
 The \pkg{dichromat} package, \code{\link[scales]{dichromat_pal}()},
   and \code{\link{scale_color_tableau}()} for other colorblind palettes.
 }
-\concept{colour}
+\concept{colour colorblind}

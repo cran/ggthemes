@@ -1,7 +1,7 @@
 Package: ggthemes
-Version: 6.0.0
+Version: 7.0.0
 Title: Extra Themes, Scales and Geoms for 'ggplot2'
-Authors@R: c(person("Jeffrey B.", "Arnold", role = c("aut", "cre"),
+Authors@R: c(person("Jeffrey B.", "Arnold", role = c("aut", "cre", "cph"),
     email = "jeffrey.arnold@gmail.com", 
     comment = "<https://orcid.org/0000-0001-9953-3904>"),
     person("Gergely", "Daroczi", role = "ctb"),
@@ -16,11 +16,11 @@ Authors@R: c(person("Jeffrey B.", "Arnold", role = c("aut", "cre"),
     comment = "Code from the labeling package"),
     person("Joshua", "London", role = "ctb"))
 Depends: R (>= 4.1.0)
-Imports: cli, ggplot2 (>= 3.0.0), graphics, grid, lifecycle, methods,
-        purrr, rlang, scales, stats, stringr, tibble
-Suggests: dplyr, covr, extrafont, glue, knitr, lattice, lintr, maps,
-        mapproj, pander, quantreg, rmarkdown, spelling, testthat (>=
-        3.2.0), tidyr, vdiffr, withr
+Imports: cli, ggplot2 (>= 3.5.2), graphics, grDevices, grid, lifecycle,
+        methods, purrr, rlang, scales (>= 1.4.0), stats, tibble
+Suggests: dplyr, farver, lattice, maps, mapproj, pander, quantreg,
+        spelling, systemfonts, testthat (>= 3.2.0), tidyr, vdiffr (>=
+        1.0.6), withr
 Description: Some extra themes, geoms, and scales for 'ggplot2'.
     Provides 'ggplot2' themes and scales that replicate the look of plots
     by Edward Tufte, Stephen Few, 'Fivethirtyeight', 'The Economist', 'Stata',
@@ -34,11 +34,16 @@ LazyData: true
 Language: en-US
 Encoding: UTF-8
 Config/testthat/edition: 3
+Config/Needs/coverage: covr
+Config/Needs/data: stringr
+Config/Needs/lint: lintr
+Config/Needs/readme: knitr, rmarkdown
 Config/Needs/website: pkgdown
 Config/roxygen2/version: 8.1.0
 NeedsCompilation: no
-Packaged: 2026-08-30 02:42:47 UTC; jrnold
-Author: Jeffrey B. Arnold [aut, cre] (<https://orcid.org/0000-0001-9953-3904>),
+Packaged: 2026-10-03 18:18:53 UTC; jrnold
+Author: Jeffrey B. Arnold [aut, cre, cph]
+    (<https://orcid.org/0000-0001-9953-3904>),
   Gergely Daroczi [ctb],
   Bo Werth [ctb],
   Brian Weitzner [ctb],
@@ -50,4 +55,4 @@ Author: Jeffrey B. Arnold [aut, cre] (<https://orcid.org/0000-0001-9953-3904>),
   Joshua London [ctb]
 Maintainer: Jeffrey B. Arnold <jeffrey.arnold@gmail.com>
 Repository: CRAN
-Date/Publication: 2026-08-30 05:10:30 UTC
+Date/Publication: 2026-10-03 19:10:02 UTC

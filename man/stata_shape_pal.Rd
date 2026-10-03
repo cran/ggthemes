@@ -4,13 +4,38 @@
 \alias{stata_shape_pal}
 \title{Stata shape palette (discrete)}
 \usage{
-stata_shape_pal()
+stata_shape_pal(unicode = FALSE)
+}
+\arguments{
+\item{unicode}{If \code{TRUE}, return pch codes derived from Unicode
+glyphs, as this palette did before ggthemes 6.1.0. Glyph shapes are drawn
+by the device font, so they render as blank boxes in a font without
+coverage; the default returns base pch codes, which every font can draw.}
+}
+\value{
+A palette function. It takes the number of shapes \code{n} and returns an integer vector of \code{n}
+  shape (\code{pch}) codes, and can be used as the \code{palette} argument of
+  \code{\link[ggplot2]{discrete_scale}()}.
 }
 \description{
 Shape palette based on the symbol palette in Stata used in scheme s2mono.
 This palette supports up to 10 values.
 }
+\note{
+Stata's ten plotting symbols all have a base pch equivalent, so this palette
+supports ten values on either branch and nothing is dropped:
+solid and hollow circle, diamond, square and triangle, plus the X and the
+plus sign.
+}
+\examples{
+stata_shape_pal()(10)
+
+show_shapes(stata_shape_pal()(10))
+}
 \seealso{
 See \code{\link{scale_shape_stata}()} for examples.
+
+Other shapes stata:
+\code{\link[=scale_shape_stata]{scale_shape_stata()}}
 }
 \concept{shapes stata}

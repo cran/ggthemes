@@ -11,6 +11,9 @@ theme_base(base_size = 16, base_family = "")
 
 \item{base_family}{base font family}
 }
+\value{
+A ggplot2 theme object (class \code{theme}).
+}
 \description{
 Theme similar to the default settings of the \sQuote{base} R graphics.
 }
@@ -26,8 +29,9 @@ p <- ggplot(mtcars) +
   facet_wrap(~am)
 p + theme_base()
 # Change values of par
-par(fg = "blue", bg = "gray", col.lab = "red", font.lab = 3)
+old_par <- par(fg = "blue", bg = "gray", col.lab = "red", font.lab = 3)
 p + theme_base()
+par(old_par)
 }
 \seealso{
 Other themes:

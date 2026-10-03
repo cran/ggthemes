@@ -53,6 +53,9 @@ theme_pander(
 
 \item{axis}{axis angle as defined in \code{par(les)}}
 }
+\value{
+A ggplot2 theme object (class \code{theme}).
+}
 \description{
 The \pkg{pander} ships with a default theme when the 'unify plots' option is
 enabled via \code{panderOptions}, which is now also available outside of \pkg{pander} internals, like \code{evals},
@@ -65,8 +68,10 @@ if (require("pander")) {
     geom_point()
   p + theme_pander()
 
+  old_grid_color <- panderOptions("graph.grid.color")
   panderOptions("graph.grid.color", "red")
   p + theme_pander()
+  panderOptions("graph.grid.color", old_grid_color)
 
   p <- ggplot(mtcars, aes(wt, mpg, colour = factor(cyl))) +
     geom_point()
