@@ -4,18 +4,18 @@
 \alias{theme_stata}
 \title{Themes based on Stata graph schemes}
 \usage{
-theme_stata(base_size = 11, base_family = "sans", scheme = NULL)
+theme_stata(base_size = 11, base_family = "sans", scheme = "stcolor")
 }
 \arguments{
 \item{base_size}{base font size, given in pts.}
 
 \item{base_family}{base font family}
 
-\item{scheme}{One of "stcolor", "stcolor_alt", "stmono1", "stmono2",
-"stsj", "s2color", "s2mono", "s1color", "s1rcolor", "s1mono",
-"s2manual", "s1manual", or "sj". If \code{NULL}, the default,
-"s2color" is used and a deprecation message is issued; this default
-becomes "stcolor" in ggthemes 8.0.0.}
+\item{scheme}{A string, the Stata scheme. One of: \code{"stcolor"},
+\code{"stcolor_alt"}, \code{"stmono1"}, \code{"stmono2"}, \code{"stsj"}, \code{"s2color"},
+\code{"s2mono"}, \code{"s1color"}, \code{"s1rcolor"}, \code{"s1mono"}, \code{"s2manual"},
+\code{"s1manual"}, or \code{"sj"}. The default, \code{"stcolor"}, is Stata's factory
+default since Stata 18. \code{NULL} is the same as the default.}
 }
 \value{
 A ggplot2 theme object (class \code{theme}).
@@ -25,7 +25,7 @@ Themes based on Stata graph schemes
 }
 \details{
 These themes approximate Stata schemes using the features
-\pkg{ggplot2}. The graphical models of Stata and ggplot2 differ
+ggplot2. The graphical models of Stata and ggplot2 differ
 in various ways that make an exact replication impossible (or
 more difficult than it is worth).
 Some features in Stata schemes not in ggplot2:
@@ -47,11 +47,24 @@ uses absolute points, so the two agree only at a particular graph size.
 The relative sizes here match Stata exactly; \code{base_size = 12.4}
 reproduces Stata's absolute sizes at its default 7.5 by 4.5 inch graph.
 Two further differences are not expressible in a ggplot2 theme: the number
-of legend columns (set by \code{\link[ggplot2]{guide_legend}()} rather than
+of legend columns (set by \code{\link[ggplot2:guide_legend]{ggplot2::guide_legend()}} rather than
 the theme) and Stata's small default marker size (a geom default).
 }
+\section{Palettes}{
+
+The theme sets \code{\link[=stata_pal]{stata_pal()}} for discrete color and fill scales,
+\code{\link[=stata_shape_pal]{stata_shape_pal()}} for shape and \code{\link[=stata_linetype_pal]{stata_linetype_pal()}} for linetype as the
+default palettes, so a plot draws in the theme's colors without a matching
+scale. A \verb{scale_*()} added to the plot still takes precedence. The color
+palette is the \code{stata_pal()} scheme of the same name for \code{"s2color"},
+\code{"s1color"} and \code{"s1rcolor"}; \code{"stcolor"} for \code{"stcolor"} and
+\code{"stcolor_alt"}; and \code{"mono"}, Stata's gray ramp, for every other scheme
+(\code{"s2mono"}, \code{"s1mono"}, \code{"s2manual"}, \code{"s1manual"}, \code{"sj"}, \code{"stmono1"},
+\code{"stmono2"} and \code{"stsj"}).
+}
+
 \examples{
-library("ggplot2")
+library(ggplot2)
 
 p <- ggplot(mtcars) +
   geom_point(aes(x = wt, y = mpg, colour = factor(gear))) +

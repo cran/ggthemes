@@ -4,18 +4,11 @@
 \alias{scale_shape_tremmel}
 \title{Shape scales from Tremmel (1995)}
 \usage{
-scale_shape_tremmel(overlap = FALSE, alt = FALSE, ...)
+scale_shape_tremmel(overlap = FALSE, ..., alt = FALSE)
 }
 \arguments{
-\item{overlap}{use an empty circle instead of a solid circle when
+\item{overlap}{Use an empty circle instead of a solid circle when
 \code{n == 2}.}
-
-\item{alt}{If \code{TRUE}, then when \code{n == 3},
-use a solid circle, plus sign and
-empty triangle. Otherwise use a solid circle, empty circle, and empty
-triangle. Defaults to \code{FALSE}, the triple Tremmel's Experiment 1
-actually measured; the \code{TRUE} triple is argued on feature-dimension
-grounds that Tremmel flags as not directly supported by the experiments.}
 
 \item{...}{
   Arguments passed on to \code{\link[ggplot2:discrete_scale]{discrete_scale}}
@@ -76,6 +69,13 @@ notation.
     \item{\code{call}}{The \code{call} used to construct the scale for reporting messages.}
     \item{\code{super}}{The super class to use for the constructed scale}
   }}
+
+\item{alt}{If \code{TRUE}, then when \code{n == 3},
+use a solid circle, plus sign and
+empty triangle. Otherwise use a solid circle, empty circle, and empty
+triangle. Defaults to \code{FALSE}, the triple Tremmel's Experiment 1
+actually measured; the \code{TRUE} triple is argued on feature-dimension
+grounds that Tremmel flags as not directly supported by the experiments.}
 }
 \value{
 A ggplot2 scale object.
@@ -84,7 +84,7 @@ A ggplot2 scale object.
 Shape scales from Tremmel (1995)
 }
 \examples{
-library("ggplot2")
+library(ggplot2)
 
 p <- ggplot(mtcars, aes(x = mpg, y = hp, shape = factor(cyl))) +
   geom_point()
@@ -94,12 +94,13 @@ p + scale_shape_tremmel(alt = TRUE)
 p + scale_shape_tremmel(overlap = TRUE)
 }
 \seealso{
-\code{\link{tremmel_shape_pal}()} for a description of the palette.
+\code{\link[=tremmel_shape_pal]{tremmel_shape_pal()}} for a description of the palette.
 
 Other shapes:
-\code{\link[=circlefill_shape_pal]{circlefill_shape_pal()}},
 \code{\link[=cleveland_shape_pal]{cleveland_shape_pal()}},
-\code{\link[=scale_shape_circlefill]{scale_shape_circlefill()}},
+\code{\link[=embed_shapes_font]{embed_shapes_font()}},
+\code{\link[=geom_point_glyph]{geom_point_glyph()}},
+\code{\link[=register_shapes_font]{register_shapes_font()}},
 \code{\link[=scale_shape_cleveland]{scale_shape_cleveland()}},
 \code{\link[=tremmel_shape_pal]{tremmel_shape_pal()}}
 }

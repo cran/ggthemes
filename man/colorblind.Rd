@@ -6,9 +6,9 @@
 \alias{scale_colour_colourblind}
 \alias{scale_colour_colorblind}
 \alias{scale_color_colorblind}
-\alias{scale_fill_colorblind}
 \alias{scale_fill_colourblind}
-\title{Colorblind Color Palette (Discrete) and Scales}
+\alias{scale_fill_colorblind}
+\title{Colorblind color palette (discrete) and scales}
 \usage{
 colorblind_pal(black = TRUE)
 
@@ -20,9 +20,9 @@ scale_colour_colorblind(black = TRUE, ...)
 
 scale_color_colorblind(black = TRUE, ...)
 
-scale_fill_colorblind(black = TRUE, ...)
-
 scale_fill_colourblind(black = TRUE, ...)
+
+scale_fill_colorblind(black = TRUE, ...)
 }
 \arguments{
 \item{black}{If \code{FALSE}, drop black from the palette. Black is often
@@ -89,17 +89,24 @@ notation.
 }
 \value{
 \code{colorblind_pal()} and \code{colourblind_pal()} return a palette function that takes the number of
-  colours \code{n} and returns a character vector of \code{n} hex colours. The \code{scale_*()} functions
-  return a ggplot2 scale object.
+colors \code{n} and returns a character vector of \code{n} hex colors. The \verb{scale_*()} functions
+return a ggplot2 scale object.
 }
 \description{
 An eight-color colorblind safe qualitative discrete palette.
 
-`r lifecycle::badge("deprecated")`
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} \code{scale_colour_colorblind()} is
+deprecated in favor of \code{scale_colour_colourblind()} and
+\code{scale_color_colorblind()}.
+}
+\details{
+These are the Okabe-Ito colors, the same as base R's
+\code{palette.colors(palette = "Okabe-Ito")}. The scales are a convenience for
+using them in ggplot2.
 }
 \examples{
-library("ggplot2")
-library("scales")
+library(ggplot2)
+library(scales)
 
 show_col(colorblind_pal()(8))
 show_col(colorblind_pal(black = FALSE)(7))
@@ -115,10 +122,10 @@ p + theme_igray() + scale_colour_colourblind()
 \references{
 Chang, W. "\href{http://www.cookbook-r.com/Graphs/Colors_(ggplot2)/#a-colorblind-friendly-palette}{Cookbook for R}"
 
-\verb{https://jfly.iam.u-tokyo.ac.jp/color}
+\url{https://jfly.uni-koeln.de/color/}
 }
 \seealso{
-The \pkg{dichromat} package, \code{\link[scales]{dichromat_pal}()},
-  and \code{\link{scale_color_tableau}()} for other colorblind palettes.
+The dichromat package, \code{\link[scales:dichromat_pal]{scales::dichromat_pal()}},
+and \code{\link[=scale_color_tableau]{scale_color_tableau()}} for other colorblind palettes.
 }
-\concept{colour colorblind}
+\concept{color colorblind}

@@ -3,17 +3,17 @@
 PT_TO_MM <- 0.352778 # nolint: object_name_linter
 
 charopts <- function(x) {
-  paste(sprintf("\\code{\"%s\"}", x), collapse = ", ")
+  toString(sprintf("\\code{\"%s\"}", x))
 }
 
 # copied from ggplot2
 "%||%" <- function(a, b) {
-  if (!is.null(a)) a else b
+  if (!is.null(a)) a else b # nolint: coalesce_linter. This defines %||% (base R has it from 4.4.0).
 }
 
 # copied from ggplot2
 ggname <- function(prefix, grob) {
-  grob$name <- grid::grobName(grob, prefix)
+  grob$name <- grobName(grob, prefix)
   grob
 }
 
@@ -26,8 +26,9 @@ mid_rescaler <- function(mid) {
   }
 }
 
-rd_optlist <- function(x) {
-  paste0("\\code{\"", as.character(x), "\"}", collapse = ", ")
+# Markdown list of option values, for inline R in roxygen.
+md_optlist <- function(x) {
+  paste0("`\"", as.character(x), "\"`", collapse = ", ")
 }
 
 #' Warn about shape palettes using pch codes derived from Unicode symbols
@@ -55,6 +56,59 @@ check_pal_n_negative <- function(n, call = rlang::caller_env()) {
   if (n < 0) {
     cli::cli_abort("{.arg n} must be a non-negative integer, not {n}.", call = call)
   }
+}
+
+# A palette or scheme name: one string, from `choices`. Without the string
+# check, a vector reaches `%in%` or `[[` and fails with a message that names
+# nothing the caller passed.
+check_choice <- function(x, choices, arg = rlang::caller_arg(x), call = rlang::caller_env()) {
+  if (!rlang::is_string(x) || !x %in% choices) {
+    cli::cli_abort("{.arg {arg}} must be one of {.val {choices}}, not {.val {x}}.", call = call)
+  }
+  invisible(x)
+}
+
+check_direction <- function(direction, call = rlang::caller_env()) {
+  if (length(direction) != 1L || is.na(direction) || !direction %in% c(-1, 1)) {
+    cli::cli_abort("{.arg direction} must be 1 or -1, not {.val {direction}}.", call = call)
+  }
+  invisible(direction)
+}
+
+check_ggplot <- function(plot, arg = rlang::caller_arg(plot), call = rlang::caller_env()) {
+  if (!ggplot2::is_ggplot(plot)) {
+    cli::cli_abort("{.arg {arg}} must be a ggplot object, not {.obj_type_friendly {plot}}.", call = call)
+  }
+}
+
+# `layer` indexes the built layer data, so it must be a single whole number
+# within range.
+check_layer <- function(layer, n_layers, call = rlang::caller_env()) {
+  rlang::check_number_whole(layer, min = 1, call = call)
+  if (layer > n_layers) {
+    cli::cli_abort(
+      "{.arg layer} must be at most {n_layers}, the number of layers in {.arg plot}, not {layer}.",
+      call = call
+    )
+  }
+}
+
+# Arguments after `...` used to be positional. Now that `...` comes first, an
+# old positional call would silently pass its values on as scale options (e.g.
+# `name`), so reject unnamed arguments instead.
+check_dots_named <- function(..., call = rlang::caller_env()) {
+  nms <- rlang::names2(rlang::enexprs(...))
+  if (all(nzchar(nms))) {
+    return(invisible())
+  }
+  position <- which(!nzchar(nms)) # nolint: object_usage_linter (used in the message below)
+  cli::cli_abort(
+    c(
+      "Arguments in {.arg ...} must be named.",
+      "x" = "Unnamed {cli::qty(position)}argument{?s} in position{?s} {position}."
+    ),
+    call = call
+  )
 }
 
 check_pal_n <- function(n, max_n) {
@@ -85,10 +139,46 @@ manual_pal_checked <- function(values, type = NULL) {
 
 #' Extract colors from ggthemes data
 #'
-#' @param path A character vector of the path in \code{ggthemes_data}.
+#' @param path A character vector of the path in `ggthemes_data`.
 #' @param colors A character vector of color names.
 #' @noRd
 get_colors <- function(path, colors) {
   x <- ggthemes::ggthemes_data[[path]]
   unname(x[["value"]][x[["name"]] %in% colors])
+}
+
+# Make a theme's own palettes the defaults for discrete scales, so that
+# `p + theme_x()` draws in the theme's colours without `scale_*_x()`. Explicit
+# scales still take precedence. NULL leaves that aesthetic's palette unset.
+theme_palettes <- function(colour, fill = colour, shape = NULL, linetype = NULL) {
+  theme(
+    palette.colour.discrete = theme_pal_fallback(colour, scales::pal_hue()),
+    palette.fill.discrete = theme_pal_fallback(fill, scales::pal_hue()),
+    palette.shape.discrete = theme_pal_fallback(shape, scales::pal_shape()),
+    palette.linetype.discrete = theme_pal_fallback(linetype, scales::pal_linetype())
+  )
+}
+
+# A theme palette is applied implicitly, so running out of values must not
+# drop data the way an explicit scale_*() does. With more levels than the
+# palette has, use ggplot2's default palette for that aesthetic instead.
+theme_pal_fallback <- function(pal, fallback) {
+  if (is.null(pal)) {
+    return(NULL)
+  }
+  max_n <- attr(pal, "max_n") %||% scales::palette_nlevels(pal)
+  if (is.na(max_n)) {
+    return(pal)
+  }
+  function(n) {
+    if (n <= max_n) {
+      return(pal(n))
+    }
+    cli::cli_warn(c(
+      "The theme's palette has {max_n} value{?s}, but {n} are needed.",
+      "i" = "Using ggplot2's default palette instead.",
+      "i" = "Add a {.code scale_*()} to choose another palette."
+    ))
+    fallback(n)
+  }
 }

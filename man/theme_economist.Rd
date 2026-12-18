@@ -9,13 +9,14 @@ theme_economist(
   base_size = 10,
   base_family = "sans",
   horizontal = TRUE,
-  dkpanel = deprecated()
+  dkpanel = FALSE,
+  lightpanel = FALSE
 )
 
 theme_economist_white(
-  base_size = 10,
+  base_size = 11,
   base_family = "sans",
-  gray_bg = deprecated(),
+  gray_bg = TRUE,
   horizontal = TRUE
 )
 }
@@ -24,81 +25,105 @@ theme_economist_white(
 
 \item{base_family}{base font family}
 
-\item{horizontal}{\code{logical} Horizontal gridlines? If
-\code{FALSE}, vertical gridlines are drawn instead, for use with
-\code{\link[ggplot2]{coord_flip}()}.}
+\item{horizontal}{If \code{TRUE} (the default), draw horizontal grid lines.}
 
-\item{dkpanel}{`r lifecycle::badge("deprecated")` The darker panel was
-a feature of the pre-2017 design and no longer has any effect.}
+\item{dkpanel}{If \code{TRUE}, use a darker background for the panel region: the
+panels and strips are a darker blue-gray than the plot's ground, as in the
+charts with panels of 2012 to mid-2015. The default is \code{FALSE}.}
 
-\item{gray_bg}{`r lifecycle::badge("deprecated")` No longer has any
-effect.}
+\item{lightpanel}{If \code{TRUE}, use a lighter background for the panel region:
+the plot's ground is a deeper blue-gray and the panels are paler than it,
+as in the charts with panels from the second half of 2015, which replaced
+the darker panels of \code{dkpanel}: the same two colors, swapped. The panel
+headings (strips) stay on the ground. Use at most one of \code{dkpanel} and
+\code{lightpanel}. The default is \code{FALSE}.}
+
+\item{gray_bg}{If \code{TRUE} (the default), use a gray background; otherwise,
+use a white background.}
 }
 \value{
-An object of class \code{\link[ggplot2]{theme}()}.
+An object of class \code{\link[ggplot2:theme]{ggplot2::theme()}}.
 }
 \description{
-A theme that approximates the style of charts in \emph{The Economist}.
+A theme that approximates the style of \emph{The Economist}.
 }
 \details{
-This follows the chart design \emph{The Economist} introduced in 2017
-and still publishes today: a white plot area on a pale ground, light
-horizontal gridlines only, a black x-axis baseline with tick marks
-below it, and no y-axis rule or ticks. Use
-\code{\link{scale_colour_economist}()} with it.
+\code{\link[=theme_economist]{theme_economist()}} implements the standard bluish-gray
+background theme in the print \emph{The Economist} and
+\href{https://www.economist.com/}{economist.com}.
 
-Two conventions of the house style cannot be expressed as theme
-elements, and have to be set on the plot itself:
+\code{\link[=theme_economist_white]{theme_economist_white()}} implements a variant with a white
+panel and light gray (or white) background often used by \emph{The Economist}
+blog \href{https://www.economist.com/topics/graphic-detail}{Graphic Detail}.
 
-\itemize{
-\item \emph{The Economist} puts the y axis on the right. Use
-\code{scale_y_continuous(position = "right")}.
-\item Charts are tagged with a small red rectangle above the title.
-Draw it with \code{\link[ggplot2]{annotate}()} or
-\code{\link[grid]{grid.rect}()} in "Econ red", which is
-\code{ggthemes_data$economist$main} row \code{"econ red"}.
+Use \code{\link[=scale_color_economist]{scale_color_economist()}} with this theme.
+The y axis should be displayed on the right hand side.
+
+Every size in the theme is in base sizes, so a chart keeps its proportions
+at any \code{base_size}. They were measured on the print charts of 2012 to 2018
+in a corpus of \emph{The Economist}'s charts, whose one-column charts are 160pt
+wide and set in a base size of about 6.5pt: the title is 1.45 base sizes, the
+subtitle 1.15 and the source line 0.95, all flush left with the chart; the
+margins at the sides are 1.9 base sizes; and the white gridlines are 0.08
+base sizes wide. Ticks and the margins around axis titles are those of the
+2017 style guide, in base sizes (see \code{\link[=theme_economist_2017]{theme_economist_2017()}}), but the ticks
+point into the panel. Use \code{base_size = 6.5} for a chart 160pt (2.2in) across
+and scale it up in proportion for a larger one.
+
+\emph{The Economist} uses "ITC Officina Sans" as its font for graphs. If
+you have access to this font, you can use it with the
+extrafont package. "Verdana" is a good substitute.
+}
+\section{Palettes}{
+
+The theme sets \code{\link[=economist_pal]{economist_pal()}} for discrete color and fill scales as the
+default palettes, so a plot draws in the theme's colors without a matching
+scale. A \verb{scale_*()} added to the plot still takes precedence.
 }
 
-\emph{The Economist} sets charts in "Econ Sans", which is not publicly
-available. Any narrow humanist sans is a reasonable substitute; with
-the \pkg{extrafont} package, "Roboto Condensed" or "Fira Sans
-Condensed" are close.
-}
 \examples{
-library("ggplot2")
+library(ggplot2)
 
 p <- ggplot(mtcars) +
      geom_point(aes(x = wt, y = mpg, colour = factor(gear))) +
      facet_wrap(~am) +
-     # The Economist puts the y-axis labels on the right-hand side
-     scale_y_continuous(position = "right") +
-     labs(
-       title = "Heavier, thirstier",
-       subtitle = "Fuel economy v weight, by number of forward gears",
-       caption = "Source: Motor Trend, 1974"
-     )
+     # Economist puts x-axis labels on the right-hand side
+     scale_y_continuous(position = "right")
 
 ## Standard
 p + theme_economist() +
   scale_colour_economist()
 
-# Vertical gridlines, for use with coord_flip()
+# Change axis lines to vertical
 p + theme_economist(horizontal = FALSE) +
     scale_colour_economist() +
     coord_flip()
 
-## Ordered data uses one hue's equal-lightness steps instead
-ggplot(mtcars) +
-  geom_point(aes(x = wt, y = mpg, colour = hp)) +
-  scale_colour_economist_c(hue = "blue") +
-  theme_economist()
+## Panels darker than the ground, as in the charts of 2012 to mid-2015
+p + theme_economist(dkpanel = TRUE) +
+    scale_colour_economist()
+
+## Panels lighter than the ground, as in the charts from mid-2015
+p + theme_economist(lightpanel = TRUE) +
+    scale_colour_economist()
+
+## White panel/light gray background
+p + theme_economist_white() +
+    scale_colour_economist()
+
+## All white variant
+p + theme_economist_white(gray_bg = FALSE) +
+    scale_colour_economist()
 
 \dontrun{
 
-## The Economist sets charts in "Econ Sans", which is not publicly
-## available. Any narrow humanist sans is a reasonable substitute, if it is
-## installed on your system.
-p + theme_economist(base_family = "Roboto Condensed") +
+## The Economist uses ITC Officina Sans
+library(extrafont)
+p + theme_economist(base_family="ITC Officina Sans") +
+    scale_colour_economist()
+
+## Verdana is a widely available substitute
+p + theme_economist(base_family="Verdana") +
     scale_colour_economist()
 
 }
@@ -106,7 +131,12 @@ p + theme_economist(base_family = "Roboto Condensed") +
 \references{
 \itemize{
 \item \href{https://www.economist.com/}{The Economist}
-\item \emph{The Economist visual styleguide}, version 1.2, 4 May 2017.
+\item \href{https://spiekermann.com/en/itc-officina-display/}{Spiekerblog, "ITC Officina Display", January 1, 2007.}
 }
+}
+\seealso{
+Other themes economist:
+\code{\link[=economist_chart]{economist_chart()}},
+\code{\link[=economist_plus_minus]{economist_plus_minus()}}
 }
 \concept{themes economist}

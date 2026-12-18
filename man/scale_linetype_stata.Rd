@@ -71,11 +71,11 @@ notation.
 A ggplot2 scale object.
 }
 \description{
-See \code{\link{stata_linetype_pal}()} for details.
+See \code{\link[=stata_linetype_pal]{stata_linetype_pal()}} for details.
 }
 \examples{
-require("ggplot2")
-if (require("tidyr") && require("dplyr")) {
+require(ggplot2)
+if (require(tidyr) && require(dplyr)) {
   rescale01 <- function(x) {
     (x - min(x)) / diff(range(x))
   }

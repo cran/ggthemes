@@ -1,32 +1,38 @@
 #' A ggplot theme originated from the pander package
 #'
-#' The \pkg{pander} ships with a default theme when the 'unify plots' option is
-#' enabled via \code{panderOptions}, which is now also available outside of \pkg{pander} internals, like \code{evals},
-#' \code{eval.msgs} or \code{Pandoc.brew}.
+#' The pander package ships with a default theme when the 'unify plots' option is
+#' enabled via `panderOptions`, which is now also available outside of pander internals, like `evals`,
+#' `eval.msgs` or `Pandoc.brew`.
 #' @inheritParams ggplot2::theme_bw
-#' @param nomargin suppress the white space around the plot (boolean)
-#' @param ff font family, like \code{sans}. Deprecated: use \code{base_family} instead.
-#' @param fc font color (name or hexa code)
-#' @param fs font size (integer). Deprecated: use \code{base_size} instead.
-#' @param gM major grid (boolean)
-#' @param gm minor grid (boolean)
-#' @param gc grid color (name or hexa code)
-#' @param gl grid line type (\code{lty})
-#' @param boxes to render a border around the plot or not
-#' @param bc background color (name or hexa code)
-#' @param pc panel background color (name or hexa code)
-#' @param lp legend position
-#' @param axis axis angle as defined in \code{par(les)}
-#' @return A ggplot2 theme object (class \code{theme}).
+#' @param nomargin Whether to suppress the white space around the plot.
+#' @param ff `r lifecycle::badge("defunct")` Use `base_family` instead.
+#' @param fc Font color, as a name or hex code.
+#' @param fs `r lifecycle::badge("defunct")` Use `base_size` instead.
+#' @param gM Whether to draw the major grid.
+#' @param gm Whether to draw the minor grid.
+#' @param gc Grid color, as a name or hex code.
+#' @param gl Grid line type (`lty`).
+#' @param boxes Whether to draw a border around the plot.
+#' @param bc Background color, as a name or hex code.
+#' @param pc Panel background color, as a name or hex code.
+#' @param lp Legend position.
+#' @param axis Axis label angle, as defined by `par("las")`.
+#' @returns A ggplot2 theme object (class `theme`).
+#' @section Palettes:
+#' The theme sets [palette_pander()] for discrete color and fill scales as the
+#' default palettes, so a plot draws in the theme's colors without a matching
+#' scale. A `scale_*()` added to the plot still takes precedence.
 #' @export
+#' @family themes pander
 #' @example inst/examples/ex-theme_pander.R
+# nolint next: cyclocomp_linter. Each argument falls back to its panderOptions() value.
 theme_pander <- function(
-  base_size = 12, # nolint: cyclocomp_linter
+  base_size = 12,
   base_family = "sans",
   nomargin = TRUE,
-  ff = NULL,
+  ff = lifecycle::deprecated(),
   fc = "black",
-  fs = NULL,
+  fs = lifecycle::deprecated(),
   gM = TRUE, # nolint: object_name_linter
   gm = TRUE,
   gc = "grey",
@@ -37,13 +43,11 @@ theme_pander <- function(
   lp = "right",
   axis = 1
 ) {
-  if (hasArg(ff)) {
-    base_family <- ff
-    cli::cli_warn("{.arg ff} is deprecated. Use {.arg base_family} instead.")
+  if (lifecycle::is_present(ff)) {
+    lifecycle::deprecate_stop("2.0.0", "theme_pander(ff)", "theme_pander(base_family)")
   }
-  if (hasArg(fs)) {
-    base_size <- fs
-    cli::cli_warn("{.arg fs} is deprecated. Use {.arg base_size} instead.")
+  if (lifecycle::is_present(fs)) {
+    lifecycle::deprecate_stop("2.0.0", "theme_pander(fs)", "theme_pander(base_size)")
   }
 
   if (requireNamespace("pander", quietly = TRUE)) {
@@ -92,70 +96,71 @@ theme_pander <- function(
   tc <- ifelse(pc == "transparent", bc, pc) # 'transparent' color
 
   ## default colors, font and legend position
-  res <- theme(
-    text = element_text(family = base_family),
-    plot.background = element_rect(fill = bc, colour = NA),
-    panel.grid = element_line(
-      colour = gc,
-      linewidth = 0.2,
-      linetype = gl
-    ),
-    panel.grid.minor = element_line(linewidth = 0.1),
-    axis.ticks = element_line(
-      colour = gc,
-      linewidth = 0.2
-    ),
-    plot.title = element_text(
-      colour = fc,
-      face = "bold",
-      size = base_size * 1.2
-    ),
-    axis.text = element_text(
-      colour = fc,
-      face = "plain",
-      size = base_size * 0.8
-    ),
-    legend.text = element_text(
-      colour = fc,
-      face = "plain",
-      size = base_size * 0.8
-    ),
-    legend.title = element_text(
-      colour = fc,
-      face = "italic",
-      size = base_size
-    ),
-    axis.title.x = element_text(
-      colour = fc,
-      face = "plain",
-      size = base_size
-    ),
-    strip.text.x = element_text(
-      colour = fc,
-      face = "plain",
-      size = base_size
-    ),
-    axis.title.y = element_text(
-      colour = fc,
-      face = "plain",
-      size = base_size,
-      angle = 90
-    ),
-    strip.text.y = element_text(
-      colour = fc,
-      face = "plain",
-      size = base_size,
-      angle = -90
-    ),
-    legend.key = element_rect(colour = gc, fill = "transparent"),
-    strip.background = element_rect(
-      colour = gc,
-      fill = "transparent"
-    ),
-    panel.border = element_rect(fill = NA, colour = gc),
-    panel.background = element_rect(fill = pc, colour = gc),
-    legend.position = lp
-  )
+  res <- theme_grey(base_size = base_size, base_family = base_family) +
+    theme(
+      text = element_text(family = base_family),
+      plot.background = element_rect(fill = bc, colour = NA),
+      panel.grid = element_line(
+        colour = gc,
+        linewidth = 0.2,
+        linetype = gl
+      ),
+      panel.grid.minor = element_line(linewidth = 0.1),
+      axis.ticks = element_line(
+        colour = gc,
+        linewidth = 0.2
+      ),
+      plot.title = element_text(
+        colour = fc,
+        face = "bold",
+        size = base_size * 1.2
+      ),
+      axis.text = element_text(
+        colour = fc,
+        face = "plain",
+        size = base_size * 0.8
+      ),
+      legend.text = element_text(
+        colour = fc,
+        face = "plain",
+        size = base_size * 0.8
+      ),
+      legend.title = element_text(
+        colour = fc,
+        face = "italic",
+        size = base_size
+      ),
+      axis.title.x = element_text(
+        colour = fc,
+        face = "plain",
+        size = base_size
+      ),
+      strip.text.x = element_text(
+        colour = fc,
+        face = "plain",
+        size = base_size
+      ),
+      axis.title.y = element_text(
+        colour = fc,
+        face = "plain",
+        size = base_size,
+        angle = 90
+      ),
+      strip.text.y = element_text(
+        colour = fc,
+        face = "plain",
+        size = base_size,
+        angle = -90
+      ),
+      legend.key = element_rect(colour = gc, fill = "transparent"),
+      strip.background = element_rect(
+        colour = gc,
+        fill = "transparent"
+      ),
+      panel.border = element_rect(fill = NA, colour = gc),
+      panel.background = element_rect(fill = pc, colour = gc),
+      legend.position = lp
+    )
 
   ## disable box(es) around the plot
   if (!isTRUE(boxes)) {
@@ -248,25 +253,43 @@ theme_pander <- function(
       )
   }
 
-  res
+  res +
+    # palette_pander() recycles its colors; give the theme its true size so that
+    # too many groups fall back to ggplot2's palette instead of repeating colors.
+    theme_palettes(structure(palette_pander, max_n = length(pander_colours())))
 }
 
 
 #' Color palette from the pander package
 #'
-#' The \pkg{pander} ships with a default colorblind and printer-friendly
-#' color palette borrowed from \verb{https://jfly.iam.u-tokyo.ac.jp/color/}.
+#' The pander package ships with a default colorblind and printer-friendly
+#' color palette borrowed from <https://jfly.uni-koeln.de/color/>.
 #'
-#' @param n number of colors. This palette supports up to eight colors.
-#' @param random_order if the palette should be reordered randomly before
-#'  rendering each plot to get colorful images
-#' @return A character vector of \code{n} hex colours, recycled if \code{n} exceeds the number of colours available.
-#'   Unlike the other \code{*_pal()} functions, this is itself the palette function.
+#' @param n Number of colors. This palette supports up to eight colors.
+#' @param random_order Whether to shuffle the palette randomly before
+#'   rendering each plot.
+#' @returns A character vector of `n` hex colors, recycled if `n` exceeds the number of colors available.
+#'   Unlike the other `*_pal()` functions, this is itself the palette function.
 #' @export
-#' @family colour pander
+#' @family color pander
 #' @example inst/examples/ex-palette_pander.R
 palette_pander <- function(n, random_order = FALSE) {
-  ## default (colorblind and printer-friendly) colors
+  cols <- pander_colours()
+
+  if (isTRUE(random_order)) {
+    cols <- sample(cols)
+  }
+
+  if (length(cols) < n) {
+    cols <- rep_len(cols, n)
+  }
+
+  cols[seq_len(n)]
+}
+
+# The colors palette_pander() draws from: panderOptions("graph.colors") when
+# pander is installed, otherwise its colorblind and printer-friendly default.
+pander_colours <- function() {
   cols <- c(
     "#56B4E9",
     "#009E73",
@@ -281,29 +304,20 @@ palette_pander <- function(n, random_order = FALSE) {
   if (requireNamespace("pander", quietly = TRUE)) {
     cols <- pander::panderOptions("graph.colors")
   }
-
-  if (isTRUE(random_order)) {
-    cols <- sample(cols)
-  }
-
-  if (length(cols) < n) {
-    cols <- rep(cols, length.out = n)
-  }
-
-  cols[seq_len(n)]
+  cols
 }
 
 
 #' Color scale from the pander package
 #'
-#' The \pkg{pander} ships with a default colorblind and printer-friendly color
-#' palette borrowed from \verb{https://jfly.iam.u-tokyo.ac.jp/color/}.
+#' The pander package ships with a default colorblind and printer-friendly color
+#' palette borrowed from <https://jfly.uni-koeln.de/color/>.
 #' @inheritParams ggplot2::scale_colour_hue
 #' @inheritParams palette_pander
-#' @family colour pander
+#' @family color pander
 #' @rdname scale_pander
-#' @seealso \code{\link{theme_pander}()}
-#' @return A ggplot2 scale object.
+#' @seealso [theme_pander()]
+#' @returns A ggplot2 scale object.
 #' @export
 #' @example inst/examples/ex-scale_pander.R
 scale_color_pander <- function(...) {

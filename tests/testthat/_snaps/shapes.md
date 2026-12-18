@@ -1,17 +1,20 @@
-# circlefill_pal works
+# circlefill_shape_pal and scale_shape_circlefill are defunct
 
     Code
-      pal <- circlefill_shape_pal()
+      circlefill_shape_pal()
     Condition
-      Warning:
-      `circlefill_shape_pal()` was deprecated in ggthemes 5.0.0.
+      Error:
+      ! `circlefill_shape_pal()` was deprecated in ggthemes 5.0.0 and is now defunct.
+      i Please use `tableau_shape_pal("proportions", unicode = TRUE)` instead.
+
+---
+
     Code
-      expect_type(pal, "closure")
-      expect_equal(attr(pal, "max_n"), 5L)
-      n <- 4L
-      values <- pal(n)
-      expect_type(values, "integer")
-      expect_equal(length(values), n)
+      scale_shape_circlefill()
+    Condition
+      Error:
+      ! `scale_shape_circlefill()` was deprecated in ggthemes 5.0.0 and is now defunct.
+      i Please use `scale_shape_tableau(palette = "proportions", unicode = TRUE)` instead.
 
 # warn_unicode_pch warns only for unicode pch on non-UTF-8 locales
 
@@ -22,4 +25,13 @@
       This shape palette uses pch codes derived from Unicode symbols, and your R session's locale is not UTF-8.
       i Rendering may fail with a low-level error (e.g. "conversion failure ... in 'mbcsToSbcs'").
       i Try a UTF-8 locale, or a Cairo-based graphics device (e.g. cairo_pdf(), agg_png()).
+
+# scale_shape_tremmel() takes alt by name only
+
+    Code
+      scale_shape_tremmel(TRUE, TRUE)
+    Condition
+      Error in `scale_shape_tremmel()`:
+      ! Arguments in `...` must be named.
+      x Unnamed argument in position 1.
 

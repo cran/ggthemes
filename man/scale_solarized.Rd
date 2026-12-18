@@ -13,7 +13,9 @@ scale_colour_solarized(accent = "blue", ...)
 scale_color_solarized(accent = "blue", ...)
 }
 \arguments{
-\item{accent}{\code{character} Starting color.}
+\item{accent}{A string, the name of the starting color: one of \code{"yellow"},
+\code{"orange"}, \code{"red"}, \code{"magenta"}, \code{"violet"}, \code{"blue"}, \code{"cyan"} or
+\code{"green"}.}
 
 \item{...}{
   Arguments passed on to \code{\link[ggplot2:discrete_scale]{discrete_scale}}
@@ -77,10 +79,10 @@ notation.
 A ggplot2 scale object.
 }
 \description{
-See \code{\link{solarized_pal}()} for details.
+See \code{\link[=solarized_pal]{solarized_pal()}} for details.
 }
 \examples{
-library("ggplot2")
+library(ggplot2)
 
 p <- ggplot(mtcars) +
   geom_point(aes(x = wt, y = mpg, colour = factor(gear))) +
@@ -88,7 +90,7 @@ p <- ggplot(mtcars) +
 p + theme_solarized() + scale_colour_solarized()
 }
 \seealso{
-Other colour solarized:
+Other color solarized:
 \code{\link[=solarized_pal]{solarized_pal()}}
 }
-\concept{colour solarized}
+\concept{color solarized}

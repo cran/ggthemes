@@ -60,6 +60,30 @@ test_that("scale_linetype_stata works", {
   expect_s3_class(scale_linetype_stata(), "ScaleDiscrete")
 })
 
+test_that("every stata linetype is a valid R linetype", {
+  # R takes a named linetype, or 2, 4, 6 or 8 hex digits (1-F) giving dash and
+  # gap lengths. The eleventh, longdash_shortdash, was once "F434343", which
+  # failed any plot with 11 or more linetypes.
+  values <- stata_linetype_pal()(attr(stata_linetype_pal(), "max_n"))
+  expect_length(values, 15)
+  valid <- values == "solid" | grepl("^([1-9A-F]{2}){1,4}$", values)
+  expect_equal(values[!valid], character(0))
+  expect_equal(values[11], "F434")
+  expect_false(anyDuplicated(values) > 0)
+})
+
+test_that("scale_linetype_stata draws all of its linetypes", {
+  n <- attr(stata_linetype_pal(), "max_n")
+  df <- data.frame(x = rep(1:2, n), y = rep(seq_len(n), each = 2), g = factor(rep(seq_len(n), each = 2)))
+  p <- ggplot2::ggplot(df, ggplot2::aes(.data$x, .data$y, linetype = .data$g)) +
+    ggplot2::geom_line() +
+    scale_linetype_stata()
+  path <- withr::local_tempfile(fileext = ".png")
+  grDevices::png(path)
+  on.exit(grDevices::dev.off(), add = TRUE)
+  expect_no_error(print(p))
+})
+
 # Palette contents verified against the official scheme files shipped in
 # Stata's ado/base/s (see data-raw/theme-data/stata.yml for provenance).
 
@@ -164,18 +188,41 @@ test_that("stcolor matches the reference graph's key colors", {
   expect_equal(th[["legend.position"]], "right")
 })
 
-test_that("omitting scheme is soft-deprecated", {
-  lifecycle::expect_deprecated(stata_pal())
-  lifecycle::expect_deprecated(theme_stata())
-  lifecycle::expect_deprecated(scale_colour_stata())
-  lifecycle::expect_deprecated(scale_fill_stata())
+test_that("scheme defaults to stcolor, Stata 18's factory default", {
+  expect_no_warning(pal <- stata_pal())
+  expect_equal(pal(15), stata_pal("stcolor")(15))
+  expect_equal(theme_stata(), theme_stata(scheme = "stcolor"))
+  expect_equal_scale(scale_colour_stata(), scale_colour_stata("stcolor"))
+  expect_equal_scale(scale_fill_stata(), scale_fill_stata("stcolor"))
 })
 
 test_that("theme_stata draws correctly", {
-  # `scheme` is passed explicitly: its default changes in 7.0.0, and a baseline
-  # should move only when someone means to move it.
+  # `scheme` is passed explicitly so that a change of default doesn't move
+  # this baseline.
   expect_doppelganger(
     "theme_stata",
     theme_test_plot() + theme_stata(scheme = "s2color")
   )
+})
+
+test_that("theme_stata draws its stcolor default correctly", {
+  expect_doppelganger("theme_stata-stcolor", theme_test_plot() + theme_stata())
+})
+
+test_that("stata_linewidths has one value per style name", {
+  expect_false(anyDuplicated(names(stata_linewidths)) > 0)
+  expect_equal(stata_linewidths[["thin"]], 0.2 / 0.3)
+  expect_equal(stata_linewidths[["vthin"]], 0.15 / 0.3)
+})
+
+test_that("stata_linetype_pal() checks n like the other palettes", {
+  pal <- stata_linetype_pal()
+  expect_snapshot(pal(-1), error = TRUE)
+  expect_warning(pal(attr(pal, "max_n") + 1), "maximum of")
+})
+
+test_that("scheme = NULL, the default before 8.0.0, still means stcolor", {
+  expect_equal(stata_pal(NULL)(15), stata_pal("stcolor")(15))
+  expect_equal(theme_stata(scheme = NULL), theme_stata(scheme = "stcolor"))
+  expect_equal_scale(scale_colour_stata(NULL), scale_colour_stata("stcolor"))
 })

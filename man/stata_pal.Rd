@@ -4,18 +4,17 @@
 \alias{stata_pal}
 \title{Stata color palettes (discrete)}
 \usage{
-stata_pal(scheme = NULL)
+stata_pal(scheme = "stcolor")
 }
 \arguments{
-\item{scheme}{\code{character}. One of \code{"s2color"},
-\code{"s1rcolor"}, \code{"s1color"}, \code{"mono"}, \code{"stcolor"}, or
-\code{"economist"}. If \code{NULL}, the default, \code{"s2color"} is used
-and a deprecation message is issued; this default becomes \code{"stcolor"}
-in ggthemes 8.0.0.}
+\item{scheme}{A string, the Stata scheme. One of: \code{"s2color"},
+\code{"s1rcolor"}, \code{"s1color"}, \code{"mono"}, \code{"stcolor"}, or \code{"economist"}.
+The default, \code{"stcolor"}, is Stata's factory default since Stata 18.
+\code{NULL} is the same as the default.}
 }
 \value{
-A palette function. It takes the number of colours \code{n} and returns a character vector of \code{n}
-  hex colours, and can be used as the \code{palette} argument of \code{\link[ggplot2]{discrete_scale}()}.
+A palette function. It takes the number of colors \code{n} and returns a character vector of \code{n}
+hex colors, and can be used as the \code{palette} argument of \code{\link[ggplot2:discrete_scale]{ggplot2::discrete_scale()}}.
 }
 \description{
 Stata color palettes. See Stata documentation for a description of
@@ -24,22 +23,20 @@ the schemes, \url{https://www.stata.com/help.cgi?schemes}.
 \details{
 All these palettes support up to 15 values.
 
-
 Stata's palettes come in two generations, and both are included here.
-
-\describe{
-\item{Stata 17 and earlier}{Schemes \code{"s2color"}, \code{"s1color"},
+\itemize{
+\item \strong{Stata 17 and earlier:} schemes \code{"s2color"}, \code{"s1color"},
 \code{"s1rcolor"}, and \code{"mono"} are built from Stata's classic named
 colors (\code{navy}, \code{maroon}, \code{forest_green}, and so on) and the
 \code{gs0}--\code{gs16} gray scale. \code{"s2color"} was Stata's factory
-default through Stata 17.}
-\item{Stata 18 and later}{Scheme \code{"stcolor"} uses the
+default through Stata 17.
+\item \strong{Stata 18 and later:} scheme \code{"stcolor"} uses the
 \code{stc1}--\code{stc15} colors introduced in Stata 18. They are brighter
 than the classic palette and chosen to stay distinguishable for readers
 with a color vision deficiency. The first four are also available under
 the aliases \code{stblue}, \code{stred}, \code{stgreen}, and
 \code{styellow}. \code{"stcolor"} has been Stata's factory default since
-Stata 18.}
+Stata 18.
 }
 
 \code{"economist"} is not one of Stata's general-purpose schemes; it is the
@@ -47,7 +44,7 @@ set of Economist-styled colors that Stata ships in
 \code{scheme-economist.scheme}.
 }
 \examples{
-library("scales")
+library(scales)
 
 # Stata 18 and later (the current factory default)
 show_col(stata_pal("stcolor")(15))
@@ -59,7 +56,7 @@ show_col(stata_pal("s1color")(15))
 show_col(stata_pal("mono")(15))
 }
 \seealso{
-Other colour stata:
+Other color stata:
 \code{\link[=scale_colour_stata]{scale_colour_stata()}}
 }
-\concept{colour stata}
+\concept{color stata}

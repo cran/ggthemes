@@ -16,7 +16,7 @@ scale_fill_excel_new(theme = "Office", ...)
 \item{theme}{The name of the Office theme or color theme
 (not to be confused with ggplot2 themes) from which to derive the color
 palette. Available themes include:
-\Sexpr[results=rd]{ggthemes:::rd_optlist(names(ggthemes::ggthemes_data$excel$themes))}}
+\code{"Atlas"}, \code{"Badge"}, \code{"Berlin"}, \code{"Celestial"}, \code{"Crop"}, \code{"Depth"}, \code{"Droplet"}, \code{"Facet"}, \code{"Feathered"}, \code{"Gallery"}, \code{"Headlines"}, \code{"Integral"}, \code{"Ion Boardroom"}, \code{"Ion"}, \code{"Madison"}, \code{"Main Event"}, \code{"Mesh"}, \code{"Office"}, \code{"Office 2013"}, \code{"Organic"}, \code{"Parallax"}, \code{"Parcel"}, \code{"Retrospect"}, \code{"Savon"}, \code{"Slice"}, \code{"Vapor Trail"}, \code{"View"}, \code{"Wisp"}, \code{"Wood Type"}, \code{"Aspect"}, \code{"Blue Green"}, \code{"Blue II"}, \code{"Blue Warm"}, \code{"Blue"}, \code{"Grayscale"}, \code{"Green Yellow"}, \code{"Green"}, \code{"Marquee"}, \code{"Median"}, \code{"Office 2007"}, \code{"Orange Red"}, \code{"Orange"}, \code{"Paper"}, \code{"Red Orange"}, \code{"Red Violet"}, \code{"Red"}, \code{"Slipstream"}, \code{"Violet II"}, \code{"Violet"}, \code{"Yellow Orange"}, \code{"Yellow"}.}
 
 \item{...}{
   Arguments passed on to \code{\link[ggplot2:discrete_scale]{discrete_scale}}
@@ -83,7 +83,7 @@ A ggplot2 scale object.
 Discrete color scales used in current versions of Microsoft Office and Excel.
 }
 \examples{
-library("ggplot2")
+library(ggplot2)
 
 p <- ggplot(mtcars) +
   geom_point(aes(x = wt, y = mpg, colour = factor(gear))) +
@@ -91,9 +91,9 @@ p <- ggplot(mtcars) +
 p + theme_excel_new() + scale_colour_excel_new()
 }
 \seealso{
-Other colour excel:
+Other color excel:
 \code{\link[=excel_new_pal]{excel_new_pal()}},
 \code{\link[=excel_pal]{excel_pal()}},
 \code{\link[=scale_fill_excel]{scale_fill_excel()}}
 }
-\concept{colour excel}
+\concept{color excel}

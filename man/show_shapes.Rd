@@ -8,23 +8,24 @@ show_shapes(shapes, labels = TRUE)
 }
 \arguments{
 \item{shapes}{A numeric or character vector of shapes. See
-\code{\link[graphics]{par}()}.}
+\code{\link[graphics:par]{graphics::par()}}.}
 
-\item{labels}{Include the plotting character value of the symbol.}
+\item{labels}{If \code{TRUE} (the default), label each symbol with its plotting
+character value.}
 }
 \value{
-This function called for the side effect of creating a plot.
-  It returns \code{shapes}.
+Called for its side effect of creating a plot; returns \code{shapes}
+invisibly.
 }
 \description{
 A quick and dirty way to show shapes.
 }
 \examples{
-library("scales")
+library(scales)
 
 show_shapes(shape_pal()(5))
 show_shapes(shape_pal()(3), labels = TRUE)
 }
 \seealso{
-\code{\link[scales]{show_col}()}, \code{\link{show_linetypes}()}
+\code{\link[scales:show_col]{scales::show_col()}}, \code{\link[=show_linetypes]{show_linetypes()}}
 }

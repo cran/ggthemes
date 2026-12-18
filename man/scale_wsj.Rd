@@ -6,15 +6,15 @@
 \alias{scale_fill_wsj}
 \title{Wall Street Journal color and fill scales}
 \usage{
-scale_colour_wsj(palette = "colors6", ...)
+scale_colour_wsj(palette = "categorical", ...)
 
-scale_color_wsj(palette = "colors6", ...)
+scale_color_wsj(palette = "categorical", ...)
 
-scale_fill_wsj(palette = "colors6", ...)
+scale_fill_wsj(palette = "categorical", ...)
 }
 \arguments{
-\item{palette}{\code{character} The color palette to use: .
-\Sexpr[results=rd]{ggthemes:::rd_optlist(names(ggthemes::ggthemes_data$wsj$palettes))}}
+\item{palette}{A string, the palette to use. One of
+\code{"comparison"}, \code{"actual_forecast"}, \code{"direction"}, \code{"bright"}, \code{"bright_light"}, \code{"categorical"}, \code{"categorical_us"}, \code{"categorical_light"}, \code{"blues"}, \code{"greens"}, \code{"reds"}, \code{"golds"}, \code{"oranges"}.}
 
 \item{...}{
   Arguments passed on to \code{\link[ggplot2:discrete_scale]{discrete_scale}}
@@ -78,18 +78,30 @@ notation.
 A ggplot2 scale object.
 }
 \description{
-Colour and fill scales which use the palettes in \code{\link{wsj_pal}()}.
-These scales should be used with \code{\link{theme_wsj}()}.
+Discrete color and fill scales using \code{\link[=wsj_pal]{wsj_pal()}}. These scales should be
+used with \code{\link[=theme_wsj]{theme_wsj()}}.
 }
 \examples{
-library("ggplot2")
+library(ggplot2)
 
 ggplot(mtcars, aes(x = wt, y = mpg, colour = factor(gear))) +
   geom_point(size = 3) +
-  scale_colour_wsj("colors6")
+  scale_colour_wsj("categorical")
+
+ggplot(mtcars, aes(x = factor(cyl), fill = factor(gear))) +
+  geom_bar() +
+  scale_fill_wsj("categorical") +
+  theme_wsj()
 }
 \seealso{
-Other colour wsj:
-\code{\link[=wsj_pal]{wsj_pal()}}
+Other wsj:
+\code{\link[=geom_wsj_bands]{geom_wsj_bands()}},
+\code{\link[=geom_wsj_callout]{geom_wsj_callout()}},
+\code{\link[=geom_wsj_direction_bar]{geom_wsj_direction_bar()}},
+\code{\link[=geom_wsj_threshold]{geom_wsj_threshold()}},
+\code{\link[=theme_wsj]{theme_wsj()}},
+\code{\link[=wsj_label]{wsj_label()}},
+\code{\link[=wsj_pal]{wsj_pal()}},
+\code{\link[=wsj_year_label]{wsj_year_label()}}
 }
-\concept{colour wsj}
+\concept{wsj}

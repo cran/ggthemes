@@ -5,7 +5,7 @@ test_that("tableau_color_pal works", {
   n <- 3
   vals <- pal(n)
   expect_type(vals, "character")
-  expect_equal(length(vals), n)
+  expect_length(vals, n)
 })
 
 test_that("tableau_color_pal direction = -1 works", {
@@ -17,7 +17,7 @@ test_that("tableau_color_pal works with diverging palette", {
   n <- 3L
   pal <- tableau_color_pal("Orange-Blue Diverging", type = "ordered-diverging")(n)
   expect_type(pal, "character")
-  expect_equal(length(pal), n)
+  expect_length(pal, n)
 })
 
 test_that("tableau_color_pal raises error with invalid palette", {
@@ -25,7 +25,27 @@ test_that("tableau_color_pal raises error with invalid palette", {
 })
 
 test_that("tableau_shape_pal raises error with bad palette", {
-  expect_snapshot(tableau_shape_pal(palette = "gender"), error = TRUE)
+  # The stored name before the shape palettes were given lowercase ids.
+  expect_snapshot(tableau_shape_pal(palette = "Gender"), error = TRUE)
+})
+
+test_that("every Tableau shape set is a palette, with all its shapes under unicode = TRUE", {
+  local_missing_glyphs()
+  sets <- ggthemes_data$tableau[["shape-palettes"]]
+  for (nm in names(sets)) {
+    pal <- tableau_shape_pal(nm, unicode = TRUE)
+    expect_equal(attr(pal, "max_n"), nrow(sets[[nm]]), info = nm)
+    expect_equal(pal(nrow(sets[[nm]])), sets[[nm]]$pch_unicode, info = nm)
+  }
+})
+
+test_that("Tableau shape sets with fewer than two base shapes need unicode = TRUE", {
+  expect_snapshot(tableau_shape_pal("arrows"), error = TRUE)
+  expect_snapshot(tableau_shape_pal("gender"), error = TRUE)
+  for (nm in c("thin-arrows", "weather", "bug-tracking")) {
+    expect_error(tableau_shape_pal(nm), "must be `TRUE`", info = nm)
+  }
+  expect_equal(tableau_shape_pal("kpi")(5), c(4L, 33L, 16L, 17L, 18L))
 })
 
 test_that("tableau_shape_pal works", {
@@ -35,11 +55,47 @@ test_that("tableau_shape_pal works", {
   expect_type(attr(tableau_shape_pal(), "max_n"), "integer")
   # Base pch by default; the glyph branch is covered in test-shape-pal.R.
   expect_contains(c(0:25, 32:127), pal)
-  expect_equal(length(pal), n)
+  expect_length(pal, n)
 })
 
 test_that("scale_shape_tableau works", {
   expect_s3_class(scale_shape_tableau(), "ScaleDiscrete")
+})
+
+test_that("no two tableau shape palettes draw the same characters", {
+  # arrows and thin-arrows once held the same eight characters.
+  shapes <- ggthemes_data$tableau$`shape-palettes`
+  glyphs <- vapply(shapes, function(x) paste(x$character, collapse = " "), character(1))
+  expect_equal(names(glyphs)[duplicated(glyphs)], character(0))
+})
+
+test_that("tableau shape characters match their code points", {
+  # `unicode` documents the whole sequence, including any variation selector
+  # (U+FE0E text, U+FE0F emoji), so a selector recorded there but missing from
+  # the character, or the reverse, changes how the shape draws.
+  for (nm in names(ggthemes_data$tableau$`shape-palettes`)) {
+    shapes <- ggthemes_data$tableau$`shape-palettes`[[nm]]
+    sequences <- vapply(
+      shapes$character,
+      function(ch) paste(sprintf("U+%04X", utf8ToInt(ch)), collapse = " "),
+      character(1),
+      USE.NAMES = FALSE
+    )
+    expect_equal(sequences, shapes$unicode, info = nm)
+  }
+})
+
+test_that("tableau arrow palettes are solid and thin versions of one set", {
+  shapes <- ggthemes_data$tableau$`shape-palettes`
+  expect_equal(shapes$arrows$name, shapes$`thin-arrows`$name)
+  expect_equal(
+    shapes$arrows$unicode,
+    c("U+2B06", "U+2B08", "U+27A1", "U+2B0A", "U+2B07", "U+2B0B", "U+2B05", "U+2B09")
+  )
+  expect_equal(
+    shapes$`thin-arrows`$unicode,
+    c("U+2191", "U+2197", "U+2192", "U+2198", "U+2193", "U+2199", "U+2190", "U+2196")
+  )
 })
 
 test_that("scale_colour_tableau works", {
@@ -129,14 +185,14 @@ test_that("scale_fill_gradient2_tableau midpoint argument changes the color mapp
   sc5 <- scale_fill_gradient2_tableau(midpoint = 5)
   values <- c(-2, 0, 5, 8)
 
-  map <- function(sc) {
+  map_values <- function(sc) {
     sc$train(values)
     sc$map(values)
   }
 
-  expect_gt(sum(map(sc0) != map(sc5)), 0L)
+  expect_gt(sum(map_values(sc0) != map_values(sc5)), 0L)
   # at midpoint, the value should map to the middle of the palette
-  expect_equal(map(sc0)[2], map(sc5)[3])
+  expect_equal(map_values(sc0)[2], map_values(sc5)[3])
 })
 
 test_that("classic colors are in the correct order", {
@@ -158,7 +214,7 @@ test_that("Gray Warm sequential palette has no off-hue color", {
 test_that("Red-Gold sequential palette has 20 distinct colors", {
   # Regression: "#fa9d4f" appeared twice, giving 21 colours.
   values <- ggthemes_data$tableau[["color-palettes"]][["ordered-sequential"]][["Red-Gold"]][["value"]]
-  expect_equal(length(values), 20L)
+  expect_length(values, 20L)
   expect_equal(anyDuplicated(values), 0L)
 })
 
@@ -187,4 +243,24 @@ test_that("tableau_gradient_pal accepts a deprecated palette name with a warning
     pal(c(0, 1)),
     tableau_gradient_pal("Classic Area Brown", type = "ordered-sequential")(c(0, 1))
   )
+})
+
+test_that("tableau_gradient_pal() rejects an unknown palette", {
+  expect_snapshot(tableau_gradient_pal("Chartreuse"), error = TRUE)
+  expect_snapshot(tableau_seq_gradient_pal("Chartreuse"), error = TRUE)
+})
+
+test_that("tableau gradient palette helpers reject extra arguments", {
+  expect_snapshot(tableau_seq_gradient_pal("Blue", extra = 1), error = TRUE)
+  expect_snapshot(tableau_div_gradient_pal(extra = 1), error = TRUE)
+})
+
+test_that("scale_colour_tableau() takes type and direction by name only", {
+  expect_s3_class(scale_colour_tableau("Tableau 20", type = "regular", direction = -1), "ScaleDiscrete")
+  expect_snapshot(scale_colour_tableau("Tableau 20", "regular"), error = TRUE)
+  expect_snapshot(scale_fill_tableau("Tableau 20", "regular"), error = TRUE)
+})
+
+test_that("tableau_color_pal's Tableau 10 is base R's Tableau 10 palette", {
+  expect_equal(toupper(tableau_color_pal()(10)), toupper(unname(grDevices::palette.colors(10, "Tableau 10"))))
 })

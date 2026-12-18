@@ -2,25 +2,38 @@
 % Please edit documentation in R/tableau.R
 \name{tableau_color_pal}
 \alias{tableau_color_pal}
-\title{Tableau Color Palettes (discrete)}
+\alias{tableau_colour_pal}
+\title{Tableau color palettes (discrete)}
 \usage{
 tableau_color_pal(
   palette = "Tableau 10",
   type = c("regular", "ordered-sequential", "ordered-diverging"),
   direction = 1
 )
+
+tableau_colour_pal(
+  palette = "Tableau 10",
+  type = c("regular", "ordered-sequential", "ordered-diverging"),
+  direction = 1
+)
 }
 \arguments{
-\item{palette}{Palette name. See Details for available palettes.}
+\item{palette}{A string, the palette name. See Details for available
+palettes.}
 
-\item{type}{Type of palette. One of \code{"regular"}, \code{"ordered-diverging"}, or \code{"ordered-sequential"}.}
+\item{type}{The type of palette, one of:
+\itemize{
+\item \code{"regular"}, the default: discrete, qualitative palettes.
+\item \code{"ordered-sequential"}: sequential palettes.
+\item \code{"ordered-diverging"}: diverging palettes.
+}}
 
-\item{direction}{If 1, the default, then use the original order of
-colors. If -1, then reverse the order.}
+\item{direction}{If \code{1} (the default), use the original order of
+colors. If \code{-1}, reverse the order.}
 }
 \value{
-A palette function. It takes the number of colours \code{n} and returns a character vector of \code{n}
-  hex colours, and can be used as the \code{palette} argument of \code{\link[ggplot2]{discrete_scale}()}.
+A palette function. It takes the number of colors \code{n} and returns a character vector of \code{n}
+hex colors, and can be used as the \code{palette} argument of \code{\link[ggplot2:discrete_scale]{ggplot2::discrete_scale()}}.
 }
 \description{
 Color palettes used in \href{https://www.tableau.com/}{Tableau}.
@@ -30,14 +43,16 @@ Tableau provides three types of color palettes:
 \code{"regular"} (discrete, qualitative categories),
 \code{"ordered-sequential"}, and \code{"ordered-diverging"}.
 
-\describe{
-\item{\code{"regular"}}{\Sexpr[results=rd]{ggthemes:::rd_optlist(names(ggthemes::ggthemes_data$tableau[["color-palettes"]][["regular"]]))}}
-\item{\code{"ordered-diverging"}}{\Sexpr[results=rd]{ggthemes:::rd_optlist(names(ggthemes::ggthemes_data$tableau[["color-palettes"]][["ordered-diverging"]]))}}
-\item{\code{"ordered-sequential"}}{\Sexpr[results=rd]{ggthemes:::rd_optlist(names(ggthemes::ggthemes_data$tableau[["color-palettes"]][["ordered-sequential"]]))}}
+The default palette, \code{"Tableau 10"}, has the same colors as base R's
+\code{palette.colors(palette = "Tableau 10")}.
+\itemize{
+\item \code{"regular"}: \code{"Tableau 10"}, \code{"Tableau 20"}, \code{"Color Blind"}, \code{"Seattle Grays"}, \code{"Traffic"}, \code{"Miller Stone"}, \code{"Superfishel Stone"}, \code{"Nuriel Stone"}, \code{"Jewel Bright"}, \code{"Summer"}, \code{"Winter"}, \code{"Green-Orange-Teal"}, \code{"Blue-Red-Brown"}, \code{"Purple-Pink-Gray"}, \code{"Hue Circle"}, \code{"Classic 10"}, \code{"Classic 10 Medium"}, \code{"Classic 10 Light"}, \code{"Classic 20"}, \code{"Classic Gray 5"}, \code{"Classic Color Blind"}, \code{"Classic Traffic Light"}, \code{"Classic Purple-Gray 6"}, \code{"Classic Purple-Gray 12"}, \code{"Classic Green-Orange 6"}, \code{"Classic Green-Orange 12"}, \code{"Classic Blue-Red 6"}, \code{"Classic Blue-Red 12"}, \code{"Classic Cyclic"}.
+\item \code{"ordered-diverging"}: \code{"Orange-Blue Diverging"}, \code{"Red-Green Diverging"}, \code{"Green-Blue Diverging"}, \code{"Red-Blue Diverging"}, \code{"Red-Black Diverging"}, \code{"Gold-Purple Diverging"}, \code{"Red-Green-Gold Diverging"}, \code{"Sunset-Sunrise Diverging"}, \code{"Orange-Blue-White Diverging"}, \code{"Red-Green-White Diverging"}, \code{"Green-Blue-White Diverging"}, \code{"Red-Blue-White Diverging"}, \code{"Red-Black-White Diverging"}, \code{"Orange-Blue Light Diverging"}, \code{"Temperature Diverging"}, \code{"Classic Red-Green"}, \code{"Classic Red-Blue"}, \code{"Classic Red-Black"}, \code{"Classic Area Red-Green"}, \code{"Classic Orange-Blue"}, \code{"Classic Green-Blue"}, \code{"Classic Red-White-Green"}, \code{"Classic Red-White-Black"}, \code{"Classic Orange-White-Blue"}, \code{"Classic Red-White-Black Light"}, \code{"Classic Orange-White-Blue Light"}, \code{"Classic Red-White-Green Light"}, \code{"Classic Red-Green Light"}.
+\item \code{"ordered-sequential"}: \code{"Blue-Green Sequential"}, \code{"Blue Light"}, \code{"Orange Light"}, \code{"Blue"}, \code{"Orange"}, \code{"Green"}, \code{"Red"}, \code{"Purple"}, \code{"Brown"}, \code{"Gray"}, \code{"Gray Warm"}, \code{"Blue-Teal"}, \code{"Orange-Gold"}, \code{"Green-Gold"}, \code{"Red-Gold"}, \code{"Classic Green"}, \code{"Classic Gray"}, \code{"Classic Blue"}, \code{"Classic Red"}, \code{"Classic Orange"}, \code{"Classic Area Red"}, \code{"Classic Area Green"}, \code{"Classic Area Brown"}.
 }
 }
 \examples{
-library("scales")
+library(scales)
 
 palettes <- ggthemes_data[["tableau"]][["color-palettes"]][["regular"]]
 for (palname in names(palettes)) {
@@ -48,7 +63,7 @@ for (palname in names(palettes)) {
 }
 }
 \references{
-\url{http://vis.stanford.edu/color-names/analyzer/}
+\url{https://vis.stanford.edu/color-names/analyzer/}
 
 Maureen Stone, 'Designing Colors for Data' (slides), at the
 International Symposium on Computational Aesthetics in Graphics,
@@ -57,13 +72,13 @@ Visualization, and Imaging, Banff, AB, Canada, June 22, 2007.
 Heer, Jeffrey and Maureen Stone, 2012 'Color Naming Models for
 Color Selection, Image Editing and Palette Design', ACM Human
 Factors in Computing Systems (CHI)
-\url{http://vis.stanford.edu/files/2012-ColorNameModels-CHI.pdf}.
+\url{https://vis.stanford.edu/files/2012-ColorNameModels-CHI.pdf}.
 }
 \seealso{
-Other colour tableau:
+Other color tableau:
 \code{\link[=scale_colour_gradient2_tableau]{scale_colour_gradient2_tableau()}},
 \code{\link[=scale_colour_gradient_tableau]{scale_colour_gradient_tableau()}},
 \code{\link[=scale_colour_tableau]{scale_colour_tableau()}},
 \code{\link[=tableau_gradient_pal]{tableau_gradient_pal()}}
 }
-\concept{colour tableau}
+\concept{color tableau}

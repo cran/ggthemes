@@ -7,31 +7,33 @@
 solarized_pal(accent = "blue")
 }
 \arguments{
-\item{accent}{\code{character} Starting color.}
+\item{accent}{A string, the name of the starting color: one of \code{"yellow"},
+\code{"orange"}, \code{"red"}, \code{"magenta"}, \code{"violet"}, \code{"blue"}, \code{"cyan"} or
+\code{"green"}.}
 }
 \value{
-A palette function. It takes the number of colours \code{n} and returns a character vector of \code{n}
-  hex colours, and can be used as the \code{palette} argument of \code{\link[ggplot2]{discrete_scale}()}.
+A palette function. It takes the number of colors \code{n} and returns a character vector of \code{n}
+hex colors, and can be used as the \code{palette} argument of \code{\link[ggplot2:discrete_scale]{ggplot2::discrete_scale()}}.
 }
 \description{
-Qualitative color palate based on the Ethan Schoonover's Solarized
+Qualitative color palette based on Ethan Schoonover's Solarized
 palette, \url{https://ethanschoonover.com/solarized/}. This palette supports
-up to seven values.
+up to eight values.
 }
 \note{
 For a given starting color and number of colors in the palette,
 the other colors are the combination of colors that maximizes the
-total Euclidean distance between colors in L*a*b space.
+total Euclidean distance between colors in L\emph{a}b space.
 }
 \examples{
-library("scales")
+library(scales)
 
 show_col(solarized_pal()(2))
 show_col(solarized_pal()(3))
 show_col(solarized_pal("red")(4))
 }
 \seealso{
-Other colour solarized:
+Other color solarized:
 \code{\link[=scale_fill_solarized]{scale_fill_solarized()}}
 }
-\concept{colour solarized}
+\concept{color solarized}

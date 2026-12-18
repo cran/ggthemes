@@ -8,13 +8,13 @@ numbers_pal(palette = "Classic")
 }
 \arguments{
 \item{palette}{Palette name. One of
-\Sexpr[results=rd]{ggthemes:::rd_optlist(names(ggthemes::ggthemes_data$numbers))}.
+\code{"Blue Green"}, \code{"Blue Violet"}, \code{"Blue"}, \code{"Brown"}, \code{"Classic"}, \code{"Earth Tone"}, \code{"Gray"}, \code{"Green"}, \code{"Jade"}, \code{"Mid Century"}, \code{"Showroom"}, \code{"Spectrum"}.
 The default, \code{"Classic"}, is the palette Numbers itself uses by
 default.}
 }
 \value{
-A palette function. It takes the number of colours \code{n} and returns a character vector of \code{n}
-  hex colours, and can be used as the \code{palette} argument of \code{\link[ggplot2]{discrete_scale}()}.
+A palette function. It takes the number of colors \code{n} and returns a character vector of \code{n}
+hex colors, and can be used as the \code{palette} argument of \code{\link[ggplot2:discrete_scale]{ggplot2::discrete_scale()}}.
 }
 \description{
 Color palettes used by charts in Apple Numbers. Each palette provides
@@ -22,13 +22,13 @@ the six series colors that Numbers assigns to a chart's data series,
 in order.
 }
 \examples{
-library("scales")
+library(scales)
 
 show_col(numbers_pal()(6))
 show_col(numbers_pal("Spectrum")(6))
 }
 \seealso{
-Other colour numbers:
+Other color numbers:
 \code{\link[=scale_fill_numbers]{scale_fill_numbers()}}
 }
-\concept{colour numbers}
+\concept{color numbers}

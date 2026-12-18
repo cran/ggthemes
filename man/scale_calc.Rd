@@ -78,16 +78,16 @@ A ggplot2 scale object.
 Color scales from LibreOffice Calc.
 }
 \examples{
-library("ggplot2")
+library(ggplot2)
 
 ggplot(mtcars, aes(x = wt, y = mpg, colour = factor(gear))) +
   geom_point(size = 3) +
   scale_colour_calc()
 }
 \seealso{
-See \code{\link{theme_calc}()} for examples.
+See \code{\link[=theme_calc]{theme_calc()}} for examples.
 
-Other colour calc:
+Other color calc:
 \code{\link[=calc_pal]{calc_pal()}}
 }
-\concept{colour calc}
+\concept{color calc}

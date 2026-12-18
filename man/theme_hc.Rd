@@ -2,13 +2,13 @@
 % Please edit documentation in R/hc.R
 \name{theme_hc}
 \alias{theme_hc}
-\title{Highcharts Theme}
+\title{Highcharts theme}
 \usage{
 theme_hc(
   base_size = 12,
   base_family = "sans",
   style = c("default", "default_dark", "darkunica", "grid_light", "sand_signika"),
-  bgcolor = NULL
+  bgcolor = lifecycle::deprecated()
 )
 }
 \arguments{
@@ -17,9 +17,9 @@ theme_hc(
 \item{base_family}{base font family}
 
 \item{style}{The Highcharts theme to use. One of
-\Sexpr[results=rd]{ggthemes:::rd_optlist(names(ggthemes:::hc_theme_styles))}.}
+\code{"default"}, \code{"default_dark"}, \code{"darkunica"}, \code{"grid_light"}, \code{"sand_signika"}.}
 
-\item{bgcolor}{Deprecated}
+\item{bgcolor}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#defunct}{\figure{lifecycle-defunct.svg}{options: alt='[Defunct]'}}}{\strong{[Defunct]}} Use \code{style} instead.}
 }
 \value{
 A ggplot2 theme object (class \code{theme}).
@@ -30,8 +30,8 @@ Themes based on \href{https://www.highcharts.com/}{Highcharts} plots.
 \details{
 Only the Highcharts themes that restyle the chart itself get a \code{style}
 here. The \code{"high-contrast"}, \code{"avocado"} and \code{"sunset"}
-themes shipped with Highcharts 13 change nothing but the series colours, so
-they are available through \code{\link{hc_pal}()} alone; combine them with
+themes shipped with Highcharts 13 change nothing but the series colors, so
+they are available through \code{\link[=hc_pal]{hc_pal()}} alone; combine them with
 \code{theme_hc("default")} or \code{theme_hc("default_dark")}.
 
 Highcharts pairs several of these themes with a web font
@@ -39,8 +39,16 @@ Highcharts pairs several of these themes with a web font
 \code{sand_signika} with Signika). Those are not requested here, since the
 font may not be installed; pass \code{base_family} to use one.
 }
+\section{Palettes}{
+
+The theme sets \code{\link[=hc_pal]{hc_pal()}}, with the palette named by \code{style}, for discrete
+color and fill as the default palettes, so a plot draws in the theme's colors
+without a matching scale. A \verb{scale_*()} added to the plot still takes
+precedence.
+}
+
 \examples{
-library("ggplot2")
+library(ggplot2)
 
 p <- ggplot(mtcars) +
   geom_point(aes(

@@ -1,33 +1,29 @@
-#' Tufte's Box Plot
+#' Tufte's box plot
 #'
 #' Edward Tufte's revisions of the box plot as described in
-#' \emph{The Visual Display of Quantitative Information}.
-#' This functions provides several box plot variants:
-#' \itemize{
-#' \item{A point indicating the median, a gap indicating the
-#'   interquartile range, and lines for whiskers.}
-#' \item{An offset line indicating the interquartile range
-#'       and a gap indicating the median.}
-#' \item{A line indicating the interquartile range,
-#'       a gap indicating the median, and points indicating
-#'       the minimum and maximum values}
-#' \item{A  wide line indicating the interquartile range,
-#'       a gap indicating the median, and lines indicating the minimum and
-#'       maximum.}
-#' }
+#' *The Visual Display of Quantitative Information*.
+#' This function provides several box plot variants:
+#' - A point indicating the median, a gap indicating the
+#'   interquartile range, and lines for whiskers.
+#' - An offset line indicating the interquartile range
+#'   and a gap indicating the median.
+#' - A line indicating the interquartile range,
+#'   a gap indicating the median, and points indicating
+#'   the minimum and maximum values.
+#' - A wide line indicating the interquartile range,
+#'   a gap indicating the median, and lines indicating the minimum and
+#'   maximum.
 #'
 #' @section Aesthetics:
-#' \itemize{
-#' \item x [required]
-#' \item y [required]
-#' \item colour
-#' \item size
-#' \item linewidth
-#' \item linetype
-#' \item shape
-#' \item fill
-#' \item alpha
-#' }
+#' - `x` (required)
+#' - `y` (required)
+#' - `colour`
+#' - `size`
+#' - `linewidth`
+#' - `linetype`
+#' - `shape`
+#' - `fill`
+#' - `alpha`
 #'
 #' @references Tufte, Edward R. (2001) The Visual Display of
 #' Quantitative Information, Chapter 6.
@@ -35,35 +31,37 @@
 #' McGill, R., Tukey, J. W. and Larsen, W. A. (1978) Variations of
 #' box plots. The American Statistician 32, 12-16.
 #'
-#' @seealso \code{\link[ggplot2]{geom_boxplot}()}
+#' @seealso [ggplot2::geom_boxplot()]
 #' @inheritParams ggplot2::geom_point
-#' @param outlier.colour colour for outlying points
-#' @param outlier.shape shape of outlying points
-#' @param outlier.size size of outlying points
-#' @param outlier.stroke stroke for outlying points
-#' @param median.type If \code{'point'}, then the median is represented by a
-#'   point, and the interquartile range by a gap in the line. If
-#'   \code{median.type='line'}, then the interquartile range is represented by
-#'   a line, possibly offset, and the median by a gap in the line.
-#' @param whisker.type If \code{'line'}, then whiskers are represented by lines.
-#'    If \code{'point'}, then whiskers are represented by points at
-#'    \code{ymin} and \code{ymax}.
-#' @param voffset controls the size of the gap in the line representing the
-#'    median when \code{median.type = 'line'}. This is a fraction of the range
-#'    of \code{y}.
-#' @param hoffset controls how much the interquartile line is offset from the
-#'    whiskers when \code{median.type = 'line'}. This is a fraction of the
-#'    range of \code{x}.
+#' @param outlier.colour Color of outlying points.
+#' @param outlier.shape Shape of outlying points.
+#' @param outlier.size Size of outlying points.
+#' @param outlier.stroke Stroke width of outlying points.
+#' @param median.type How to represent the median, one of:
+#'   * `"point"`, the default: the median is a point, and the interquartile
+#'     range is a gap in the line.
+#'   * `"line"`: the interquartile range is a line, possibly offset, and the
+#'     median is a gap in the line.
+#' @param whisker.type How to represent the whiskers, one of:
+#'   * `"line"`, the default: whiskers are lines.
+#'   * `"point"`: whiskers are points at `ymin` and `ymax`.
+#' @param voffset Controls the size of the gap in the line representing the
+#'    median when `median.type = "line"`. This is a fraction of the range
+#'    of the summarized axis (`y`, or `x` for a horizontal box plot).
+#' @param hoffset Controls how much the interquartile line is offset from the
+#'    whiskers when `median.type = "line"`. This is a fraction of the
+#'    range of the grouping axis (`x`, or `y` for a horizontal box plot).
+#' @inheritParams stat_fivenumber
 #' @param  stat The statistical transformation to use on the data for this
-#'    layer, as a string. The default (\code{stat = 'fivenumber'}) calls
-#'    \code{\link{stat_fivenumber}} and produces whiskers that extend
+#'    layer, as a string. The default (`stat = 'fivenumber'`) calls
+#'    [stat_fivenumber()] and produces whiskers that extend
 #'    from the interquartile range to the extremes of the data; specifying
-#'    \code{\link[ggplot2]{stat_boxplot}} will produce a more traditional boxplot
+#'    [ggplot2::stat_boxplot()] will produce a more traditional boxplot
 #'    with whiskers extending to the most extreme points that are < 1.5 IQR
 #'    away from the hinges (i.e., the first and third quartiles).
 #' @family geom tufte
 #' @family tufte
-#' @return A ggplot2 layer.
+#' @returns A ggplot2 layer.
 #' @export
 #'
 #' @example inst/examples/ex-geom_tufteboxplot.R
@@ -84,7 +82,8 @@ geom_tufteboxplot <-
     inherit.aes = TRUE, # nolint: object_name_linter
     median.type = "point", # nolint: object_name_linter
     whisker.type = "line", # nolint: object_name_linter
-    ...
+    ...,
+    orientation = NA
   ) {
     layer(
       data = data,
@@ -104,6 +103,7 @@ geom_tufteboxplot <-
         median.type = median.type,
         whisker.type = whisker.type,
         na.rm = na.rm,
+        orientation = orientation,
         ...
       )
     )
@@ -113,26 +113,26 @@ geom_tufteboxplot <-
 #' @usage NULL
 #' @format NULL
 #' @export
-#' @importFrom ggplot2 draw_key_pointrange ggproto_parent GeomBoxplot GeomSegment GeomPoint
+#' @importFrom ggplot2 draw_key_pointrange ggproto_parent GeomBoxplot GeomSegment GeomPoint flip_data
 #' @importFrom scales alpha
 #' @importFrom grid grobTree
 GeomTufteboxplot <- # nolint: object_name_linter
-  ggplot2::ggproto(
+  ggproto(
     "GeomTufteboxplot",
-    ggplot2::GeomBoxplot,
+    GeomBoxplot,
     setup_data = function(self, data, params) {
       data <- ggproto_parent(GeomBoxplot, self)$setup_data(data, params)
+      data <- flip_data(data, params$flipped_aes)
       x_range <- diff(range(data$x))
       y_range <- max(data$ymax) - min(data$ymin)
       data$hoffset <- params$hoffset * x_range
       data$voffset <- params$voffset * y_range
-      data
+      flip_data(data, params$flipped_aes)
     },
     draw_group = function(
       data,
       panel_scales,
       coord,
-      fatten = 2,
       outlier.colour = "black", # nolint: object_name_linter
       outlier.shape = 19, # nolint: object_name_linter
       outlier.size = 1.5, # nolint: object_name_linter
@@ -140,11 +140,19 @@ GeomTufteboxplot <- # nolint: object_name_linter
       varwidth = FALSE,
       median.type = c("point", "line"), # nolint: object_name_linter
       whisker.type = c("line", "point"), # nolint: object_name_linter
-      hoffset = 0.01,
-      voffset = 0.01
+      # Not read here: setup_data() scales them into `data`. They are formals so
+      # ggplot2 treats them as geom parameters, so keep the constructor's defaults.
+      hoffset = 0.005,
+      voffset = 0.01,
+      flipped_aes = FALSE
     ) {
       median.type <- match.arg(median.type) # nolint: object_name_linter
       whisker.type <- match.arg(whisker.type) # nolint: object_name_linter
+      # Build every piece as a vertical box plot, then flip each one back.
+      data <- flip_data(data, flipped_aes)
+      draw <- function(geom, pieces) {
+        geom$draw_panel(flip_data(pieces, flipped_aes), panel_scales, coord)
+      }
 
       common <- data.frame(
         colour = data$colour,
@@ -167,8 +175,7 @@ GeomTufteboxplot <- # nolint: object_name_linter
           common,
           stringsAsFactors = FALSE
         )
-        whiskers_grob <-
-          GeomSegment$draw_panel(whiskers, panel_scales, coord)
+        whiskers_grob <- draw(GeomSegment, whiskers)
       } else if (whisker.type == "point") {
         whiskers <- data.frame(
           x = data$x,
@@ -178,8 +185,7 @@ GeomTufteboxplot <- # nolint: object_name_linter
           common,
           stringsAsFactors = FALSE
         )
-        whiskers_grob <-
-          GeomPoint$draw_panel(whiskers, panel_scales, coord)
+        whiskers_grob <- draw(GeomPoint, whiskers)
       }
 
       if (median.type == "point") {
@@ -191,7 +197,7 @@ GeomTufteboxplot <- # nolint: object_name_linter
           common,
           stringsAsFactors = FALSE
         )
-        middle_grob <- GeomPoint$draw_panel(middata, panel_scales, coord)
+        middle_grob <- draw(GeomPoint, middata)
       } else if (median.type == "line") {
         middata <- data.frame(
           y = c(data$upper, data$middle) + c(0, -data$voffset / 2),
@@ -203,14 +209,10 @@ GeomTufteboxplot <- # nolint: object_name_linter
           common,
           stringsAsFactors = FALSE
         )
-        middle_grob <- GeomSegment$draw_panel(
-          middata,
-          panel_scales,
-          coord
-        )
+        middle_grob <- draw(GeomSegment, middata)
       }
 
-      if (!is.null(data$outliers) && length(data$outliers[[1]] >= 1)) {
+      if (!is.null(data$outliers) && length(data$outliers[[1]]) >= 1) {
         outliers <- data.frame(
           y = data$outliers[[1]],
           x = data$x[1],
@@ -222,11 +224,7 @@ GeomTufteboxplot <- # nolint: object_name_linter
           alpha = NA,
           stringsAsFactors = FALSE
         )
-        outliers_grob <- GeomPoint$draw_panel(
-          outliers,
-          panel_scales,
-          coord
-        )
+        outliers_grob <- draw(GeomPoint, outliers)
       } else {
         outliers_grob <- NULL
       }
@@ -240,8 +238,8 @@ GeomTufteboxplot <- # nolint: object_name_linter
         )
       )
     },
-    draw_legend = ggplot2::draw_key_pointrange,
-    default_aes = ggplot2::aes(
+    draw_key = draw_key_pointrange,
+    default_aes = aes(
       weight = 1,
       colour = "black",
       fill = "grey20",

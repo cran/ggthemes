@@ -2,16 +2,16 @@
 % Please edit documentation in R/few.R
 \name{few_pal}
 \alias{few_pal}
-\title{Color Palettes Few "Show Me the Numbers"}
+\title{Color palettes from Few's "Show Me the Numbers"}
 \usage{
 few_pal(palette = "Medium")
 }
 \arguments{
-\item{palette}{One of \Sexpr[results=rd]{names(ggthemes:::rd_optlist(ggthemes::ggthemes_data$few$colors))}}
+\item{palette}{One of \code{"Light"}, \code{"Medium"}, \code{"Dark"}.}
 }
 \value{
-A palette function. It takes the number of colours \code{n} and returns a character vector of \code{n}
-  hex colours, and can be used as the \code{palette} argument of \code{\link[ggplot2]{discrete_scale}()}.
+A palette function. It takes the number of colors \code{n} and returns a character vector of \code{n}
+hex colors, and can be used as the \code{palette} argument of \code{\link[ggplot2:discrete_scale]{ggplot2::discrete_scale()}}.
 }
 \description{
 Qualitative color palettes from Stephen Few (2012)
@@ -28,7 +28,7 @@ Use the dark palette for highlighting specific points
 or for small and thin lines and points.
 }
 \examples{
-library("scales")
+library(scales)
 
 show_col(few_pal()(7))
 show_col(few_pal("Dark")(7))
@@ -41,7 +41,7 @@ Few, S. (2012) \emph{Show Me the Numbers: Designing Tables and Graphs to Enlight
 \href{https://www.perceptualedge.com/articles/visual_business_intelligence/rules_for_using_color.pdf}{"Practical Rules for Using Color in Charts"}.
 }
 \seealso{
-Other colour few:
+Other color few:
 \code{\link[=scale_colour_few]{scale_colour_few()}}
 }
-\concept{colour few}
+\concept{color few}

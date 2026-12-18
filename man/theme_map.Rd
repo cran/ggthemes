@@ -16,10 +16,10 @@ A ggplot2 theme object (class \code{theme}).
 }
 \description{
 A clean theme that is good for displaying maps from
-\code{\link[ggplot2]{geom_map}()}.
+\code{\link[ggplot2:geom_map]{ggplot2::geom_map()}}.
 }
 \examples{
-library("ggplot2")
+library(ggplot2)
 
 if (requireNamespace("maps", quietly = TRUE) && requireNamespace("mapproj", quietly = TRUE)) {
   us <- map_data("state")
@@ -30,3 +30,13 @@ if (requireNamespace("maps", quietly = TRUE) && requireNamespace("mapproj", quie
   gg
 }
 }
+\seealso{
+Other themes:
+\code{\link[=theme_base]{theme_base()}},
+\code{\link[=theme_clean]{theme_clean()}},
+\code{\link[=theme_foundation]{theme_foundation()}},
+\code{\link[=theme_igray]{theme_igray()}},
+\code{\link[=theme_par]{theme_par()}},
+\code{\link[=theme_solid]{theme_solid()}}
+}
+\concept{themes}

@@ -3,7 +3,7 @@
 \name{geom_rangeframe}
 \alias{geom_rangeframe}
 \alias{GeomRangeFrame}
-\title{Range Frames}
+\title{Range frames}
 \usage{
 geom_rangeframe(
   mapping = NULL,
@@ -93,7 +93,7 @@ lists which parameters it can accept.
 }}
 
 \item{sides}{A string that controls which sides of the plot the frames appear on.
-It can be set to a string containing any of \code{'trbl'}, for top, right,
+It can be set to a string containing any of \code{"t"}, \code{"r"}, \code{"b"}, and \code{"l"} (for example, \code{"trbl"}), for top, right,
 bottom, and left. Any other value is an error: a frame cannot be drawn on a
 side that was not named, so a typo would otherwise silently draw nothing.}
 
@@ -120,27 +120,27 @@ A ggplot2 layer.
 Axis lines which extend to the maximum and minimum of the plotted data.
 }
 \details{
-This should be used with `coord_cartesian(clip="off")` in order to
-  correctly draw the lines.
+This should be used with \code{coord_cartesian(clip="off")} in order to
+correctly draw the lines.
 
-  Secondary axes (\code{\link[ggplot2]{sec_axis}()}) only relabel the
-  existing axis; they do not introduce a separate data range. Because of
-  this, \code{sides = "trbl"} already draws correctly-positioned frames on
-  the top/right edges of a panel that has a secondary axis -- there is no
-  separate "secondary" range for \code{geom_rangeframe()} to draw against.
+Secondary axes (\code{\link[ggplot2:sec_axis]{ggplot2::sec_axis()}}) only relabel the
+existing axis; they do not introduce a separate data range. Because of
+this, \code{sides = "trbl"} already draws correctly-positioned frames on
+the top/right edges of a panel that has a secondary axis -- there is no
+separate "secondary" range for \code{geom_rangeframe()} to draw against.
 }
 \section{Aesthetics}{
 
 \itemize{
-\item colour
-\item size
-\item linetype
-\item alpha
+\item \code{colour}
+\item \code{linewidth}
+\item \code{linetype}
+\item \code{alpha}
 }
 }
 
 \examples{
-library("ggplot2")
+library(ggplot2)
 
 ggplot(mtcars, aes(wt, mpg)) +
   geom_point() +
@@ -171,7 +171,7 @@ Other geom tufte:
 \code{\link[=geom_tufteboxplot]{geom_tufteboxplot()}}
 
 Other tufte:
-\code{\link[=extended_range_breaks_]{extended_range_breaks_()}},
+\code{\link[=extended_range_breaks]{extended_range_breaks()}},
 \code{\link[=geom_tufteboxplot]{geom_tufteboxplot()}},
 \code{\link[=theme_tufte]{theme_tufte()}}
 }

@@ -1,31 +1,29 @@
-#' Range Frames
+#' Range frames
 #'
 #' Axis lines which extend to the maximum and minimum of the plotted data.
 #'
 #' @section Aesthetics:
-#' \itemize{
-#' \item colour
-#' \item size
-#' \item linetype
-#' \item alpha
-#' }
+#' - `colour`
+#' - `linewidth`
+#' - `linetype`
+#' - `alpha`
 #'
 #' @inheritParams ggplot2::geom_point
 #' @param sides A string that controls which sides of the plot the frames appear on.
-#'   It can be set to a string containing any of \code{'trbl'}, for top, right,
+#'   It can be set to a string containing any of `"t"`, `"r"`, `"b"`, and `"l"` (for example, `"trbl"`), for top, right,
 #'   bottom, and left. Any other value is an error: a frame cannot be drawn on a
 #'   side that was not named, so a typo would otherwise silently draw nothing.
-#' @return A ggplot2 layer.
+#' @returns A ggplot2 layer.
 #' @export
 #'
 #' @details This should be used with `coord_cartesian(clip="off")` in order to
 #'   correctly draw the lines.
 #'
-#'   Secondary axes (\code{\link[ggplot2]{sec_axis}()}) only relabel the
+#'   Secondary axes ([ggplot2::sec_axis()]) only relabel the
 #'   existing axis; they do not introduce a separate data range. Because of
-#'   this, \code{sides = "trbl"} already draws correctly-positioned frames on
+#'   this, `sides = "trbl"` already draws correctly-positioned frames on
 #'   the top/right edges of a panel that has a secondary axis -- there is no
-#'   separate "secondary" range for \code{geom_rangeframe()} to draw against.
+#'   separate "secondary" range for `geom_rangeframe()` to draw against.
 #'
 #' @references Tufte, Edward R. (2001) The Visual Display of
 #' Quantitative Information, Chapter 6.
@@ -99,7 +97,7 @@ GeomRangeFrame <- ggplot2::ggproto(
     gp <- gpar(
       col = alpha(data[["colour"]], data[["alpha"]]),
       lty = data[["linetype"]],
-      lwd = data[["size"]] * ggplot2::.pt
+      lwd = data[["linewidth"]] * ggplot2::.pt
     )
     if (!is.null(data[["x"]])) {
       if (grepl("b", sides)) {
@@ -160,10 +158,13 @@ GeomRangeFrame <- ggplot2::ggproto(
   },
   default_aes = ggplot2::aes(
     colour = "black",
-    size = 0.5,
+    linewidth = 0.5,
     linetype = 1,
     alpha = NA
   ),
+  # Accept the pre-ggplot2 3.4.0 `size` with a deprecation message, as
+  # ggplot2's own line geoms do.
+  rename_size = TRUE,
   draw_key = ggplot2::draw_key_path
 )
 # nolint end: object_name_linter

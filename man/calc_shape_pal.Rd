@@ -7,15 +7,18 @@
 calc_shape_pal(unicode = FALSE)
 }
 \arguments{
-\item{unicode}{If \code{TRUE}, return pch codes derived from Unicode
-glyphs, as this palette did before ggthemes 6.1.0. Glyph shapes are drawn
-by the device font, so they render as blank boxes in a font without
-coverage; the default returns base pch codes, which every font can draw.}
+\item{unicode}{If \code{TRUE}, return pch codes derived from Unicode glyphs, which
+exist for every shape of the palette. They are drawn by the device font, so
+they render as blank boxes in a font without coverage and at unrelated sizes
+in most fonts; the font from \code{\link[=register_shapes_font]{register_shapes_font()}} has the shapes of
+this palette at a common size. If \code{FALSE}, return base pch codes, which every font can
+draw but which exist only for some shapes. The default depends on the
+palette.}
 }
 \value{
 A palette function. It takes the number of shapes \code{n} and returns an integer vector of \code{n}
-  shape (\code{pch}) codes, and can be used as the \code{palette} argument of
-  \code{\link[ggplot2]{discrete_scale}()}.
+shape (\code{pch}) codes, and can be used as the \code{palette} argument of
+\code{\link[ggplot2:discrete_scale]{ggplot2::discrete_scale()}}.
 }
 \description{
 Shape palette based on the shapes used in LibreOffice Calc.
@@ -34,11 +37,19 @@ font with the last of these.
 # The seven shapes with a font-independent equivalent.
 show_shapes(calc_shape_pal()(7))
 
-\dontrun{
-  # All thirteen, drawn from the device font. Needs a font covering Geometric
-  # Shapes, Dingbats and Miscellaneous Mathematical Symbols-B, such as
-  # Noto Sans Symbols 2.
-  show_shapes(calc_shape_pal(unicode = TRUE)(13))
+# All thirteen need `unicode = TRUE`. geom_point_glyph() draws them from the
+# font that ships with ggthemes, so they don't depend on the device font.
+if (rlang::is_installed(c("systemfonts", "ragg"))) {
+  library("ggplot2")
+  shapes <- data.frame(x = 1:13, y = 1, shape = factor(1:13))
+  p <- ggplot(shapes, aes(x, y, shape = shape)) +
+    geom_point_glyph(size = 6) +
+    scale_shape_calc(unicode = TRUE) +
+    theme_void() +
+    theme(legend.position = "none")
+  ragg::agg_png(tempfile(fileext = ".png"), width = 640, height = 120)
+  print(p)
+  dev.off()
 }
 }
 \seealso{

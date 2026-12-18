@@ -12,26 +12,33 @@ theme_excel_new(base_size = 9, base_family = "sans")
 \item{base_family}{base font family}
 }
 \value{
-An object of class \code{\link[ggplot2]{theme}()}.
+An object of class \code{\link[ggplot2:theme]{ggplot2::theme()}}.
 }
 \description{
 Theme for ggplot2 that is similar to the default style of charts in
 current versions of Microsoft Excel.
 }
 \details{
-Excel derives its chart greys from the theme's \code{tx1} colour
+Excel derives its chart grays from the theme's \code{tx1} color
 by luminance transform rather than hardcoding them. Since \code{tx1} is
-black in every built-in Office theme, these greys---\code{"#D9D9D9"}
+black in every built-in Office theme, these grays---\code{"#D9D9D9"}
 gridlines, \code{"#BFBFBF"} axis lines, \code{"#595959"} text---are the
-same whichever theme \funclink{scale_colour_excel_new} is set to.
+same whichever theme \code{\link[=scale_colour_excel_new]{scale_colour_excel_new()}} is set to.
 
 Since 2023 the default font in Excel has been Aptos, but \code{base_family}
 defaults to \code{"sans"} because Aptos is rarely installed outside of
 Office. Pass \code{base_family = "Aptos Narrow"} for a closer match if you
 do have it.
 }
+\section{Palettes}{
+
+The theme sets \code{\link[=excel_new_pal]{excel_new_pal()}} for discrete color and fill scales as the
+default palettes, so a plot draws in the theme's colors without a matching
+scale. A \verb{scale_*()} added to the plot still takes precedence.
+}
+
 \examples{
-library("ggplot2")
+library(ggplot2)
 
 p <- ggplot(mtcars) +
   geom_point(aes(x = wt, y = mpg, colour = factor(gear))) +

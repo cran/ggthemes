@@ -5,19 +5,17 @@
 #' in order.
 #'
 #' @param palette Palette name. One of
-#'   \Sexpr[results=rd]{ggthemes:::rd_optlist(names(ggthemes::ggthemes_data$numbers))}.
-#'   The default, \code{"Classic"}, is the palette Numbers itself uses by
+#'   `r ggthemes:::md_optlist(names(ggthemes::ggthemes_data$numbers))`.
+#'   The default, `"Classic"`, is the palette Numbers itself uses by
 #'   default.
-#' @family colour numbers
-#' @return A palette function. It takes the number of colours \code{n} and returns a character vector of \code{n}
-#'   hex colours, and can be used as the \code{palette} argument of \code{\link[ggplot2]{discrete_scale}()}.
+#' @family color numbers
+#' @returns A palette function. It takes the number of colors `n` and returns a character vector of `n`
+#'   hex colors, and can be used as the `palette` argument of [ggplot2::discrete_scale()].
 #' @export
 #' @example inst/examples/ex-numbers_pal.R
 numbers_pal <- function(palette = "Classic") {
   palettes <- ggthemes::ggthemes_data[["numbers"]]
-  if (!palette %in% names(palettes)) {
-    cli::cli_abort("{.arg palette} must be one of {.val {names(palettes)}}, not {.val {palette}}.")
-  }
+  check_choice(palette, names(palettes))
   values <- palettes[[palette]][["value"]]
   max_n <- length(values)
   f <- function(n) {
@@ -34,11 +32,11 @@ numbers_pal <- function(palette = "Classic") {
 #'
 #' @inheritParams numbers_pal
 #' @inheritParams ggplot2::scale_colour_hue
-#' @family colour numbers
+#' @family color numbers
 #' @rdname scale_numbers
-#' @return A ggplot2 scale object.
+#' @returns A ggplot2 scale object.
 #' @export
-#' @seealso See \code{\link{theme_numbers}()} for examples.
+#' @seealso See [theme_numbers()] for examples.
 #' @example inst/examples/ex-scale_numbers.R
 scale_fill_numbers <- function(palette = "Classic", ...) {
   discrete_scale("fill", palette = numbers_pal(palette), ...)
@@ -58,13 +56,17 @@ scale_color_numbers <- scale_colour_numbers
 #'
 #' Theme similar to the default look of charts in Apple Numbers.
 #'
-#' The values used here are those in the \code{chart-style-default} style of
+#' The values used here are those in the `chart-style-default` style of
 #' the theme stylesheet that ships inside Numbers: no chart background fill,
 #' gridlines in the value direction only, a border along the bottom of the
 #' chart but not the other three sides, and no tick marks.
 #'
 #' @inheritParams ggplot2::theme_grey
-#' @return A ggplot2 theme object (class \code{theme}).
+#' @returns A ggplot2 theme object (class `theme`).
+#' @section Palettes:
+#' The theme sets [numbers_pal()] for discrete color and fill scales as the
+#' default palettes, so a plot draws in the theme's colors without a matching
+#' scale. A `scale_*()` added to the plot still takes precedence.
 #' @export
 #' @family themes numbers
 #' @example inst/examples/ex-theme_numbers.R
@@ -106,5 +108,6 @@ theme_numbers <- function(base_size = 12, base_family = "sans") {
       legend.text = element_text(size = rel(1)),
       legend.position = "right",
       legend.direction = "vertical"
-    )
+    ) +
+    theme_palettes(numbers_pal())
 }

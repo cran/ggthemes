@@ -14,7 +14,8 @@ theme_solarized_2(base_size = 12, base_family = "", light = TRUE)
 
 \item{base_family}{base font family}
 
-\item{light}{\code{logical}. Light or dark theme?}
+\item{light}{If \code{TRUE} (the default), use the light theme; otherwise, use
+the dark theme.}
 }
 \value{
 A ggplot2 theme object (class \code{theme}).
@@ -27,18 +28,25 @@ description of the Solarized palette.
 Plots made with this theme integrate seamlessly with the Solarized
 Beamer color theme.
 \url{https://github.com/jrnold/beamercolorthemesolarized}.
-There are two variations: \code{theme_solarized} is similar to
-to \code{\link[ggplot2]{theme_bw}()}, while \code{theme_solarized_2()} is
-similar to \code{\link[ggplot2]{theme_gray}()}.
+There are two variations: \code{\link[=theme_solarized]{theme_solarized()}} is similar
+to \code{\link[ggplot2:theme_bw]{ggplot2::theme_bw()}}, while \code{theme_solarized_2()} is
+similar to \code{\link[ggplot2:theme_gray]{ggplot2::theme_gray()}}.
 }
+\section{Palettes}{
+
+The theme sets \code{\link[=solarized_pal]{solarized_pal()}} for discrete color and fill scales as the
+default palettes, so a plot draws in the theme's colors without a matching
+scale. A \verb{scale_*()} added to the plot still takes precedence.
+}
+
 \examples{
-library("ggplot2")
+library(ggplot2)
 
 p <- ggplot(mtcars) +
   geom_point(aes(x = wt, y = mpg, colour = factor(gear)))
 
 # Light version with different main accent colors
-for (accent in names(ggthemes::ggthemes_data[["solarized"]][["accents"]])) {
+for (accent in ggthemes::ggthemes_data[["solarized"]][["Accents"]][["name"]]) {
   print(p + theme_solarized() + scale_colour_solarized(accent))
 }
 

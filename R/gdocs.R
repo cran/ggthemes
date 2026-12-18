@@ -1,9 +1,13 @@
-#' Theme with Google Docs Chart defaults
+#' Theme with Google Docs chart defaults
 #'
 #' Theme similar to the default look of charts in Google Docs.
 #'
 #' @inheritParams ggplot2::theme_grey
-#' @return A ggplot2 theme object (class \code{theme}).
+#' @returns A ggplot2 theme object (class `theme`).
+#' @section Palettes:
+#' The theme sets [gdocs_pal()] for discrete color and fill scales as the
+#' default palettes, so a plot draws in the theme's colors without a matching
+#' scale. A `scale_*()` added to the plot still takes precedence.
 #' @export
 #' @family themes gdocs
 #' @example inst/examples/ex-theme_gdocs.R
@@ -91,7 +95,8 @@ theme_gdocs <- function(base_size = 12, base_family = "sans") {
       legend.key = element_rect(colour = NA),
       legend.position = "right",
       legend.direction = "vertical"
-    )
+    ) +
+    theme_palettes(gdocs_pal())
 }
 
 #' Google Docs color palette (discrete)
@@ -99,9 +104,9 @@ theme_gdocs <- function(base_size = 12, base_family = "sans") {
 #' Color palettes from Google Docs.
 #' This palette includes 20 colors.
 #'
-#' @family colour gdocs
-#' @return A palette function. It takes the number of colours \code{n} and returns a character vector of \code{n}
-#'   hex colours, and can be used as the \code{palette} argument of \code{\link[ggplot2]{discrete_scale}()}.
+#' @family color gdocs
+#' @returns A palette function. It takes the number of colors `n` and returns a character vector of `n`
+#'   hex colors, and can be used as the `palette` argument of [ggplot2::discrete_scale()].
 #' @export
 #' @example inst/examples/ex-gdocs_pal.R
 gdocs_pal <- function() {
@@ -116,11 +121,11 @@ gdocs_pal <- function() {
 #' Color scales from Google Docs.
 #'
 #' @inheritParams ggplot2::scale_colour_hue
-#' @family colour gdocs
+#' @family color gdocs
 #' @rdname scale_gdocs
-#' @return A ggplot2 scale object.
+#' @returns A ggplot2 scale object.
 #' @export
-#' @seealso See \code{\link{theme_gdocs}()} for examples.
+#' @seealso See [theme_gdocs()] for examples.
 #' @example inst/examples/ex-scale_gdocs.R
 scale_fill_gdocs <- function(...) {
   discrete_scale("fill", palette = gdocs_pal(), ...)

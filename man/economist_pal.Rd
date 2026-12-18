@@ -4,40 +4,49 @@
 \alias{economist_pal}
 \title{Economist color palette (discrete)}
 \usage{
-economist_pal(fill = deprecated())
+economist_pal(fill = TRUE)
 }
 \arguments{
-\item{fill}{`r lifecycle::badge("deprecated")` No longer has any effect.}
+\item{fill}{If \code{TRUE} (the default), use the fill palette; otherwise, use
+the line palette. The two palettes choose and order the colors
+differently.}
 }
 \value{
-A palette function. It takes the number of colours \code{n} and returns a character vector of \code{n}
-  hex colours, and can be used as the \code{palette} argument of \code{\link[ggplot2]{discrete_scale}()}.
+A palette function. It takes the number of colors \code{n} and returns a character vector of \code{n}
+hex colors, and can be used as the \code{palette} argument of \code{\link[ggplot2:discrete_scale]{ggplot2::discrete_scale()}}.
 }
 \description{
-The nine colors \emph{The Economist} uses for chart series: blue,
-cyan, green, yellow, olive, purple, gold, gray, and red, in that
-order. Red comes last because the house style reserves it for data
-the chart is making a point about, rather than handing it out as an
-ordinary series color.
+The classic \emph{The Economist} chart palette: blues, grays, and
+greens, chosen and ordered for the number of colors requested. Red is
+not included in these palettes; \emph{The Economist} reserves it to
+mark important data.
 }
 \details{
-A tenth color, "Econ red", is the brighter masthead red used for the
-tag rectangle and for single-series highlights. It is excluded from
-this palette; take it from
-\code{ggthemes_data$economist$main} when you need it.
+The fill palette gives the color sets that the print charts of 2012 to
+2015 use most for series of equal emphasis: dark blue for one series;
+blue and dark blue for two; blue-gray, dark blue and blue for three, with
+gray added for four; light blue and gray added for five; and light green
+for a sixth. Stacks run
+from the baseline outwards in the same order. The charts drew an "other"
+category in gray, after the other series: give it the last level of the
+factor and set its color with \code{\link[ggplot2:scale_fill_manual]{ggplot2::scale_fill_manual()}}.
+
+The colors are the print specs of the palette, inferred as CMYK, rendered
+through US Web Coated SWOP, as the web images of the print charts usually
+showed them. The CMYK are in \code{ggthemes_data$economist$palette} (see
+\link{ggthemes_data}).
 }
 \examples{
-library("scales")
+library(scales)
 
 show_col(economist_pal()(6))
-
-## the full set of nine series colours
-show_col(economist_pal()(9))
+## fill palette
+show_col(economist_pal(fill = TRUE)(6))
 }
 \seealso{
-Other colour economist:
+Other color economist:
 \code{\link[=economist_seq_pal]{economist_seq_pal()}},
 \code{\link[=scale_colour_economist]{scale_colour_economist()}},
 \code{\link[=scale_colour_economist_c]{scale_colour_economist_c()}}
 }
-\concept{colour economist}
+\concept{color economist}

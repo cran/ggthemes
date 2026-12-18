@@ -78,18 +78,18 @@ A ggplot2 scale object.
 Color scales using the colors in the Economist graphics.
 }
 \examples{
-library("ggplot2")
+library(ggplot2)
 
 ggplot(mtcars, aes(x = wt, y = mpg, colour = factor(gear))) +
   geom_point(size = 3) +
   scale_colour_economist()
 }
 \seealso{
-\code{\link{theme_economist}()} for examples.
+\code{\link[=theme_economist]{theme_economist()}} for examples.
 
-Other colour economist:
+Other color economist:
 \code{\link[=economist_pal]{economist_pal()}},
 \code{\link[=economist_seq_pal]{economist_seq_pal()}},
 \code{\link[=scale_colour_economist_c]{scale_colour_economist_c()}}
 }
-\concept{colour economist}
+\concept{color economist}

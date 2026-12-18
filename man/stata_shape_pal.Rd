@@ -7,15 +7,18 @@
 stata_shape_pal(unicode = FALSE)
 }
 \arguments{
-\item{unicode}{If \code{TRUE}, return pch codes derived from Unicode
-glyphs, as this palette did before ggthemes 6.1.0. Glyph shapes are drawn
-by the device font, so they render as blank boxes in a font without
-coverage; the default returns base pch codes, which every font can draw.}
+\item{unicode}{If \code{TRUE}, return pch codes derived from Unicode glyphs, which
+exist for every shape of the palette. They are drawn by the device font, so
+they render as blank boxes in a font without coverage and at unrelated sizes
+in most fonts; the font from \code{\link[=register_shapes_font]{register_shapes_font()}} has the shapes of
+this palette at a common size. If \code{FALSE}, return base pch codes, which every font can
+draw but which exist only for some shapes. The default depends on the
+palette.}
 }
 \value{
 A palette function. It takes the number of shapes \code{n} and returns an integer vector of \code{n}
-  shape (\code{pch}) codes, and can be used as the \code{palette} argument of
-  \code{\link[ggplot2]{discrete_scale}()}.
+shape (\code{pch}) codes, and can be used as the \code{palette} argument of
+\code{\link[ggplot2:discrete_scale]{ggplot2::discrete_scale()}}.
 }
 \description{
 Shape palette based on the symbol palette in Stata used in scheme s2mono.
@@ -33,7 +36,7 @@ stata_shape_pal()(10)
 show_shapes(stata_shape_pal()(10))
 }
 \seealso{
-See \code{\link{scale_shape_stata}()} for examples.
+See \code{\link[=scale_shape_stata]{scale_shape_stata()}} for examples.
 
 Other shapes stata:
 \code{\link[=scale_shape_stata]{scale_shape_stata()}}

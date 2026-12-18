@@ -1,11 +1,11 @@
 # nolint start
-#' Color Palettes Few "Show Me the Numbers"
+#' Color palettes from Few's "Show Me the Numbers"
 #'
 #' Qualitative color palettes from Stephen Few (2012)
-#' \emph{Show Me the Numbers}. There are three palettes:
+#' *Show Me the Numbers*. There are three palettes:
 #' Light, Medium, and Dark. Each palette comprises nine colors:
 #' gray, blue, orange, green, pink, brown, purple, yellow, red.
-#' For \code{n = 1}, gray is used. For \code{n > 1}, the eight non-gray
+#' For `n = 1`, gray is used. For `n > 1`, the eight non-gray
 #' colors are used.
 #'
 #'
@@ -15,28 +15,22 @@
 #' or for small and thin lines and points.
 #'
 #' @references
-#' Few, S. (2012) \emph{Show Me the Numbers: Designing Tables and Graphs to Enlighten}.
+#' Few, S. (2012) *Show Me the Numbers: Designing Tables and Graphs to Enlighten*.
 #' 2nd edition. Analytics Press.
 #'
-#' \href{https://www.perceptualedge.com/articles/visual_business_intelligence/rules_for_using_color.pdf}{"Practical Rules for Using Color in Charts"}.
+#' ["Practical Rules for Using Color in Charts"](https://www.perceptualedge.com/articles/visual_business_intelligence/rules_for_using_color.pdf).
 #'
-#' @return A palette function. It takes the number of colours \code{n} and returns a character vector of \code{n}
-#'   hex colours, and can be used as the \code{palette} argument of \code{\link[ggplot2]{discrete_scale}()}.
+#' @returns A palette function. It takes the number of colors `n` and returns a character vector of `n`
+#'   hex colors, and can be used as the `palette` argument of [ggplot2::discrete_scale()].
 #' @export
-#' @param palette One of \Sexpr[results=rd]{names(ggthemes:::rd_optlist(ggthemes::ggthemes_data$few$colors))}
-#' @family colour few
+#' @param palette One of `r ggthemes:::md_optlist(names(ggthemes::ggthemes_data$few$colors))`.
+#' @family color few
 #' @example inst/examples/ex-few_pal.R
 # nolint end
 few_pal <- function(palette = "Medium") {
-  # palette_name is used inside the cli_abort() glue string below, which
-  # object_usage_linter can't see into.
-  palette_name <- palette # nolint: object_usage_linter
-  palette <- ggthemes::ggthemes_data$few$colors[[palette]]
-  if (is.null(palette)) {
-    cli::cli_abort(
-      "{.arg palette} must be one of {.val {names(ggthemes::ggthemes_data$few$colors)}}, not {.val {palette_name}}."
-    )
-  }
+  palettes <- ggthemes::ggthemes_data$few$colors
+  check_choice(palette, names(palettes))
+  palette <- palettes[[palette]]
   ## The first value, gray, is used for non-data parts.
   values <- palette[["value"]]
   max_n <- length(values) - 1L
@@ -52,15 +46,15 @@ few_pal <- function(palette = "Medium") {
   f
 }
 
-#' Color scales from Few's "Practical Rules for Using Color in Charts"
+#' Color scales from Stephen Few
 #'
-#' See \code{\link{few_pal}()}.
+#' See [few_pal()].
 #'
 #' @inheritParams ggplot2::scale_colour_hue
 #' @inheritParams few_pal
-#' @family colour few
+#' @family color few
 #' @rdname scale_few
-#' @return A ggplot2 scale object.
+#' @returns A ggplot2 scale object.
 #' @export
 #' @example inst/examples/ex-scale_few.R
 scale_colour_few <- function(palette = "Medium", ...) {
@@ -80,18 +74,23 @@ scale_fill_few <- function(palette = "Light", ...) {
 #' Theme based on Few's "Practical Rules for Using Color in Charts"
 #'
 #' Theme based on the rules and examples from Stephen Few's
-#' \emph{Show Me the Numbers} and "Practical Rules for Using Color in Charts".
+#' *Show Me the Numbers* and "Practical Rules for Using Color in Charts".
 #'
 #' @references
-#' Few, S. (2012) \emph{Show Me the Numbers: Designing Tables and Graphs to Enlighten}.
+#' Few, S. (2012) *Show Me the Numbers: Designing Tables and Graphs to Enlighten*.
 #' 2nd edition. Analytics Press.
 #'
 #' Stephen Few, "Practical Rules for Using Color in Charts",
-#' \url{https://www.perceptualedge.com/articles/visual_business_intelligence/rules_for_using_color.pdf}.
+#' <https://www.perceptualedge.com/articles/visual_business_intelligence/rules_for_using_color.pdf>.
 #'
 #' @inheritParams ggplot2::theme_bw
 #' @family themes few
-#' @return A ggplot2 theme object (class \code{theme}).
+#' @returns A ggplot2 theme object (class `theme`).
+#' @section Palettes:
+#' The theme sets [few_pal()] for discrete color and fill scales and
+#' [few_shape_pal()] for shape as the default palettes, so a plot draws in the
+#' theme's colors without a matching scale. A `scale_*()` added to the plot
+#' still takes precedence.
 #' @export
 #' @example inst/examples/ex-theme_few.R
 theme_few <- function(base_size = 12, base_family = "") {
@@ -108,23 +107,25 @@ theme_few <- function(base_size = 12, base_family = "") {
       panel.border = element_rect(colour = gray),
       panel.grid = element_blank(),
       strip.background = element_rect(fill = "white", colour = NA)
-    )
+    ) +
+    theme_palettes(few_pal(), shape = few_shape_pal())
 }
 
 #' Shape palette from "Show Me the Numbers" (discrete)
 #'
-#' Shape palette from Stephen Few's, "Show Me the Numbers".
+#' Shape palette from Stephen Few's "Show Me the Numbers".
 #' The shape palette consists of five shapes: circle, square, triangle, plus,
 #' times.
 #'
 #' @references Few, S. (2012)
-#'   \emph{Show Me the Numbers: Designing Tables and Graphs to Enlighten},
+#'   *Show Me the Numbers: Designing Tables and Graphs to Enlighten*,
 #'   Analytics Press, p. 208.
 #'
-#' @return A palette function. It takes the number of shapes \code{n} and returns an integer vector of \code{n}
-#'   shape (\code{pch}) codes, and can be used as the \code{palette} argument of
-#'   \code{\link[ggplot2]{discrete_scale}()}.
+#' @returns A palette function. It takes the number of shapes `n` and returns an integer vector of `n`
+#'   shape (`pch`) codes, and can be used as the `palette` argument of
+#'   [ggplot2::discrete_scale()].
 #' @export
+#' @family shapes few
 #' @example inst/examples/ex-few_shape_pal.R
 few_shape_pal <- function() {
   # Already font-independent before 6.1.0 -- all five shapes have a base pch --
@@ -134,18 +135,19 @@ few_shape_pal <- function() {
 
 #' Scales for shapes from "Show Me the Numbers"
 #'
-#' \code{scale_shape_few()} maps discrete variables to up to five easily
+#' `scale_shape_few()` maps discrete variables to up to five easily
 #' discernible shapes. It is based on the shape palette suggested in
 #' Few (2012).
 #'
-#' @param ... Common \code{\link[ggplot2]{discrete_scale}()} parameters.
+#' @param ... Common [ggplot2::discrete_scale()] parameters.
 #' @references Few, S. (2012)
-#'   \emph{Show Me the Numbers: Designing Tables and Graphs to Enlighten},
+#'   *Show Me the Numbers: Designing Tables and Graphs to Enlighten*,
 #'   Analytics Press, p. 208.
-#' @seealso \code{\link{scale_shape_few}()} for the shape palette that this
+#' @seealso [few_shape_pal()] for the shape palette that this
 #'   scale uses.
-#' @return A ggplot2 scale object.
+#' @returns A ggplot2 scale object.
 #' @export
+#' @family shapes few
 #' @example inst/examples/ex-scale_shape_few.R
 scale_shape_few <- function(...) {
   discrete_scale("shape", palette = few_shape_pal(), ...)

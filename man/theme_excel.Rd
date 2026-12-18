@@ -11,19 +11,27 @@ theme_excel(base_size = 12, base_family = "", horizontal = TRUE)
 
 \item{base_family}{base font family}
 
-\item{horizontal}{\code{logical}. Horizontal axis lines?}
+\item{horizontal}{If \code{TRUE} (the default), draw horizontal grid lines.}
 }
 \value{
-An object of class \code{\link[ggplot2]{theme}()}.
+An object of class \code{\link[ggplot2:theme]{ggplot2::theme()}}.
 }
 \description{
 Theme to replicate the ugly monstrosity that was the old
 gray-background Excel chart. Please never use this.
-This theme should be combined with the \code{\link{scale_colour_excel}()}
+This theme should be combined with the \code{\link[=scale_colour_excel]{scale_colour_excel()}}
 color scale.
 }
+\section{Palettes}{
+
+The theme sets \code{\link[=excel_pal]{excel_pal()}} for discrete color (\code{line = TRUE}) and fill
+(\code{line = FALSE}) as the default palettes, so a plot draws in the theme's
+colors without a matching scale. A \verb{scale_*()} added to the plot still takes
+precedence.
+}
+
 \examples{
-library("ggplot2")
+library(ggplot2)
 
 # Line and scatter plot colors
 p <- ggplot(mtcars) +

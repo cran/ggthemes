@@ -11,13 +11,90 @@ A \code{list} object.
 ggthemes_data
 }
 \description{
-The \code{ggthemes} environment contains various values used in
-themes and palettes. This is undocumented and subject to change.
+\code{ggthemes_data} is a list of the colors, shapes, and other values used in
+the themes and palettes of this package. Its structure is internal and
+subject to change.
 }
 \details{
 \code{ggthemes_data$stata$colors$names} spans both generations of Stata's
 named colors: the classic set plus the \code{gs0}--\code{gs16} gray scale,
 and the \code{stc1}--\code{stc15} colors added in Stata 18. See
-\code{\link{stata_pal}()}.
+\code{\link[=stata_pal]{stata_pal()}}.
+
+Colors, shapes and linetypes are stored with the theme they belong to. The
+\href{https://jrnold.github.io/ggthemes/articles/data.html}{Package data}
+article on the package website draws every one of them. \code{ggthemes_data}
+contains no fonts: themes set their typefaces in code.
+
+\code{ggthemes_data$economist} contains the classic (pre-2017) colors used by
+\code{\link[=theme_economist]{theme_economist()}} and \code{\link[=economist_pal]{economist_pal()}}: \code{bg} (grounds, panels and the
+red) and \code{fg} (series colors). \code{ggthemes_data$economist$palette} gives the
+classic palette as print specs: the CMYK of each color, inferred from the
+web images of the print charts since no primary source has been found;
+\code{hex}, that CMYK rendered through US Web Coated SWOP, the profile the web
+images of print charts were exported with for most of 2010 to 2018, which
+is the value \code{bg} and \code{fg} use (Economist Red is the brand guide's screen
+value); and a \code{confidence} in the inference ("known", "high", "medium" or
+"low").
+
+\code{ggthemes_data$economist_2017} contains the colors of \emph{The Economist
+visual styleguide} (v1.2, 4 May 2017), one complete set per medium
+(\code{print} and \code{web}): the ground, gridline, text, baseline, source and
+accent colors used by \code{\link[=theme_economist_2017]{theme_economist_2017()}}, the categorical palettes
+used by \code{\link[=economist_2017_pal]{economist_2017_pal()}}, and the equal-lightness ramps used by
+\code{\link[=economist_2017_gradient_pal]{economist_2017_gradient_pal()}}. The palettes and ramps are the same for
+both media. \code{ggthemes_data$economist_2017$print$swatches} lists every
+swatch of the guide's print chart palette: its name and group as the guide
+gives them, the CMYK it specifies (\code{c}, \code{m}, \code{y}, \code{k}, in percent), and
+that CMYK converted to sRGB through ISO Coated v2 (FOGRA39), relative
+colorimetric with black-point compensation. The print colors are drawn
+from these swatches, except the black text and source text, which convert
+their K percentage directly. \code{ggthemes_data$economist_2017$web$swatches}
+lists the hex swatches of the guide's web palette page, for reference.
+
+\code{ggthemes_data$economist_design_system} contains the complete color
+tokens extracted from the current Economist Design System and Marber
+documentation. Numeric HSL is the canonical representation; the published
+HEX, RGB, HSL, and (where available) CMYK values are retained as documented
+source fields. The object also includes derived five-point HSL ramps for the
+main color families. These product tokens are kept separate from the
+observed chart palettes in \code{ggthemes_data$economist_2024}.
+
+\code{ggthemes_data$economist_2024$print$palette} gives the 2024 print colors as
+print specs: the CMYK build of each, inferred as the simplest one whose
+rendering through U.S. Web Coated (SWOP) v2 comes closest to the color in
+published charts, with that rendering (\code{hex}), the observed color
+(\code{observed}), the CIEDE2000 difference between them (\code{delta_e}) and a
+confidence. The print colors are close to renderings of their own CMYK
+builds, not ICC conversions of the web colors. Only the red and dark gray
+builds match their observed colors exactly; the others are off by a
+\code{delta_e} of up to 0.6 and the text color by 1.8, so the palettes and
+scales use the observed colors
+(\code{ggthemes_data$economist_2024$print$qualitative}), not \code{hex}.
+}
+\examples{
+library(scales)
+
+## One element per theme
+names(ggthemes_data)
+
+## Colors are stored as tables of names and hex values ...
+ggthemes_data$fivethirtyeight
+show_col(ggthemes_data$fivethirtyeight$value)
+
+## ... as plain hex vectors ...
+show_col(ggthemes_data$manyeyes)
+
+## ... or once per number of colors
+show_col(ggthemes_data$solarized$palettes$blue[[4]])
+
+## Shapes give a base R symbol (pch), where there is one, and the Unicode
+## character they were transcribed from
+stata_shapes <- ggthemes_data$stata$shapes
+stata_shapes[c("symbolstyle", "character", "pch")]
+show_shapes(stata_shapes$pch)
+
+## Linetypes are dash patterns
+show_linetypes(ggthemes_data$stata$linetypes[1:10])
 }
 \keyword{datasets}

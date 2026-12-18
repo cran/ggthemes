@@ -1,13 +1,13 @@
 #' Base colors for Solarized light and dark themes
 #'
-#' @param light \code{logical} Light theme?
-#'
 #' Creates the base colors for a light or dark solarized theme. See
-#' \url{https://ethanschoonover.com/solarized/}. This function is a port
+#' <https://ethanschoonover.com/solarized/>. This function is a port
 #' of the CSS style example.
 #'
+#' @param light If `TRUE` (the default), use the light theme; otherwise, use
+#'   the dark theme.
 #' @keywords internal
-#' @return A named character vector of eight hex colours, named \code{rebase03} to \code{rebase3}.
+#' @returns A named character vector of eight hex colors, named `rebase03` to `rebase3`.
 solarized_rebase <- function(light = TRUE) {
   basecolors <- deframe(ggthemes::ggthemes_data$solarized$Base)
   rebase <- if (light) {
@@ -19,15 +19,11 @@ solarized_rebase <- function(light = TRUE) {
   rebase
 }
 
-solarized_accent_list <- function() {
-  paste0("\\code{\"", names(ggthemes::ggthemes_data$solarized$Accents), "\"}", collapse = ",")
-}
-
 #' Solarized color palette (discrete)
 #'
-#' Qualitative color palate based on the Ethan Schoonover's Solarized
-#' palette, \url{https://ethanschoonover.com/solarized/}. This palette supports
-#' up to seven values.
+#' Qualitative color palette based on Ethan Schoonover's Solarized
+#' palette, <https://ethanschoonover.com/solarized/>. This palette supports
+#' up to eight values.
 #'
 #' @note
 #'
@@ -35,13 +31,19 @@ solarized_accent_list <- function() {
 #' the other colors are the combination of colors that maximizes the
 #' total Euclidean distance between colors in L*a*b space.
 #'
-#' @param accent \code{character} Starting color.
-#' @return A palette function. It takes the number of colours \code{n} and returns a character vector of \code{n}
-#'   hex colours, and can be used as the \code{palette} argument of \code{\link[ggplot2]{discrete_scale}()}.
+#' @param accent A string, the name of the starting color: one of `"yellow"`,
+#'   `"orange"`, `"red"`, `"magenta"`, `"violet"`, `"blue"`, `"cyan"` or
+#'   `"green"`.
+#' @returns A palette function. It takes the number of colors `n` and returns a character vector of `n`
+#'   hex colors, and can be used as the `palette` argument of [ggplot2::discrete_scale()].
 #' @export
-#' @family colour solarized
+#' @family color solarized
 #' @example inst/examples/ex-solarized_pal.R
 solarized_pal <- function(accent = "blue") {
+  accents <- names(ggthemes::ggthemes_data[["solarized"]][["palettes"]])
+  if (!is.character(accent) || length(accent) != 1L || !accent %in% accents) {
+    cli::cli_abort("{.arg accent} must be one of {.val {accents}}, not {.val {accent}}.")
+  }
   palettes <- ggthemes::ggthemes_data[["solarized"]][["palettes"]][[accent]]
   max_n <- length(palettes)
   f <- function(n) {
@@ -60,13 +62,13 @@ solarized_pal <- function(accent = "blue") {
 
 #' Solarized color scales
 #'
-#' See \code{\link{solarized_pal}()} for details.
+#' See [solarized_pal()] for details.
 #'
 #' @inheritParams ggplot2::scale_colour_hue
 #' @inheritParams solarized_pal
 #' @rdname scale_solarized
-#' @family colour solarized
-#' @return A ggplot2 scale object.
+#' @family color solarized
+#' @returns A ggplot2 scale object.
 #' @export
 #' @example inst/examples/ex-scale_solarized.R
 scale_fill_solarized <- function(accent = "blue", ...) {
@@ -84,20 +86,25 @@ scale_color_solarized <- scale_colour_solarized
 
 #' ggplot color themes based on the Solarized palette
 #'
-#' See \url{https://ethanschoonover.com/solarized/} for a
+#' See <https://ethanschoonover.com/solarized/> for a
 #' description of the Solarized palette.
 #'
 #' Plots made with this theme integrate seamlessly with the Solarized
 #' Beamer color theme.
-#' \url{https://github.com/jrnold/beamercolorthemesolarized}.
-#' There are two variations: \code{theme_solarized} is similar to
-#' to \code{\link[ggplot2]{theme_bw}()}, while \code{theme_solarized_2()} is
-#' similar to \code{\link[ggplot2]{theme_gray}()}.
+#' <https://github.com/jrnold/beamercolorthemesolarized>.
+#' There are two variations: [theme_solarized()] is similar
+#' to [ggplot2::theme_bw()], while `theme_solarized_2()` is
+#' similar to [ggplot2::theme_gray()].
 #'
 #' @rdname theme_solarized
 #' @inheritParams ggplot2::theme_grey
-#' @param light \code{logical}. Light or dark theme?
-#' @return A ggplot2 theme object (class \code{theme}).
+#' @param light If `TRUE` (the default), use the light theme; otherwise, use
+#'   the dark theme.
+#' @returns A ggplot2 theme object (class `theme`).
+#' @section Palettes:
+#' The theme sets [solarized_pal()] for discrete color and fill scales as the
+#' default palettes, so a plot draws in the theme's colors without a matching
+#' scale. A `scale_*()` added to the plot still takes precedence.
 #' @export
 #' @family themes solarized
 #' @example inst/examples/ex-theme_solarized.R
@@ -105,6 +112,9 @@ theme_solarized <- function(base_size = 12, base_family = "", light = TRUE) {
   rebase <- solarized_rebase(light)
   ret <- (theme_bw(base_size = base_size, base_family = base_family) +
     theme(
+      # Unmapped geoms draw in the body text colour, so they stay visible on
+      # the dark variant's background.
+      geom = ggplot2::element_geom(ink = unname(rebase["rebase0"]), paper = unname(rebase["rebase03"])),
       text = element_text(colour = rebase["rebase01"]),
       title = element_text(color = rebase["rebase0"]),
       line = element_line(color = rebase["rebase01"]),
@@ -133,7 +143,8 @@ theme_solarized <- function(base_size = 12, base_family = "", light = TRUE) {
         linetype = 0
       )
     ))
-  ret
+  ret +
+    theme_palettes(solarized_pal())
 }
 
 #' @rdname theme_solarized
@@ -142,6 +153,9 @@ theme_solarized_2 <- function(base_size = 12, base_family = "", light = TRUE) {
   rebase <- solarized_rebase(light)
   ret <- (theme_foundation(base_size = base_size, base_family = base_family) +
     theme(
+      # Unmapped geoms draw in the body text colour, so they stay visible on
+      # the dark variant's background.
+      geom = ggplot2::element_geom(ink = unname(rebase["rebase0"]), paper = unname(rebase["rebase03"])),
       text = element_text(color = rebase["rebase01"]),
       title = element_text(color = rebase["rebase0"]),
       line = element_line(color = rebase["rebase01"]),
@@ -151,7 +165,7 @@ theme_solarized_2 <- function(base_size = 12, base_family = "", light = TRUE) {
       ),
       axis.ticks = element_line(color = rebase["rebase01"]),
       axis.line = element_line(
-        color = rebase["reabase01"],
+        color = rebase["rebase01"],
         linetype = 1
       ),
       axis.title.y = element_text(angle = 90),
@@ -178,5 +192,6 @@ theme_solarized_2 <- function(base_size = 12, base_family = "", light = TRUE) {
         linetype = 0
       )
     ))
-  ret
+  ret +
+    theme_palettes(solarized_pal())
 }

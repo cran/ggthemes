@@ -3,9 +3,9 @@
 \docType{data}
 \name{canva_palettes}
 \alias{canva_palettes}
-\title{150 Color Palettes from Canva}
+\title{150 color palettes from Canva}
 \format{
-A named \code{list} of character vector.
+A named \code{list} of character vectors.
 The names are the palette names. The values of the character vectors
 are hex colors, e.g. \code{"#f98866"}.
 }
@@ -18,9 +18,9 @@ canva_palettes
 These palettes were derived from photos and "impactful websites".
 }
 \examples{
-require("ggplot2")
-require("tibble")
-if (require("purrr") && require("scales") && require("dplyr")) {
+require(ggplot2)
+require(tibble)
+if (require(purrr) && require(scales) && require(dplyr)) {
   canva_df <- map2_df(
     canva_palettes,
     names(canva_palettes),
@@ -54,13 +54,13 @@ if (require("purrr") && require("scales") && require("dplyr")) {
 }
 \references{
 \itemize{
-\item{Janie Kliever, \href{https://www.canva.com/learn/100-color-combinations/}{100 Brilliant Color Combinations and How to Apply Them to Your Designs},
-  \emph{Canva.com}, June 20, 2015.}
-\item{Mary Stribley, \href{https://www.canva.com/learn/website-color-schemes/}{Website Color Schemes: The Palettes of 50 Visually Impactful Websites to Inspire You},
-  \emph{Canva.com}, January 26, 2016.}
-\item{Schwabish, Jonathan.
-   \href{https://policyviz.com/2017/01/12/150-color-palettes-for-excel/}{150+ Color Palettes for Excel},
-    \emph{PolicyViz}, January 12, 2017.}
+\item Janie Kliever, \href{https://www.canva.com/learn/100-color-combinations/}{100 Brilliant Color Combinations and How to Apply Them to Your Designs},
+\emph{Canva.com}, June 20, 2015.
+\item Mary Stribley, \href{https://www.canva.com/learn/website-color-schemes/}{Website Color Schemes: The Palettes of 50 Visually Impactful Websites to Inspire You},
+\emph{Canva.com}, January 26, 2016.
+\item Schwabish, Jonathan.
+\href{https://policyviz.com/2017/01/12/150-color-palettes-for-excel/}{150+ Color Palettes for Excel},
+\emph{PolicyViz}, January 12, 2017.
 }
 }
 \keyword{datasets}

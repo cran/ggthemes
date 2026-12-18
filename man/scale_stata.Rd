@@ -6,18 +6,17 @@
 \alias{scale_color_stata}
 \title{Stata color scales}
 \usage{
-scale_colour_stata(scheme = NULL, ...)
+scale_colour_stata(scheme = "stcolor", ...)
 
-scale_fill_stata(scheme = NULL, ...)
+scale_fill_stata(scheme = "stcolor", ...)
 
-scale_color_stata(scheme = NULL, ...)
+scale_color_stata(scheme = "stcolor", ...)
 }
 \arguments{
-\item{scheme}{\code{character}. One of \code{"s2color"},
-\code{"s1rcolor"}, \code{"s1color"}, \code{"mono"}, \code{"stcolor"}, or
-\code{"economist"}. If \code{NULL}, the default, \code{"s2color"} is used
-and a deprecation message is issued; this default becomes \code{"stcolor"}
-in ggthemes 8.0.0.}
+\item{scheme}{A string, the Stata scheme. One of: \code{"s2color"},
+\code{"s1rcolor"}, \code{"s1color"}, \code{"mono"}, \code{"stcolor"}, or \code{"economist"}.
+The default, \code{"stcolor"}, is Stata's factory default since Stata 18.
+\code{NULL} is the same as the default.}
 
 \item{...}{
   Arguments passed on to \code{\link[ggplot2:discrete_scale]{discrete_scale}}
@@ -81,17 +80,17 @@ notation.
 A ggplot2 scale object.
 }
 \description{
-See \code{\link{stata_pal}()} for details.
+See \code{\link[=stata_pal]{stata_pal()}} for details.
 }
 \examples{
-library("ggplot2")
+library(ggplot2)
 
 ggplot(mtcars, aes(x = wt, y = mpg, colour = factor(gear))) +
   geom_point(size = 3) +
   scale_colour_stata(scheme = "s2color")
 }
 \seealso{
-Other colour stata:
+Other color stata:
 \code{\link[=stata_pal]{stata_pal()}}
 }
-\concept{colour stata}
+\concept{color stata}

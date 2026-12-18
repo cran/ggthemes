@@ -7,19 +7,19 @@
 canva_pal(palette = "Fresh and bright")
 }
 \arguments{
-\item{palette}{Palette name. See the names of \code{\link{canva_palettes}()}
+\item{palette}{Palette name. See the names of \link{canva_palettes}
 for valid names.}
 }
 \value{
 A function that takes a single value, the number of colors to use.
 }
 \description{
-150+ color palettes from canva.com. See \code{\link{canva_palettes}()}.
+150+ color palettes from canva.com. See \link{canva_palettes}.
 }
 \examples{
-require("ggplot2")
-require("tibble")
-if (require("purrr") && require("scales") && require("dplyr")) {
+require(ggplot2)
+require(tibble)
+if (require(purrr) && require(scales) && require(dplyr)) {
   canva_df <- map2_df(
     canva_palettes,
     names(canva_palettes),
@@ -51,3 +51,8 @@ if (require("purrr") && require("scales") && require("dplyr")) {
   show_col(canva_pal("Modern and crisp")(4))
 }
 }
+\seealso{
+Other color canva:
+\code{\link[=scale_colour_canva]{scale_colour_canva()}}
+}
+\concept{color canva}

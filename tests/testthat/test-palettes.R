@@ -45,16 +45,8 @@ test_that("no tableau palette repeats a colour", {
 test_that("ordered palette lengths are stable", {
   # A palette that gains or loses a colour changes this snapshot. Red-Gold
   # shipped with 21 colours where every other 20-step ramp has 20 (#217).
-  sequential <- vapply(
-    tableau_palette_colours("ordered-sequential"),
-    length,
-    integer(1)
-  )
-  diverging <- vapply(
-    tableau_palette_colours("ordered-diverging"),
-    length,
-    integer(1)
-  )
+  sequential <- lengths(tableau_palette_colours("ordered-sequential"))
+  diverging <- lengths(tableau_palette_colours("ordered-diverging"))
   expect_snapshot(sequential)
   expect_snapshot(diverging)
 })
@@ -101,6 +93,33 @@ test_that("grey ramps stay neutral and monotone in every channel", {
     })]
     expect_equal(reversed, character(0), info = nm)
   }
+})
+
+# The WSJ palettes are hand-entered from measurements, so they get the same
+# family checks as the Tableau ones.
+wsj_palette_colours <- function() {
+  lapply(ggthemes::ggthemes_data$wsj$palettes, function(x) x$value)
+}
+
+test_that("every wsj palette is valid hex", {
+  pals <- wsj_palette_colours()
+  bad <- names(pals)[
+    !vapply(pals, function(x) all(grepl("^#[0-9A-Fa-f]{6}$", x)), logical(1))
+  ]
+  expect_equal(bad, character(0))
+})
+
+test_that("no wsj palette repeats a colour", {
+  pals <- wsj_palette_colours()
+  bad <- names(pals)[
+    vapply(pals, function(x) anyDuplicated(tolower(x)) > 0L, logical(1))
+  ]
+  expect_equal(bad, character(0))
+})
+
+test_that("wsj palette lengths are stable", {
+  wsj <- lengths(wsj_palette_colours())
+  expect_snapshot(wsj)
 })
 
 test_that("tableau ordered-sequential palettes draw correctly", {
@@ -156,7 +175,7 @@ test_that("every discrete palette rejects a negative n by naming the argument", 
     character(1)
   )
   uninformative <- names(messages)[
-    !grepl("must be a non-negative integer", messages)
+    !grepl("must be a non-negative integer", messages, fixed = TRUE)
   ]
   expect_equal(uninformative, character(0))
 })

@@ -1,24 +1,28 @@
-#' Colorblind Color Palette (Discrete) and Scales
+#' Colorblind color palette (discrete) and scales
 #'
 #' An eight-color colorblind safe qualitative discrete palette.
 #'
+#' These are the Okabe-Ito colors, the same as base R's
+#' `palette.colors(palette = "Okabe-Ito")`. The scales are a convenience for
+#' using them in ggplot2.
+#'
 #' @rdname colorblind
-#' @param black If \code{FALSE}, drop black from the palette. Black is often
+#' @param black If `FALSE`, drop black from the palette. Black is often
 #'   used elsewhere in a figure (e.g. text, axes), so including it as a data
 #'   color can wrongly suggest that group is a default or baseline.
 #' @references
-#' Chang, W. "\href{http://www.cookbook-r.com/Graphs/Colors_(ggplot2)/#a-colorblind-friendly-palette}{Cookbook for R}"
+#' Chang, W. "[Cookbook for R](http://www.cookbook-r.com/Graphs/Colors_(ggplot2)/#a-colorblind-friendly-palette)"
 #'
-#' \verb{https://jfly.iam.u-tokyo.ac.jp/color}
+#' <https://jfly.uni-koeln.de/color/>
 #'
-#' @return \code{colorblind_pal()} and \code{colourblind_pal()} return a palette function that takes the number of
-#'   colours \code{n} and returns a character vector of \code{n} hex colours. The \code{scale_*()} functions
+#' @returns `colorblind_pal()` and `colourblind_pal()` return a palette function that takes the number of
+#'   colors `n` and returns a character vector of `n` hex colors. The `scale_*()` functions
 #'   return a ggplot2 scale object.
 #' @export
 #' @inheritParams ggplot2::scale_colour_hue
-#' @family colour colorblind
-#' @seealso The \pkg{dichromat} package, \code{\link[scales]{dichromat_pal}()},
-#'   and \code{\link{scale_color_tableau}()} for other colorblind palettes.
+#' @family color colorblind
+#' @seealso The dichromat package, [scales::dichromat_pal()],
+#'   and [scale_color_tableau()] for other colorblind palettes.
 #' @example inst/examples/ex-colorblind.R
 colorblind_pal <- function(black = TRUE) {
   values <- ggthemes::ggthemes_data[["colorblind"]]
@@ -42,10 +46,14 @@ scale_colour_colourblind <- function(black = TRUE, ...) {
 }
 
 #' @rdname colorblind
+#' @description
+#' `r lifecycle::badge("deprecated")` `scale_colour_colorblind()` is
+#' deprecated in favor of `scale_colour_colourblind()` and
+#' `scale_color_colorblind()`.
+#'
 #' @export
-#' @importFrom lifecycle deprecate_soft
 scale_colour_colorblind <- function(black = TRUE, ...) {
-  deprecate_soft("5.2.0", "scale_color_colorblind()")
+  deprecate_warn("5.2.0", "scale_colour_colorblind()", "scale_colour_colourblind()")
   scale_colour_colourblind(black = black, ...)
 }
 
@@ -54,16 +62,11 @@ scale_colour_colorblind <- function(black = TRUE, ...) {
 scale_color_colorblind <- scale_colour_colourblind
 
 #' @rdname colorblind
-#' @description
-#' `r lifecycle::badge("deprecated")`
-#'
 #' @export
-#' @importFrom lifecycle deprecate_soft
-scale_fill_colorblind <- function(black = TRUE, ...) {
-  deprecate_soft("5.2.0", "scale_fill_colorblind()")
+scale_fill_colourblind <- function(black = TRUE, ...) {
   discrete_scale("fill", palette = colorblind_pal(black = black), ...)
 }
 
 #' @rdname colorblind
 #' @export
-scale_fill_colourblind <- scale_fill_colorblind
+scale_fill_colorblind <- scale_fill_colourblind

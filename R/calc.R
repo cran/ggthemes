@@ -1,9 +1,14 @@
-#' Theme Calc
+#' LibreOffice Calc theme
 #'
 #' Theme similar to the default settings of LibreOffice Calc charts.
 #'
 #' @inheritParams ggplot2::theme_grey
-#' @return A ggplot2 theme object (class \code{theme}).
+#' @returns A ggplot2 theme object (class `theme`).
+#' @section Palettes:
+#' The theme sets [calc_pal()] for discrete color and fill scales and
+#' [calc_shape_pal()] for shape as the default palettes, so a plot draws in the
+#' theme's colors without a matching scale. A `scale_*()` added to the plot
+#' still takes precedence.
 #' @export
 #' @family themes calc
 #' @example inst/examples/ex-theme_calc.R
@@ -26,7 +31,8 @@ theme_calc <- function(base_size = 10, base_family = "sans") {
       legend.direction = "vertical",
       legend.background = element_rect(colour = NA),
       legend.key = element_rect(colour = NA)
-    ))
+    )) +
+    theme_palettes(calc_pal(), shape = calc_shape_pal())
 }
 
 #' Calc color palette (discrete)
@@ -34,9 +40,9 @@ theme_calc <- function(base_size = 10, base_family = "sans") {
 #' Color palettes from LibreOffice Calc.
 #' This palette has 12 values.
 #'
-#' @family colour calc
-#' @return A palette function. It takes the number of colours \code{n} and returns a character vector of \code{n}
-#'   hex colours, and can be used as the \code{palette} argument of \code{\link[ggplot2]{discrete_scale}()}.
+#' @family color calc
+#' @returns A palette function. It takes the number of colors `n` and returns a character vector of `n`
+#'   hex colors, and can be used as the `palette` argument of [ggplot2::discrete_scale()].
 #' @export
 #' @example inst/examples/ex-calc_pal.R
 calc_pal <- function() {
@@ -52,11 +58,11 @@ calc_pal <- function() {
 #' Color scales from LibreOffice Calc.
 #'
 #' @inheritParams ggplot2::scale_colour_hue
-#' @family colour calc
+#' @family color calc
 #' @rdname scale_calc
-#' @return A ggplot2 scale object.
+#' @returns A ggplot2 scale object.
 #' @export
-#' @seealso See \code{\link{theme_calc}()} for examples.
+#' @seealso See [theme_calc()] for examples.
 #' @example inst/examples/ex-scale_calc.R
 scale_fill_calc <- function(...) {
   discrete_scale("fill", palette = calc_pal(), ...)
@@ -81,17 +87,17 @@ scale_color_calc <- scale_colour_calc
 #' @note
 #'
 #' This palette supports seven values by default and thirteen with
-#' \code{unicode = TRUE}. Six of Calc's thirteen symbols -- the solid down,
+#' `unicode = TRUE`. Six of Calc's thirteen symbols -- the solid down,
 #' left and right triangles, the bowtie, the hourglass and the four-pointed
 #' star -- have no base pch equivalent and are dropped rather than
-#' approximated by a different shape. Restoring them with \code{unicode = TRUE}
+#' approximated by a different shape. Restoring them with `unicode = TRUE`
 #' needs a font covering Geometric Shapes, Dingbats and Miscellaneous
 #' Mathematical Symbols-B; Noto Sans Symbols 2 is effectively the only free
 #' font with the last of these.
 #'
-#' @return A palette function. It takes the number of shapes \code{n} and returns an integer vector of \code{n}
-#'   shape (\code{pch}) codes, and can be used as the \code{palette} argument of
-#'   \code{\link[ggplot2]{discrete_scale}()}.
+#' @returns A palette function. It takes the number of shapes `n` and returns an integer vector of `n`
+#'   shape (`pch`) codes, and can be used as the `palette` argument of
+#'   [ggplot2::discrete_scale()].
 #' @export
 #' @family shapes calc
 #' @example inst/examples/ex-calc_shape_pal.R
@@ -101,77 +107,15 @@ calc_shape_pal <- function(unicode = FALSE) {
 
 #' Calc shape scale
 #'
-#' See \code{\link{calc_shape_pal}()} for details.
+#' See [calc_shape_pal()] for details.
 #'
 #' @inheritParams ggplot2::scale_x_discrete
 #' @inheritParams calc_shape_pal
 #' @family shapes calc
-#' @return A ggplot2 scale object.
+#' @returns A ggplot2 scale object.
 #' @export
-#' @seealso \code{\link{theme_calc}()} for examples.
+#' @seealso [theme_calc()] for examples.
 #' @example inst/examples/ex-scale_shape_calc.R
 scale_shape_calc <- function(..., unicode = FALSE) {
   discrete_scale("shape", palette = calc_shape_pal(unicode = unicode), ...)
 }
-
-# PT_TO_MM <- 0.352778
-#
-# # Default font is Liberation Sans
-# theme_libre <- function(base_size = 10,
-#                         base_family = "sans") {
-#   colorlist <- list(gray = "#B3B3B3")
-#   theme_bw(base_family = base_family,
-#            base_size = base_size) +
-#     theme(
-#       text = element_text(colour = "black"),
-#       line = element_line(
-#         linetype = "solid",
-#         colour = colorlist$gray,
-#         size = 0.5 * PT_TO_MM
-#       ),
-#       rect = element_rect(
-#         fill = "white",
-#         linetype = "solid",
-#         colour = colorlist$gray,
-#         size = 0.5 * PT_TO_MM
-#       ),
-#       panel.grid.major = element_line(
-#         linetype = "solid",
-#         colour = colorlist$gray,
-#         size = 0.5 * PT_TO_MM
-#       ),
-#       axis.title = element_text(
-#         size = 9
-#       ),
-#       axis.text = element_text(
-#         size = 10
-#       ),
-#       axis.ticks = element_line(
-#         colour = colorlist$gray
-#       ),
-#       panel.background = element_rect(
-#         colour = colorlist$gray,
-#         size = 0.5 * PT_TO_MM
-#       ),
-#       title = element_text(
-#         face = "plain",
-#         hjust = 0.5
-#       ),
-#       plot.title = element_text(
-#         size = 13,
-#         hjust = 0.5
-#       ),
-#       plot.subtitle = element_text(
-#         size = 11,
-#         hjust = 0.5
-#       ),
-#       panel.grid.major.x = element_blank(),
-#       panel.grid.minor = element_blank(),
-#       legend.position = "right",
-#       strip.background = element_blank(),
-#       strip.text = element_text(size = 9),
-#       legend.title = element_text(
-#         size = 9
-#       )
-#     )
-# }

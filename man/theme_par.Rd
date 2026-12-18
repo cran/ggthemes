@@ -2,39 +2,59 @@
 % Please edit documentation in R/base.R
 \name{theme_par}
 \alias{theme_par}
-\title{Theme which uses the current \sQuote{base} graphics parameter values
-from \code{\link[graphics]{par}()}.
-Not all \code{par()} parameters, are supported, and not all are relevant to
-\pkg{ggplot2} themes.}
+\title{Theme based on base graphics parameters}
 \usage{
-theme_par(base_size = par()$ps, base_family = par()$family)
+theme_par(base_size = par("ps") * par("cex"), base_family = par("family"))
 }
 \arguments{
-\item{base_size}{base font size, given in pts.}
+\item{base_size}{Base font size, in points. Defaults to the base graphics
+text size, \code{par("ps") * par("cex")}.}
 
-\item{base_family}{base font family}
+\item{base_family}{Base font family. Defaults to \code{par("family")}.}
 }
 \value{
 A ggplot2 theme object (class \code{theme}).
 }
 \description{
-Currently this theme uses the values of the parameters:
-\code{"code"}, "\code{"ps"}", \code{"code"} \code{"family"}, \code{"fg"},
-\code{"bg"}, \code{"adj"}, \code{"font"}, \code{"cex.axis"},
-\code{"cex.lab"}, \code{"cex.main"}, \code{"cex.sub"}, \code{"col.axis"},
-\code{"col.lab"}, \code{"col.main"}, \code{"col.sub"}, \code{"font"},
-\code{"font.axis"}, \code{"font.lab"}, \code{"font.main"},
-\code{"font.sub"}, \code{"las"}, \code{"lend"},
-\code{"lheight"}, \code{"lty"}, \code{"mar"}, \code{"ps"}, \code{"tcl"},
-\code{"tck"}, \code{"xaxt"}, \code{"yaxt"}.
+Theme which uses the current "base" graphics parameter values
+from \code{\link[graphics:par]{graphics::par()}}.
+Not all \code{par()} parameters are supported, and not all are relevant to
+ggplot2 themes.
 }
 \details{
+Currently this theme uses the values of the parameters:
+\code{"adj"}, \code{"ann"}, \code{"bg"}, \code{"bty"}, \code{"cex"}, \code{"cex.axis"}, \code{"cex.lab"},
+\code{"cex.main"}, \code{"cex.sub"}, \code{"cin"}, \code{"col.axis"}, \code{"col.lab"},
+\code{"col.main"}, \code{"col.sub"}, \code{"family"}, \code{"fg"}, \code{"font"}, \code{"font.axis"},
+\code{"font.lab"}, \code{"font.main"}, \code{"font.sub"}, \code{"las"}, \code{"lend"}, \code{"lheight"},
+\code{"lty"}, \code{"lwd"}, \code{"mar"}, \code{"mex"}, \code{"mgp"}, \code{"oma"}, \code{"pin"}, \code{"ps"},
+\code{"tck"}, \code{"tcl"}, \code{"xaxt"}, \code{"yaxt"}, \code{"col"}, \code{"ljoin"} and \code{"pch"}.
+
+The \code{"sub"} parameters style \code{plot.subtitle}, \code{plot.caption} and
+\code{strip.text}. Box types (\code{"bty"}) other than \code{"o"}, \code{"l"} and \code{"n"} are
+drawn as a full box, since a theme can only draw axis lines on the sides
+that have an axis. As in base graphics, \code{bty = "n"} still draws the axis
+lines; \code{guide_axis(cap = "both")} ends them at the outermost ticks the way
+\code{\link[graphics:axis]{graphics::axis()}} does. A \code{tck} of 0.5 or more draws grid lines, and a
+smaller \code{tck} is converted using the current plot region size, \code{"pin"}.
+
 This theme does not translate the base graphics perfectly, so the graphs
 produced by it will not be identical to those produced by base graphics,
 most notably in the spacing of the margins.
+
+The theme also sets the defaults for geoms,
+from \code{"bg"}, \code{"cex"}, \code{"cin"}, \code{"col"}, \code{"lty"}, \code{"lwd"}, \code{"pch"} and \code{"ps"}, joins
+lines with \code{"ljoin"}, and sets the default palettes. Discrete scales use the
+current \code{\link[grDevices:palette]{grDevices::palette()}}, recycled as base graphics does when there
+are more groups than colors. Continuous scales use
+\code{hcl.colors(12, "YlOrRd", rev = TRUE)}, the default colors of
+\code{\link[graphics:image]{graphics::image()}} and \code{\link[graphics:filled.contour]{graphics::filled.contour()}}.
+
+Like \code{\link[graphics:par]{graphics::par()}} itself, \code{theme_par()} opens a graphics device if
+none is open, because the parameter values belong to a device.
 }
 \examples{
-library("ggplot2")
+library(ggplot2)
 
 p <- ggplot(mtcars) +
   geom_point(aes(x = wt, y = mpg, colour = factor(gear))) +
@@ -53,6 +73,7 @@ Other themes:
 \code{\link[=theme_clean]{theme_clean()}},
 \code{\link[=theme_foundation]{theme_foundation()}},
 \code{\link[=theme_igray]{theme_igray()}},
+\code{\link[=theme_map]{theme_map()}},
 \code{\link[=theme_solid]{theme_solid()}}
 }
 \concept{themes}

@@ -3,16 +3,16 @@
 \name{smart_digits}
 \alias{smart_digits}
 \alias{smart_digits_format}
-\title{Format numbers with automatic number of digits}
+\title{Format numbers with automatic number of digits (deprecated)}
 \usage{
 smart_digits(x, ...)
 
 smart_digits_format(x, ...)
 }
 \arguments{
-\item{x}{A numeric vector to format}
+\item{x}{A numeric vector to format.}
 
-\item{...}{Parameters passed to \code{\link{format}()}}
+\item{...}{Parameters passed to \code{\link[base:format]{base::format()}}.}
 }
 \value{
 A character vector.
@@ -20,23 +20,25 @@ A character vector.
 \code{x}, a numeric vector, that returns a character vector.
 }
 \description{
-Format numbers with automatic number of digits
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
+
+\code{smart_digits()} and \code{smart_digits_format()} are deprecated. Use
+\code{\link[scales:label_number]{scales::label_number()}}, which also picks the accuracy from the smallest
+gap between values.
 }
 \examples{
-smart_digits(c(0.1234, 0.5, 1.25))
+# Use scales::label_number() instead
+scales::label_number()(c(0.1234, 0.5, 1.25))
 
-smart_digits(c(1234.5678, 2000, 10000))
-
-# A labelling function for use in a scale
-library("ggplot2")
+library(ggplot2)
 
 ggplot(mtcars, aes(x = wt, y = mpg)) +
   geom_point() +
-  scale_y_continuous(labels = smart_digits_format())
+  scale_y_continuous(labels = scales::label_number())
 }
 \references{
 Josh O'Brien,
-  \url{https://stackoverflow.com/questions/23169938/select-accuracy-to-display-additional-axis-breaks/23171858#23171858}.
+\url{https://stackoverflow.com/questions/23169938/select-accuracy-to-display-additional-axis-breaks/23171858#23171858}.
 }
 \author{
 Josh O'Brien, Baptiste Auguie, Jeffrey B. Arnold

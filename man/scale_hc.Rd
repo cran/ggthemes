@@ -13,8 +13,8 @@ scale_color_hc(palette = "default", ...)
 scale_fill_hc(palette = "default", ...)
 }
 \arguments{
-\item{palette}{\code{character} The name of the Highcharts palette to use.
-One of \Sexpr[results=rd]{ggthemes:::rd_optlist(names(ggthemes::ggthemes_data$hc))}.}
+\item{palette}{A string, the name of the Highcharts palette to use.
+One of \code{"default"}, \code{"default_dark"}, \code{"classic"}, \code{"darkunica"}, \code{"grid_light"}, \code{"sand_signika"}, \code{"high_contrast_light"}, \code{"high_contrast_dark"}, \code{"avocado"}, \code{"sunset"}.}
 
 \item{...}{
   Arguments passed on to \code{\link[ggplot2:discrete_scale]{discrete_scale}}
@@ -78,19 +78,19 @@ notation.
 A ggplot2 scale object.
 }
 \description{
-Colour and fill scales which use the palettes in
-\code{\link{hc_pal}()} and are meant for use with
-\code{\link{theme_hc}()}.
+Color and fill scales which use the palettes in
+\code{\link[=hc_pal]{hc_pal()}} and are meant for use with
+\code{\link[=theme_hc]{theme_hc()}}.
 }
 \examples{
-library("ggplot2")
+library(ggplot2)
 
 ggplot(mtcars, aes(x = wt, y = mpg, colour = factor(gear))) +
   geom_point(size = 3) +
   scale_colour_hc(palette = "darkunica")
 }
 \seealso{
-Other colour hc:
+Other color hc:
 \code{\link[=hc_pal]{hc_pal()}}
 }
-\concept{colour hc}
+\concept{color hc}

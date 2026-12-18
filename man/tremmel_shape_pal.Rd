@@ -7,7 +7,7 @@
 tremmel_shape_pal(overlap = FALSE, alt = FALSE)
 }
 \arguments{
-\item{overlap}{use an empty circle instead of a solid circle when
+\item{overlap}{Use an empty circle instead of a solid circle when
 \code{n == 2}.}
 
 \item{alt}{If \code{TRUE}, then when \code{n == 3},
@@ -19,8 +19,8 @@ grounds that Tremmel flags as not directly supported by the experiments.}
 }
 \value{
 A palette function. It takes the number of shapes \code{n} and returns an integer vector of \code{n}
-  shape (\code{pch}) codes, and can be used as the \code{palette} argument of
-  \code{\link[ggplot2]{discrete_scale}()}.
+shape (\code{pch}) codes, and can be used as the \code{palette} argument of
+\code{\link[ggplot2:discrete_scale]{ggplot2::discrete_scale()}}.
 }
 \description{
 Based on experiments Tremmel (1995) suggests the following shape palettes:
@@ -54,9 +54,10 @@ Journal of Computational and Graphical Statistics,
 }
 \seealso{
 Other shapes:
-\code{\link[=circlefill_shape_pal]{circlefill_shape_pal()}},
 \code{\link[=cleveland_shape_pal]{cleveland_shape_pal()}},
-\code{\link[=scale_shape_circlefill]{scale_shape_circlefill()}},
+\code{\link[=embed_shapes_font]{embed_shapes_font()}},
+\code{\link[=geom_point_glyph]{geom_point_glyph()}},
+\code{\link[=register_shapes_font]{register_shapes_font()}},
 \code{\link[=scale_shape_cleveland]{scale_shape_cleveland()}},
 \code{\link[=scale_shape_tremmel]{scale_shape_tremmel()}}
 }

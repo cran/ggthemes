@@ -46,11 +46,11 @@ check_multiscale_y <- function(y, arg = rlang::caller_arg(y), call = rlang::call
 #' mean. The redundant conjugate half is dropped as well.
 #'
 #' @param y `numeric` series.
-#' @return `numeric` of length `floor(length(y) / 2)`.
+#' @returns `numeric` of length `floor(length(y) / 2)`.
 #' @noRd
 power_spectrum <- function(y) {
   nyquist <- length(y) %/% 2
-  Mod(stats::fft(y)[seq_len(nyquist) + 1])^2
+  Mod(fft(y)[seq_len(nyquist) + 1])^2
 }
 
 #' Drop aspect ratios too similar to the one kept before them
@@ -66,7 +66,7 @@ power_spectrum <- function(y) {
 #' @param ar `numeric` candidate aspect ratios, in order of increasing
 #'   frequency.
 #' @param scale_factor `numeric` minimum ratio between successive kept values.
-#' @return `numeric` the retained subset of `ar`, always including `ar[1]`.
+#' @returns `numeric` the retained subset of `ar`, always including `ar[1]`.
 #' @noRd
 cull_ratios <- function(ar, scale_factor) {
   ar[cull_ratios_keep(ar, scale_factor)]
@@ -74,7 +74,7 @@ cull_ratios <- function(ar, scale_factor) {
 
 #' Which aspect ratios survive culling
 #'
-#' The mask behind [cull_ratios()], exposed separately so callers can carry
+#' The mask behind `cull_ratios()`, exposed separately so callers can carry
 #' along parallel data (the frequency each ratio came from).
 #'
 #' Each candidate is compared against the last ratio that was *kept*, not the
@@ -83,7 +83,7 @@ cull_ratios <- function(ar, scale_factor) {
 #' it is nominally close to.
 #'
 #' @inheritParams cull_ratios
-#' @return `logical` of the same length as `ar`.
+#' @returns `logical` of the same length as `ar`.
 #' @noRd
 cull_ratios_keep <- function(ar, scale_factor) {
   keep <- rep(FALSE, length(ar))
@@ -111,7 +111,7 @@ cull_ratios_keep <- function(ar, scale_factor) {
 #'
 #' @param z `numeric` smoothed power spectrum.
 #' @param threshold `numeric` scalar; bins above this start a run.
-#' @return `integer` frequency indices, ascending.
+#' @returns `integer` frequency indices, ascending.
 #' @noRd
 select_scales <- function(z, threshold) {
   n <- length(z)
@@ -136,11 +136,11 @@ select_scales <- function(z, threshold) {
 #' @param p `numeric` power spectrum.
 #' @param window `integer` kernel width in bins.
 #' @param sd `numeric` standard deviation of the kernel.
-#' @return `numeric` of the same length as `p`.
+#' @returns `numeric` of the same length as `p`.
 #' @noRd
 smooth_spectrum <- function(p, window, sd) {
   offsets <- seq_len(window) - (window %/% 2) - 1
-  kernel <- stats::dnorm(offsets, mean = 0, sd = sd)
+  kernel <- dnorm(offsets, mean = 0, sd = sd)
   n <- length(p)
   vapply(
     seq_len(n),
@@ -163,7 +163,7 @@ smooth_spectrum <- function(p, window, sd) {
 #'
 #' @param y `numeric` series.
 #' @param cutoff `integer` frequency index; frequencies above this are removed.
-#' @return `numeric` of the same length as `y`.
+#' @returns `numeric` of the same length as `y`.
 #' @noRd
 lowpass <- function(y, cutoff) {
   n <- length(y)
@@ -171,16 +171,16 @@ lowpass <- function(y, cutoff) {
   # Frequency of each coefficient, folding the redundant conjugate half back
   # onto its positive-frequency twin.
   freq <- pmin(k - 1, n - k + 1)
-  coefs <- stats::fft(y)
+  coefs <- fft(y)
   coefs[freq > cutoff] <- 0 + 0i
-  Re(stats::fft(coefs, inverse = TRUE)) / n
+  Re(fft(coefs, inverse = TRUE)) / n
 }
 
-#' Multi-Scale Banking to 45 Degrees
+#' Multi-scale banking to 45 degrees
 #'
 #' Compute a set of aspect ratios, one per frequency scale present in a
 #' series, using the multi-scale banking algorithm of Heer and Agrawala
-#' (2006). Single-scale banking (\code{\link{bank_slopes}}) considers the
+#' (2006). Single-scale banking ([bank_slopes()]) considers the
 #' whole series at once, so it accentuates local features and can obscure
 #' larger-scale trends. Multi-scale banking instead uses spectral analysis to
 #' find the scales that carry real energy, low-pass filters the data to each
@@ -191,50 +191,46 @@ lowpass <- function(y, cutoff) {
 #'
 #' The procedure is Algorithm 1 of Heer and Agrawala (2006):
 #'
-#' \enumerate{
-#' \item Take the discrete Fourier transform of \code{y} and form the power
+#' 1. Take the discrete Fourier transform of `y` and form the power
 #'   spectrum from the squared coefficient magnitudes.
-#' \item Smooth the spectrum by convolving it with a Gaussian kernel, since
+#' 2. Smooth the spectrum by convolving it with a Gaussian kernel, since
 #'   spectral energy tends to arrive in "clumps" containing local oscillation.
-#' \item Threshold the smoothed spectrum. Contiguous runs above the threshold
+#' 3. Threshold the smoothed spectrum. Contiguous runs above the threshold
 #'   are collapsed to their highest-frequency bin, capturing the total
 #'   contribution of that region of energy.
-#' \item For each retained scale, low-pass filter \code{y} to remove all
+#' 4. For each retained scale, low-pass filter `y` to remove all
 #'   higher frequencies and bank the resulting trend curve to 45 degrees using
-#'   \code{\link{bank_slopes}}.
-#' \item Discard aspect ratios within \code{scale_factor} of the previous
+#'   [bank_slopes()].
+#' 5. Discard aspect ratios within `scale_factor` of the previous
 #'   retained ratio, since they would produce visually redundant charts.
-#' }
 #'
 #' The scale corresponding to the data in its entirety is always included.
 #'
-#' Because the algorithm is defined on the frequency domain of \code{y} alone,
-#' it assumes observations are evenly spaced in \code{x}; the banking of each
-#' trend curve uses \code{x = seq_along(y)}.
+#' Because the algorithm is defined on the frequency domain of `y` alone,
+#' it assumes observations are evenly spaced in `x`; the banking of each
+#' trend curve uses `x = seq_along(y)`.
 #'
-#' @param y \code{numeric} series of evenly spaced observations.
-#' @param method,cull Passed to \code{\link{bank_slopes}}. The defaults are
+#' @param y `numeric` series of evenly spaced observations.
+#' @param method,cull Passed to [bank_slopes()]. The defaults are
 #' those Heer and Agrawala used for all results reported in their Section 3.2:
 #' median absolute slope banking with slopeless line culling.
-#' @param window \code{integer} width, in frequency bins, of the Gaussian
+#' @param window `integer` width, in frequency bins, of the Gaussian
 #' kernel used to smooth the power spectrum.
-#' @param sd \code{numeric} standard deviation of that Gaussian kernel.
-#' @param threshold \code{numeric} power above which a frequency bin counts as
+#' @param sd `numeric` standard deviation of that Gaussian kernel.
+#' @param threshold `numeric` power above which a frequency bin counts as
 #' a scale of interest. Defaults to the mean of the smoothed power spectrum.
 #' Raise it to select fewer scales.
-#' @param scale_factor \code{numeric} minimum ratio between successive
+#' @param scale_factor `numeric` minimum ratio between successive
 #' retained aspect ratios.
 #'
-#' @return A \code{\link[tibble]{tibble}} with one row per retained scale, in
+#' @returns A [tibble::tibble()] with one row per retained scale, in
 #' ascending order of frequency, and columns:
-#' \describe{
-#' \item{\code{frequency}}{\code{integer} frequency index, i.e. the number of
-#'   times the trend repeats across the series.}
-#' \item{\code{ratio}}{\code{numeric} aspect ratio in the \code{y / x} sense
-#'   used by \code{\link[ggplot2]{coord_fixed}()}.}
-#' \item{\code{aspect_ratio}}{\code{numeric} the same value as width / height,
-#'   the convention in which the banking literature reports aspect ratios.}
-#' }
+#' - `frequency`: `integer` frequency index, i.e. the number of
+#'   times the trend repeats across the series.
+#' - `ratio`: `numeric` aspect ratio in the `y / x` sense
+#'   used by [ggplot2::coord_fixed()].
+#' - `aspect_ratio`: `numeric` the same value as width / height,
+#'   the convention in which the banking literature reports aspect ratios.
 #'
 #' @references
 #' Heer, Jeffrey and Maneesh Agrawala, 2006. "Multi-Scale Banking to 45."
@@ -243,8 +239,8 @@ lowpass <- function(y, cutoff) {
 #' Cleveland, W. S. 1993. "A Model for Studying Display Methods of Statistical
 #' Graphs." Journal of Computational and Statistical Graphics.
 #'
-#' @seealso \code{\link{bank_slopes}} for single-scale banking, and
-#' \code{\link{bank_plot_multiscale}} to bank a \code{ggplot} at every scale.
+#' @seealso [bank_slopes()] for single-scale banking, and
+#' [bank_plot_multiscale()] to bank a `ggplot` at every scale.
 #' @export
 #' @importFrom stats fft dnorm
 #' @example inst/examples/ex-bank_slopes_multiscale.R
@@ -276,42 +272,40 @@ bank_slopes_multiscale <- function(
   )
 }
 
-#' Bank a Plot's Own Data at Every Scale
+#' Bank a plot's own data at every scale
 #'
-#' A convenience wrapper around \code{\link{bank_slopes_multiscale}} that
-#' extracts \code{y} directly from an already-specified \code{ggplot} and
+#' A convenience wrapper around [bank_slopes_multiscale()] that
+#' extracts `y` directly from an already-specified `ggplot` and
 #' returns one copy of the plot per scale of interest, each with the
-#' appropriate \code{\link[ggplot2]{coord_fixed}} applied. The result is the
+#' appropriate [ggplot2::coord_fixed()] applied. The result is the
 #' small-multiples display used throughout Heer and Agrawala (2006): the same
 #' data, banked to reveal trends at different frequencies.
 #'
 #' Multi-scale banking is defined on the frequency domain of a single series
-#' sampled on a regular grid, so unlike \code{\link{bank_plot}} this function
+#' sampled on a regular grid, so unlike [bank_plot()] this function
 #' requires the chosen layer to hold exactly one series with evenly spaced
-#' \code{x} values.
+#' `x` values.
 #'
-#' @param plot A \code{ggplot} object.
-#' @param layer Integer. Which layer of \code{plot} to extract \code{y} from.
+#' @param plot A `ggplot` object.
+#' @param layer Integer. Which layer of `plot` to extract `y` from.
 #' Defaults to the first layer.
-#' @param method,cull,... Passed to \code{\link{bank_slopes_multiscale}}.
+#' @param method,cull,... Passed to [bank_slopes_multiscale()].
 #'
-#' @return A named \code{list} of \code{ggplot} objects, one per retained
+#' @returns A named `list` of `ggplot` objects, one per retained
 #' scale, in ascending order of frequency and named by frequency index.
 #'
 #' @references
 #' Heer, Jeffrey and Maneesh Agrawala, 2006. "Multi-Scale Banking to 45."
 #' IEEE Transactions On Visualization And Computer Graphics 12(5).
 #'
-#' @seealso \code{\link{bank_slopes_multiscale}}, \code{\link{bank_plot}}
+#' @seealso [bank_slopes_multiscale()], [bank_plot()]
 #' @export
 #' @example inst/examples/ex-bank_plot_multiscale.R
 bank_plot_multiscale <- function(plot, method = c("ms", "as", "ao", "was"), cull = TRUE, layer = 1, ...) {
-  stopifnot(ggplot2::is_ggplot(plot))
+  check_ggplot(plot)
   method <- rlang::arg_match(method)
   built <- ggplot2::ggplot_build(plot)
-  if (layer < 1 || layer > length(built$data)) {
-    cli::cli_abort("{.arg plot} only has {length(built$data)} layer(s), but {.arg layer} = {layer}.")
-  }
+  check_layer(layer, length(built$data))
   data <- built$data[[layer]]
   check_bank_plot_data(data, fn = "bank_plot_multiscale")
   data <- check_multiscale_series(data)
@@ -325,7 +319,7 @@ bank_plot_multiscale <- function(plot, method = c("ms", "as", "ao", "was"), cull
 #' Check that layer data is a single, regularly sampled series
 #'
 #' @param data layer data from [ggplot2::ggplot_build()].
-#' @return `data`, sorted by `x`.
+#' @returns `data`, sorted by `x`.
 #' @noRd
 check_multiscale_series <- function(data, call = rlang::caller_env()) {
   series <- unique(interaction(data$PANEL %||% 1L, data$group %||% 1L, drop = TRUE))

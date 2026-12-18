@@ -1,71 +1,45 @@
-# Stata's factory default scheme changed from s2color to stcolor in Stata 18.
-# ggthemes will follow in 8.0.0; until then an omitted `scheme` keeps the
-# historical default and says so.
-#' @importFrom lifecycle deprecate_soft
-stata_default_scheme <- function(scheme, what) {
-  if (!is.null(scheme)) {
-    return(scheme)
-  }
-  deprecate_soft(
-    "7.0.0",
-    I(paste0("Omitting `scheme` in ", what)),
-    details = c(
-      i = paste0(
-        "The default will change from \"s2color\" to \"stcolor\" in ggthemes 8.0.0, ",
-        "following Stata 18's change of factory default."
-      ),
-      i = "Set `scheme` explicitly to keep the current appearance."
-    )
-  )
-  "s2color"
-}
-
 #' Stata color palettes (discrete)
 #'
 #' Stata color palettes. See Stata documentation for a description of
-#' the schemes, \url{https://www.stata.com/help.cgi?schemes}.
+#' the schemes, <https://www.stata.com/help.cgi?schemes>.
 #'
 #' All these palettes support up to 15 values.
 #'
 #' @details
 #' Stata's palettes come in two generations, and both are included here.
 #'
-#' \describe{
-#' \item{Stata 17 and earlier}{Schemes \code{"s2color"}, \code{"s1color"},
-#' \code{"s1rcolor"}, and \code{"mono"} are built from Stata's classic named
-#' colors (\code{navy}, \code{maroon}, \code{forest_green}, and so on) and the
-#' \code{gs0}--\code{gs16} gray scale. \code{"s2color"} was Stata's factory
-#' default through Stata 17.}
-#' \item{Stata 18 and later}{Scheme \code{"stcolor"} uses the
-#' \code{stc1}--\code{stc15} colors introduced in Stata 18. They are brighter
-#' than the classic palette and chosen to stay distinguishable for readers
-#' with a color vision deficiency. The first four are also available under
-#' the aliases \code{stblue}, \code{stred}, \code{stgreen}, and
-#' \code{styellow}. \code{"stcolor"} has been Stata's factory default since
-#' Stata 18.}
-#' }
+#' - **Stata 17 and earlier:** schemes `"s2color"`, `"s1color"`,
+#'   `"s1rcolor"`, and `"mono"` are built from Stata's classic named
+#'   colors (`navy`, `maroon`, `forest_green`, and so on) and the
+#'   `gs0`--`gs16` gray scale. `"s2color"` was Stata's factory
+#'   default through Stata 17.
+#' - **Stata 18 and later:** scheme `"stcolor"` uses the
+#'   `stc1`--`stc15` colors introduced in Stata 18. They are brighter
+#'   than the classic palette and chosen to stay distinguishable for readers
+#'   with a color vision deficiency. The first four are also available under
+#'   the aliases `stblue`, `stred`, `stgreen`, and
+#'   `styellow`. `"stcolor"` has been Stata's factory default since
+#'   Stata 18.
 #'
-#' \code{"economist"} is not one of Stata's general-purpose schemes; it is the
+#' `"economist"` is not one of Stata's general-purpose schemes; it is the
 #' set of Economist-styled colors that Stata ships in
-#' \code{scheme-economist.scheme}.
+#' `scheme-economist.scheme`.
 #'
-#' @param scheme \code{character}. One of \code{"s2color"},
-#' \code{"s1rcolor"}, \code{"s1color"}, \code{"mono"}, \code{"stcolor"}, or
-#' \code{"economist"}. If \code{NULL}, the default, \code{"s2color"} is used
-#' and a deprecation message is issued; this default becomes \code{"stcolor"}
-#' in ggthemes 8.0.0.
+#' @param scheme A string, the Stata scheme. One of: `"s2color"`,
+#'   `"s1rcolor"`, `"s1color"`, `"mono"`, `"stcolor"`, or `"economist"`.
+#'   The default, `"stcolor"`, is Stata's factory default since Stata 18.
+#'   `NULL` is the same as the default.
 #'
-#' @return A palette function. It takes the number of colours \code{n} and returns a character vector of \code{n}
-#'   hex colours, and can be used as the \code{palette} argument of \code{\link[ggplot2]{discrete_scale}()}.
+#' @returns A palette function. It takes the number of colors `n` and returns a character vector of `n`
+#'   hex colors, and can be used as the `palette` argument of [ggplot2::discrete_scale()].
 #' @export
-#' @family colour stata
+#' @family color stata
 #' @example inst/examples/ex-stata_pal.R
-stata_pal <- function(scheme = NULL) {
-  scheme <- stata_default_scheme(scheme, "stata_pal()")
+stata_pal <- function(scheme = "stcolor") {
+  # NULL was the documented default before 8.0.0; keep accepting it.
+  scheme <- scheme %||% "stcolor"
   schemes <- ggthemes::ggthemes_data[["stata"]][["colors"]][["schemes"]]
-  if (!scheme %in% names(schemes)) {
-    cli::cli_abort("{.arg scheme} must be one of {.val {sort(names(schemes))}}, not {.val {scheme}}.")
-  }
+  check_choice(scheme, sort(names(schemes)))
   colors <- schemes[[scheme]]
   f <- manual_pal_checked(colors[["value"]])
   attr(f, "max_n") <- nrow(colors)
@@ -74,24 +48,22 @@ stata_pal <- function(scheme = NULL) {
 
 #' Stata color scales
 #'
-#' See \code{\link{stata_pal}()} for details.
+#' See [stata_pal()] for details.
 #'
 #' @inheritParams stata_pal
 #' @inheritParams ggplot2::scale_colour_hue
-#' @family colour stata
+#' @family color stata
 #' @rdname scale_stata
-#' @return A ggplot2 scale object.
+#' @returns A ggplot2 scale object.
 #' @export
 #' @example inst/examples/ex-scale_stata.R
-scale_colour_stata <- function(scheme = NULL, ...) {
-  scheme <- stata_default_scheme(scheme, "scale_colour_stata()")
+scale_colour_stata <- function(scheme = "stcolor", ...) {
   discrete_scale("colour", palette = stata_pal(scheme), ...)
 }
 
 #' @export
 #' @rdname scale_stata
-scale_fill_stata <- function(scheme = NULL, ...) {
-  scheme <- stata_default_scheme(scheme, "scale_fill_stata()")
+scale_fill_stata <- function(scheme = "stcolor", ...) {
   discrete_scale("fill", palette = stata_pal(scheme), ...)
 }
 
@@ -148,8 +120,6 @@ theme_stata_base <- function(base_size = 11, base_family = "sans") {
       axis.title = element_text(size = rel(relsz["medsmall"])),
       axis.title.x = element_text(),
       axis.title.y = element_text(angle = 90, vjust = 0),
-      # axis.ticks.length = stata_gsize$tiny,
-      # axis.ticks.margin = stata_gsize$half_tiny,
       axis.ticks.length = unit(4 / 11, "lines"),
       legend.background = element_rect(
         linetype = 1,
@@ -161,7 +131,6 @@ theme_stata_base <- function(base_size = 11, base_family = "sans") {
       legend.key.height = NULL,
       legend.key.width = NULL,
       legend.text = element_text(size = rel(relsz["medsmall"])),
-      legend.text.align = NULL,
       ## See textboxstyle leg_title
       legend.title = element_text(size = rel(relsz["large"]), hjust = 0.5),
       legend.position = "bottom",
@@ -208,7 +177,7 @@ theme_stata_base <- function(base_size = 11, base_family = "sans") {
 # Measured from Stata 18-generated reference graphs; see
 # `data-raw/reference/stata/SOURCES.md`. The legacy schemes get an empty
 # theme, so nothing about their appearance changes.
-theme_stata_layout <- function(scheme = "s2color") {
+theme_stata_layout <- function(scheme = "stcolor") {
   relsz <- stata_relsize()
   # stsj is sj with a white background and horizontal y-axis labels; it does
   # not take the rest of the st family's layout.
@@ -243,7 +212,21 @@ theme_stata_layout <- function(scheme = "s2color") {
 }
 
 #' @importFrom tibble deframe
-theme_stata_colors <- function(scheme = "s2color") {
+# The stata_pal() scheme whose colours a theme_stata() scheme draws with. The
+# monochrome schemes all use Stata's grey ramp.
+stata_palette_scheme <- function(scheme) {
+  switch(
+    scheme,
+    s2color = ,
+    s1color = ,
+    s1rcolor = scheme,
+    stcolor = ,
+    stcolor_alt = "stcolor",
+    "mono"
+  )
+}
+
+theme_stata_colors <- function(scheme = "stcolor") {
   stata_colors <- ggthemes::ggthemes_data[["stata"]][["colors"]][["names"]]
   stata_colors <- deframe(stata_colors[, c("name", "value")])
   # schemes is used inside the cli_abort() glue string below, which
@@ -270,7 +253,6 @@ theme_stata_colors <- function(scheme = "s2color") {
     color_bg <- "white"
     color_fg <- "black"
     color_grid <- stata_colors["ltbluishgray"]
-    # color_grid_major <- stata_colors["ltbluishgray"]
     fill_strip <- stata_colors["bluishgray"]
     color_strip <- NA
     color_title <- stata_colors["dknavy"]
@@ -281,7 +263,6 @@ theme_stata_colors <- function(scheme = "s2color") {
     color_bg <- "white"
     color_fg <- "black"
     color_grid <- stata_colors["dimgray"]
-    # color_grid_major <- stata_colors["dimgray"]
     fill_strip <- stata_colors["gs13"]
     color_strip <- NA
     color_title <- "black"
@@ -359,6 +340,9 @@ theme_stata_colors <- function(scheme = "s2color") {
   }
 
   theme(
+    # Unmapped geoms draw in the foreground colour, so they stay visible on
+    # s1rcolor's black background.
+    geom = ggplot2::element_geom(ink = color_fg, paper = color_bg),
     line = element_line(colour = color_fg, linetype = 1),
     rect = element_rect(fill = color_bg, colour = color_fg, linetype = 1),
     text = element_text(colour = color_fg),
@@ -390,18 +374,28 @@ theme_stata_colors <- function(scheme = "s2color") {
 
 #' Themes based on Stata graph schemes
 #'
-#' @param scheme One of "stcolor", "stcolor_alt", "stmono1", "stmono2",
-#'   "stsj", "s2color", "s2mono", "s1color", "s1rcolor", "s1mono",
-#'   "s2manual", "s1manual", or "sj". If \code{NULL}, the default,
-#'   "s2color" is used and a deprecation message is issued; this default
-#'   becomes "stcolor" in ggthemes 8.0.0.
+#' @param scheme A string, the Stata scheme. One of: `"stcolor"`,
+#'   `"stcolor_alt"`, `"stmono1"`, `"stmono2"`, `"stsj"`, `"s2color"`,
+#'   `"s2mono"`, `"s1color"`, `"s1rcolor"`, `"s1mono"`, `"s2manual"`,
+#'   `"s1manual"`, or `"sj"`. The default, `"stcolor"`, is Stata's factory
+#'   default since Stata 18. `NULL` is the same as the default.
 #' @inheritParams ggplot2::theme_grey
-#' @return A ggplot2 theme object (class \code{theme}).
+#' @returns A ggplot2 theme object (class `theme`).
+#' @section Palettes:
+#' The theme sets [stata_pal()] for discrete color and fill scales,
+#' [stata_shape_pal()] for shape and [stata_linetype_pal()] for linetype as the
+#' default palettes, so a plot draws in the theme's colors without a matching
+#' scale. A `scale_*()` added to the plot still takes precedence. The color
+#' palette is the `stata_pal()` scheme of the same name for `"s2color"`,
+#' `"s1color"` and `"s1rcolor"`; `"stcolor"` for `"stcolor"` and
+#' `"stcolor_alt"`; and `"mono"`, Stata's gray ramp, for every other scheme
+#' (`"s2mono"`, `"s1mono"`, `"s2manual"`, `"s1manual"`, `"sj"`, `"stmono1"`,
+#' `"stmono2"` and `"stsj"`).
 #' @export
 #' @family themes stata
 #'
 #' @details These themes approximate Stata schemes using the features
-#' \pkg{ggplot2}. The graphical models of Stata and ggplot2 differ
+#' ggplot2. The graphical models of Stata and ggplot2 differ
 #' in various ways that make an exact replication impossible (or
 #' more difficult than it is worth).
 #' Some features in Stata schemes not in ggplot2:
@@ -410,9 +404,9 @@ theme_stata_colors <- function(scheme = "s2color") {
 #' defaults, and more effort was made to match the colors and sizes
 #' of major elements than in matching the margins.
 #'
-#' The schemes fall into two generations. \code{"stcolor"},
-#' \code{"stcolor_alt"}, \code{"stmono1"}, \code{"stmono2"} and \code{"stsj"}
-#' are the st family introduced in Stata 18, of which \code{"stcolor"} is
+#' The schemes fall into two generations. `"stcolor"`,
+#' `"stcolor_alt"`, `"stmono1"`, `"stmono2"` and `"stsj"`
+#' are the st family introduced in Stata 18, of which `"stcolor"` is
 #' Stata's current factory default: a white background, a dashed grid on both
 #' axes, horizontal y-axis labels, and a borderless legend beside the plot.
 #' The remaining schemes are the s1/s2 families that were the default through
@@ -420,20 +414,26 @@ theme_stata_colors <- function(scheme = "s2color") {
 #'
 #' Stata expresses text sizes as a percentage of graph height, while ggplot2
 #' uses absolute points, so the two agree only at a particular graph size.
-#' The relative sizes here match Stata exactly; \code{base_size = 12.4}
+#' The relative sizes here match Stata exactly; `base_size = 12.4`
 #' reproduces Stata's absolute sizes at its default 7.5 by 4.5 inch graph.
 #' Two further differences are not expressible in a ggplot2 theme: the number
-#' of legend columns (set by \code{\link[ggplot2]{guide_legend}()} rather than
+#' of legend columns (set by [ggplot2::guide_legend()] rather than
 #' the theme) and Stata's small default marker size (a geom default).
 #'
-#' @references \url{https://www.stata.com/help.cgi?schemes}
+#' @references <https://www.stata.com/help.cgi?schemes>
 #'
 #' @example inst/examples/ex-theme_stata.R
-theme_stata <- function(base_size = 11, base_family = "sans", scheme = NULL) {
-  scheme <- stata_default_scheme(scheme, "theme_stata()")
+theme_stata <- function(base_size = 11, base_family = "sans", scheme = "stcolor") {
+  # NULL was the documented default before 8.0.0; keep accepting it.
+  scheme <- scheme %||% "stcolor"
   theme_stata_base(base_size = base_size, base_family = base_family) +
     theme_stata_layout(scheme = scheme) +
-    theme_stata_colors(scheme = scheme)
+    theme_stata_colors(scheme = scheme) +
+    theme_palettes(
+      stata_pal(stata_palette_scheme(scheme)),
+      shape = stata_shape_pal(),
+      linetype = stata_linetype_pal()
+    )
 }
 
 #' Select shape rows by symbolstyle, in the order asked for
@@ -475,14 +475,12 @@ stata_shape_rows <- function(statadata, shapes) {
 #' solid and hollow circle, diamond, square and triangle, plus the X and the
 #' plus sign.
 #'
-#' @return A palette function. It takes the number of shapes \code{n} and returns an integer vector of \code{n}
-#'   shape (\code{pch}) codes, and can be used as the \code{palette} argument of
-#'   \code{\link[ggplot2]{discrete_scale}()}.
+#' @returns A palette function. It takes the number of shapes `n` and returns an integer vector of `n`
+#'   shape (`pch`) codes, and can be used as the `palette` argument of
+#'   [ggplot2::discrete_scale()].
 #' @export
 #' @family shapes stata
-#' @seealso See \code{\link{scale_shape_stata}()} for examples.
-#' @importFrom purrr map_dfr map
-#' @importFrom tibble as_tibble
+#' @seealso See [scale_shape_stata()] for examples.
 #' @example inst/examples/ex-stata_shape_pal.R
 stata_shape_pal <- function(unicode = FALSE) {
   statadata <- ggthemes::ggthemes_data[["stata"]][["shapes"]]
@@ -494,12 +492,12 @@ stata_shape_pal <- function(unicode = FALSE) {
 
 #' Stata shape scale
 #'
-#' See \code{\link{stata_shape_pal}()} for details.
+#' See [stata_shape_pal()] for details.
 #'
 #' @inheritParams ggplot2::scale_x_discrete
 #' @inheritParams stata_shape_pal
 #' @family shapes stata
-#' @return A ggplot2 scale object.
+#' @returns A ggplot2 scale object.
 #' @export
 #' @example inst/examples/ex-scale_shape_stata.R
 #' @importFrom ggplot2 discrete_scale
@@ -513,28 +511,30 @@ scale_shape_stata <- function(..., unicode = FALSE) {
 #' This palette supports up to 15 values.
 #'
 #' @family linetype stata
-#' @return A palette function. It takes the number of linetypes \code{n} and returns a character vector of \code{n}
-#'   linetype specifications, and can be used as the \code{palette} argument of
-#'   \code{\link[ggplot2]{discrete_scale}()}.
+#' @returns A palette function. It takes the number of linetypes `n` and returns a character vector of `n`
+#'   linetype specifications, and can be used as the `palette` argument of
+#'   [ggplot2::discrete_scale()].
 #' @export
-#' @seealso \code{\link{scale_linetype_stata}()}
+#' @seealso [scale_linetype_stata()]
 #' @example inst/examples/ex-stata_linetype_pal.R
 stata_linetype_pal <- function() {
   values <- ggthemes::ggthemes_data[["stata"]][["linetypes"]]
+  max_n <- length(values)
   f <- function(n) {
+    check_pal_n(n, max_n)
     values[seq_len(n)]
   }
-  attr(f, "max_n") <- length(values)
+  attr(f, "max_n") <- max_n
   f
 }
 
 #' Stata linetype palette (discrete)
 #'
-#' See \code{\link{stata_linetype_pal}()} for details.
+#' See [stata_linetype_pal()] for details.
 #'
 #' @inheritParams ggplot2::scale_x_discrete
 #' @family linetype stata
-#' @return A ggplot2 scale object.
+#' @returns A ggplot2 scale object.
 #' @export
 #' @example inst/examples/ex-scale_linetype_stata.R
 scale_linetype_stata <- function(...) {
@@ -584,7 +584,7 @@ stata_linewidths <-
     thick = 0.8,
     thin = 0.2,
     vthick = 1.4,
-    thin = 0.15,
+    vthin = 0.15,
     vvthick = 2.6,
     vvthin = 0.01,
     vvvthick = 4.2,

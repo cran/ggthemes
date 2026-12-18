@@ -9,11 +9,11 @@
 \alias{scale_fill_economist_ordinal}
 \title{Economist sequential color scales}
 \usage{
-scale_colour_economist_c(hue = "blue", guide = "colourbar", ...)
+scale_colour_economist_c(hue = "blue", ..., guide = "colourbar")
 
-scale_color_economist_c(hue = "blue", guide = "colourbar", ...)
+scale_color_economist_c(hue = "blue", ..., guide = "colourbar")
 
-scale_fill_economist_c(hue = "blue", guide = "colourbar", ...)
+scale_fill_economist_c(hue = "blue", ..., guide = "colourbar")
 
 scale_colour_economist_ordinal(hue = "blue", ...)
 
@@ -22,26 +22,28 @@ scale_color_economist_ordinal(hue = "blue", ...)
 scale_fill_economist_ordinal(hue = "blue", ...)
 }
 \arguments{
-\item{hue}{\code{character}. One of \code{"blue"}, \code{"cyan"},
-\code{"green"}, \code{"yellow"}, \code{"olive"}, \code{"purple"},
+\item{hue}{A string, the hue of the color scale. One of \code{"blue"} (the
+default), \code{"cyan"}, \code{"green"}, \code{"yellow"}, \code{"olive"}, \code{"purple"},
 \code{"gold"}, \code{"gray"}, or \code{"red"}.}
 
-\item{guide}{Type of legend. Use \code{"colourbar"} for continuous
-color bars, or \code{"legend"} for discrete color legends.}
-
 \item{...}{Other arguments passed on to the underlying scale.}
+
+\item{guide}{A function used to create a guide or its name. See
+\code{\link[ggplot2:guides]{guides()}} for more information.}
 }
 \value{
 A ggplot2 scale object.
 }
 \description{
-Color scales built from The Economist's equal-lightness color scales.
-The \code{_c} scales are continuous; the \code{_ordinal} scales are
-discrete, for ordered factors. See \code{\link{scale_colour_economist}()}
+Color scales built from the equal-lightness color scales of \emph{The
+Economist visual styleguide} (v1.2, 4 May 2017); see
+\code{\link[=economist_seq_pal]{economist_seq_pal()}}.
+The \verb{_c} scales are continuous; the \verb{_ordinal} scales are
+discrete, for ordered factors. See \code{\link[=scale_colour_economist]{scale_colour_economist()}}
 for the unordered categorical scales.
 }
 \examples{
-library("ggplot2")
+library(ggplot2)
 
 # Continuous scale
 ggplot(mtcars, aes(x = wt, y = mpg, colour = disp)) +
@@ -54,9 +56,9 @@ ggplot(mtcars, aes(x = wt, y = mpg, colour = factor(cyl, ordered = TRUE))) +
   scale_colour_economist_ordinal(hue = "red")
 }
 \seealso{
-Other colour economist:
+Other color economist:
 \code{\link[=economist_pal]{economist_pal()}},
 \code{\link[=economist_seq_pal]{economist_seq_pal()}},
 \code{\link[=scale_colour_economist]{scale_colour_economist()}}
 }
-\concept{colour economist}
+\concept{color economist}

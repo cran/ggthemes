@@ -8,48 +8,52 @@
 \usage{
 scale_colour_tableau(
   palette = "Tableau 10",
+  ...,
   type = "regular",
-  direction = 1,
-  ...
+  direction = 1
 )
 
 scale_fill_tableau(
   palette = "Tableau 10",
+  ...,
   type = "regular",
-  direction = 1,
-  ...
+  direction = 1
 )
 
 scale_color_tableau(
   palette = "Tableau 10",
+  ...,
   type = "regular",
-  direction = 1,
-  ...
+  direction = 1
 )
 }
 \arguments{
-\item{palette}{Palette name. See \funclink{tableau_color_pal}
+\item{palette}{Palette name. See \code{\link[=tableau_color_pal]{tableau_color_pal()}}
 for available palettes.}
 
-\item{type}{Palette type. One of \code{"regular"}, \code{"ordered-sequential"},
-or \code{"ordered-diverging"}. See \funclink{tableau_color_pal}.}
+\item{...}{Other arguments passed on to \code{\link[ggplot2:discrete_scale]{ggplot2::discrete_scale()}}.}
 
-\item{direction}{If 1, the default, then use the original order of
-colors. If -1, then reverse the order.}
+\item{type}{The type of palette, one of:
+\itemize{
+\item \code{"regular"}, the default: discrete, qualitative palettes.
+\item \code{"ordered-sequential"}: sequential palettes.
+\item \code{"ordered-diverging"}: diverging palettes.
+}}
 
-\item{...}{Other arguments passed on to \code{\link[ggplot2]{discrete_scale}()}.}
+\item{direction}{If \code{1} (the default), use the original order of
+colors. If \code{-1}, reverse the order.}
 }
 \value{
 A ggplot2 scale object.
 }
 \description{
 Categorical (qualitative) color scales used in Tableau.
-Use the function \funclink{scale_colour_gradient_tableau} for the sequential
-and \funclink{scale_colour_gradient2_tableau} for the diverging continuous
+Use the function \code{\link[=scale_colour_gradient_tableau]{scale_colour_gradient_tableau()}} for the sequential
+and \code{\link[=scale_colour_gradient2_tableau]{scale_colour_gradient2_tableau()}} for the diverging continuous
 color scales from Tableau.
 }
 \examples{
-library("ggplot2")
+library(ggplot2)
 
 p <- ggplot(mtcars) +
   geom_point(aes(x = wt, y = mpg, colour = factor(gear))) +
@@ -65,12 +69,12 @@ for (palette in head(names(palettes), 3L)) {
 p + scale_color_tableau(direction = -1)
 }
 \seealso{
-\code{\link{tableau_color_pal}()} for references.
+\code{\link[=tableau_color_pal]{tableau_color_pal()}} for references.
 
-Other colour tableau:
+Other color tableau:
 \code{\link[=scale_colour_gradient2_tableau]{scale_colour_gradient2_tableau()}},
 \code{\link[=scale_colour_gradient_tableau]{scale_colour_gradient_tableau()}},
 \code{\link[=tableau_color_pal]{tableau_color_pal()}},
 \code{\link[=tableau_gradient_pal]{tableau_gradient_pal()}}
 }
-\concept{colour tableau}
+\concept{color tableau}

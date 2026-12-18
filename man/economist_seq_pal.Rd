@@ -10,22 +10,23 @@ economist_seq_pal(hue = "blue")
 economist_gradient_pal(hue = "blue")
 }
 \arguments{
-\item{hue}{\code{character}. One of \code{"blue"}, \code{"cyan"},
-\code{"green"}, \code{"yellow"}, \code{"olive"}, \code{"purple"},
+\item{hue}{A string, the hue of the color scale. One of \code{"blue"} (the
+default), \code{"cyan"}, \code{"green"}, \code{"yellow"}, \code{"olive"}, \code{"purple"},
 \code{"gold"}, \code{"gray"}, or \code{"red"}.}
 }
 \value{
-\code{economist_seq_pal()} returns a palette function that takes the number of colours \code{n} and
-  returns the first \code{n} of the six hex colours for \code{hue}, for use with
-  \code{\link[ggplot2]{discrete_scale}()}. \code{economist_gradient_pal()} returns a palette function that
-  takes a numeric vector \code{x} of values between 0 and 1 and returns hex colours interpolated between
-  those steps, for use with \code{\link[ggplot2]{continuous_scale}()}.
+\code{economist_seq_pal()} returns a palette function that takes the number of colors \code{n} and
+returns the first \code{n} of the six hex colors for \code{hue}, for use with
+\code{\link[ggplot2:discrete_scale]{ggplot2::discrete_scale()}}. \code{economist_gradient_pal()} returns a palette function that
+takes a numeric vector \code{x} of values between 0 and 1 and returns hex colors interpolated between
+those steps, for use with \code{\link[ggplot2:continuous_scale]{ggplot2::continuous_scale()}}.
 }
 \description{
-The Economist's "equal lightness colour scales": six ordered steps for
-each of the nine hues in the main chart palette, running darkest to
-lightest. Use them for ordered data, where the main palette is for
-unordered categories.
+The "equal lightness colour scales" of \emph{The Economist visual
+styleguide} (v1.2, 4 May 2017): six ordered steps for each of nine hues,
+running darkest to lightest. Use them for ordered data. They come from
+the paper's 2017 chart design, not the classic design of
+\code{\link[=economist_pal]{economist_pal()}} and \code{\link[=theme_economist]{theme_economist()}}.
 }
 \details{
 \code{economist_seq_pal()} returns the six steps themselves, for
@@ -33,7 +34,7 @@ discrete ordered data. \code{economist_gradient_pal()} interpolates
 between them, for continuous data.
 }
 \examples{
-library("scales")
+library(scales)
 
 # the six steps of one hue, darkest first
 show_col(economist_seq_pal("blue")(6))
@@ -43,9 +44,9 @@ show_col(economist_seq_pal("red")(6))
 show_col(economist_gradient_pal("green")(seq(0, 1, length.out = 10)))
 }
 \seealso{
-Other colour economist:
+Other color economist:
 \code{\link[=economist_pal]{economist_pal()}},
 \code{\link[=scale_colour_economist]{scale_colour_economist()}},
 \code{\link[=scale_colour_economist_c]{scale_colour_economist_c()}}
 }
-\concept{colour economist}
+\concept{color economist}

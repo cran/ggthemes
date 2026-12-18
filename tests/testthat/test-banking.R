@@ -2,7 +2,7 @@ test_that("bank_slopes runs", {
   x <- 1:5
   y <- runif(length(x))
   out <- bank_slopes(x, y)
-  expect_equal(length(out), 1L)
+  expect_length(out, 1L)
   expect_type(out, "double")
 })
 
@@ -10,7 +10,7 @@ test_that("bank_slopes with method=\"as\" runs", {
   x <- 1:5
   y <- runif(length(x))
   out <- bank_slopes(x, y, method = "as")
-  expect_equal(length(out), 1L)
+  expect_length(out, 1L)
   expect_type(out, "double")
 })
 
@@ -22,7 +22,7 @@ test_that("bank_slopes works with cull = TRUE", {
   x <- c(1, 1, 2)
   y <- runif(length(x))
   out <- bank_slopes(x, y, cull = TRUE)
-  expect_equal(length(out), 1L)
+  expect_length(out, 1L)
   expect_type(out, "double")
 })
 
@@ -30,7 +30,7 @@ test_that("bank_slopes with method=\"ao\" runs", {
   x <- 1:5
   y <- runif(length(x))
   out <- bank_slopes(x, y, method = "ao")
-  expect_equal(length(out), 1L)
+  expect_length(out, 1L)
   expect_type(out, "double")
 })
 
@@ -57,7 +57,7 @@ test_that("bank_slopes with method=\"was\" runs", {
   x <- 1:5
   y <- runif(length(x))
   out <- bank_slopes(x, y, method = "was")
-  expect_equal(length(out), 1L)
+  expect_length(out, 1L)
   expect_type(out, "double")
 })
 
@@ -89,7 +89,7 @@ test_that("bank_slopes with method=\"was\" returns NaN for a flat line", {
 
 test_that("bank_slopes with method=\"was\" handles mostly flat segments", {
   out <- bank_slopes(0:3, c(0, 0, 0, 1), method = "was")
-  expect_identical(is.finite(out), TRUE)
+  expect_true(is.finite(out))
 })
 
 test_that("bank_plot runs and returns a ggplot with a numeric coord_fixed ratio", {
@@ -151,4 +151,20 @@ test_that("bank_plot errors when the layer has no x/y columns", {
     check_bank_plot_data(data.frame(xmin = 1:3, xmax = 2:4)),
     error = TRUE
   )
+})
+
+test_that("bank_slopes() and bank_plot() cull slopeless segments by default", {
+  x <- c(1, 2, 3, 4, 5)
+  y <- c(1, 1, 1, 2, 4)
+  expect_equal(bank_slopes(x, y), bank_slopes(x, y, cull = TRUE))
+  expect_false(isTRUE(all.equal(bank_slopes(x, y), bank_slopes(x, y, cull = FALSE))))
+
+  p <- ggplot2::ggplot(data.frame(x = x, y = y), ggplot2::aes(x, y)) + ggplot2::geom_line()
+  expect_equal(bank_plot(p)$coordinates$ratio, bank_slopes(x, y, cull = TRUE))
+})
+
+test_that("bank_plot() requires a ggplot and a whole-number layer", {
+  p <- ggplot2::ggplot(data.frame(x = 1:3, y = c(1, 3, 2)), ggplot2::aes(x, y)) + ggplot2::geom_line()
+  expect_snapshot(bank_plot("not a plot"), error = TRUE)
+  expect_snapshot(bank_plot(p, layer = 1.5), error = TRUE)
 })
